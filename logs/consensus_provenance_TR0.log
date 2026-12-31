@@ -72,3 +72,11 @@
   1750/1845 families
   1775/1845 families
   1800/1845 families
+
+10016 RNAs: 9984 aligned, 32 in a family absent from 12.2, 0 whose model would not build, 0 did not align
+reference pairs reproduced by the consensus projection: 245830/271089 = 0.9068 (ratio of sums)
+per-RNA explained share: median 1.0000, mean 0.9238
+  RNAs with at least 50% of their reference pairs explained: 9666/9971
+  RNAs with at least 90% of their reference pairs explained: 7812/9971
+  RNAs with at least 99% of their reference pairs explained: 6587/9971
+wrote results/tables/consensus_provenance_TR0.tsv
