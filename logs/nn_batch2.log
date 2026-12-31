@@ -1,0 +1,32 @@
+592 queries x 3166 templates = 1.9M alignments
+  200/592 (6s, eta 12s)
+  400/592 (11s, eta 5s)
+wrote results/tables/neighbours/TestSetA_vs_TrainSetA.tsv.gz in 12s
+done TestSetA vs TrainSetA
+430 queries x 3166 templates = 1.4M alignments
+  200/430 (5s, eta 6s)
+  400/430 (8s, eta 1s)
+wrote results/tables/neighbours/TestSetB_vs_TrainSetA.tsv.gz in 8s
+done TestSetB vs TrainSetA
+592 queries x 1094 templates = 0.6M alignments
+  200/592 (2s, eta 3s)
+  400/592 (3s, eta 1s)
+wrote results/tables/neighbours/TestSetA_vs_TrainSetB.tsv.gz in 3s
+done TestSetA vs TrainSetB
+430 queries x 1094 templates = 0.5M alignments
+  200/430 (1s, eta 1s)
+  400/430 (2s, eta 0s)
+wrote results/tables/neighbours/TestSetB_vs_TrainSetB.tsv.gz in 2s
+done TestSetB vs TrainSetB
+Traceback (most recent call last):
+  File "/home/ubuntu/rba-experiments5/scripts/similarity/compute_neighbours.py", line 101, in <module>
+    main()
+  File "/home/ubuntu/rba-experiments5/scripts/similarity/compute_neighbours.py", line 63, in main
+    t = ds.load(args.target)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/rba-experiments5/src/rba5/datasets.py", line 74, in load
+    rna = read_bpseq(p, id_from_path(p))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/rba-experiments5/src/rba5/formats.py", line 121, in read_bpseq
+    raise ValueError(f"{path}: asymmetric pairing {i}->{p}")
+ValueError: /data/rba5/extract/RNAStrAlign/data/RNAStrAlign/5S_rRNA_database/Eukaryota/E01638.bpseq: asymmetric pairing 117->-1

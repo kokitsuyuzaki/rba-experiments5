@@ -92,10 +92,40 @@ def table_to_pairs(table: Iterable[int]) -> frozenset[tuple[int, int]]:
 # --------------------------------------------------------------------------
 # bpseq
 # --------------------------------------------------------------------------
-def read_bpseq(path: str | pathlib.Path, rna_id: str | None = None) -> RNA:
+#: counts of malformed partner indices repaired on read, by file.
+#: A partner index that is negative, or that points at a position the file does
+#: not contain, is not a position.  Treating that nucleotide as unpaired is the
+#: only reading that leaves a well-formed structure, but it edits a reference
+#: structure, so every repair is counted here and reported in
+#: docs/data_dictionary.md rather than being absorbed in silence.
+INVALID_PARTNER_REPAIRS: dict[str, int] = {}
+
+#: files whose numbering was not 1..n contiguous, and how many positions were
+#: missing.  RNAStrAlign ships 17 files that begin at index 2, 3 or 4 and 43
+#: with internal gaps, both the mark of a truncated or edited sequence whose
+#: original numbering was left in place.  The nucleotides present are
+#: renumbered from 1 and every partner is translated through the same map, so
+#: the pairs among surviving positions are preserved exactly.
+INDEX_GAP_REPAIRS: dict[str, int] = {}
+
+
+def read_bpseq(
+    path: str | pathlib.Path,
+    rna_id: str | None = None,
+    *,
+    invalid_partner: str = "error",
+) -> RNA:
+    """Read a bpseq file.
+
+    ``invalid_partner`` decides what to do with numbering that is not 1..n
+    contiguous, or with a partner index that names no position in the file:
+    ``error`` (default) refuses the file, ``unpaired`` renumbers the positions
+    present, translates the partners, drops the pairs that cannot be
+    translated, and records what it did in :data:`INDEX_GAP_REPAIRS` and
+    :data:`INVALID_PARTNER_REPAIRS`.
+    """
     path = pathlib.Path(path)
-    seq_chars: list[str] = []
-    raw: list[tuple[int, int]] = []
+    rows: list[tuple[int, str, int]] = []
     for line in path.read_text().splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
@@ -108,17 +138,56 @@ def read_bpseq(path: str | pathlib.Path, rna_id: str | None = None) -> RNA:
             partner = int(parts[2])
         except ValueError:
             continue
-        if idx != len(seq_chars) + 1:
-            raise ValueError(f"{path}: non-contiguous index {idx} at position {len(seq_chars) + 1}")
-        seq_chars.append(parts[1])
-        raw.append((idx, partner))
+        rows.append((idx, parts[1], partner))
+
+    if not rows:
+        raise ValueError(f"{path}: no bpseq records")
+
+    contiguous = all(idx == k for k, (idx, _b, _p) in enumerate(rows, start=1))
+    if not contiguous:
+        if invalid_partner != "unpaired":
+            raise ValueError(
+                f"{path}: numbering is not 1..n contiguous "
+                f"(starts at {rows[0][0]}, ends at {rows[-1][0]}, {len(rows)} rows)"
+            )
+        INDEX_GAP_REPAIRS[str(path)] = rows[-1][0] - rows[0][0] + 1 - len(rows) + (rows[0][0] - 1)
+
+    renumber = {idx: new for new, (idx, _b, _p) in enumerate(rows, start=1)}
+    seq_chars: list[str] = []
+    raw: list[tuple[int, int]] = []
+    for idx, base, partner in rows:
+        new_idx = renumber[idx]
+        if partner < 0:
+            # 0 means unpaired; a negative index means nothing at all.
+            if invalid_partner != "unpaired":
+                raise ValueError(f"{path}: partner index {partner} at position {idx} is not a position")
+            INVALID_PARTNER_REPAIRS[str(path)] = INVALID_PARTNER_REPAIRS.get(str(path), 0) + 1
+            new_partner = 0
+        elif partner == 0:
+            new_partner = 0
+        else:
+            mapped = renumber.get(partner)
+            if mapped is None:
+                if invalid_partner != "unpaired":
+                    raise ValueError(
+                        f"{path}: position {idx} pairs with {partner}, which the file does not contain"
+                    )
+                INVALID_PARTNER_REPAIRS[str(path)] = INVALID_PARTNER_REPAIRS.get(str(path), 0) + 1
+                new_partner = 0
+            else:
+                new_partner = mapped
+        seq_chars.append(base)
+        raw.append((new_idx, new_partner))
+
     seq = normalize_seq("".join(seq_chars))
-    pairs = {(i, p) for i, p in raw if p > i}
-    # Guard against one-sided annotations.
-    table = {i: p for i, p in raw}
-    for i, p in raw:
-        if p and table.get(p) != i:
-            raise ValueError(f"{path}: asymmetric pairing {i}->{p}")
+    table = dict(raw)
+    for i, pp in raw:
+        if pp and table.get(pp) != i:
+            if invalid_partner != "unpaired":
+                raise ValueError(f"{path}: asymmetric pairing {i}->{pp}")
+            INVALID_PARTNER_REPAIRS[str(path)] = INVALID_PARTNER_REPAIRS.get(str(path), 0) + 1
+            table[i] = 0
+    pairs = {(i, pp) for i, pp in table.items() if pp > i and table.get(pp) == i}
     return RNA(rna_id or path.stem, seq, frozenset(pairs), source=str(path))
 
 

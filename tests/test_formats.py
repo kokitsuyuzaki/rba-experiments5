@@ -118,3 +118,47 @@ def test_gc_and_paired_fraction():
     rna = RNA("demo", SEQ, dotbracket_to_pairs(DB))
     assert rna.gc == pytest.approx(6 / 12)
     assert rna.paired_fraction() == pytest.approx(8 / 12)
+
+
+def test_negative_partner_refused_by_default(tmp_path):
+    p = tmp_path / "neg.bpseq"
+    p.write_text("1 G 0\n2 A -1\n3 C 0\n")
+    with pytest.raises(ValueError, match="not a position"):
+        read_bpseq(p)
+
+
+def test_negative_partner_can_be_read_as_unpaired(tmp_path):
+    from rba5.formats import INVALID_PARTNER_REPAIRS
+
+    p = tmp_path / "neg2.bpseq"
+    p.write_text("1 G 0\n2 A -1\n3 C 0\n")
+    rna = read_bpseq(p, invalid_partner="unpaired")
+    assert rna.pairs == frozenset()
+    assert INVALID_PARTNER_REPAIRS[str(p)] == 1
+
+
+def test_offset_numbering_is_renumbered_not_rejected(tmp_path):
+    from rba5.formats import INDEX_GAP_REPAIRS
+
+    # A 5'-truncated file that kept the original numbering: 3..6, pairing 3-6.
+    p = tmp_path / "off.bpseq"
+    p.write_text("3 G 6\n4 A 0\n5 A 0\n6 C 3\n")
+    with pytest.raises(ValueError, match="not 1..n contiguous"):
+        read_bpseq(p)
+    rna = read_bpseq(p, invalid_partner="unpaired")
+    assert rna.seq == "GAAC"
+    assert rna.pairs == frozenset({(1, 4)})
+    assert INDEX_GAP_REPAIRS[str(p)] == 2
+
+
+def test_internal_numbering_gap_translates_surviving_pairs(tmp_path):
+    from rba5.formats import INVALID_PARTNER_REPAIRS
+
+    # Position 3 is missing; 1 pairs with 5 and 2 pairs with the absent 3.
+    p = tmp_path / "gap.bpseq"
+    p.write_text("1 G 5\n2 A 3\n4 A 0\n5 C 1\n")
+    rna = read_bpseq(p, invalid_partner="unpaired")
+    assert rna.seq == "GAAC"
+    # 1->5 survives as 1->4 after renumbering; 2->3 cannot be translated
+    assert rna.pairs == frozenset({(1, 4)})
+    assert INVALID_PARTNER_REPAIRS[str(p)] >= 1

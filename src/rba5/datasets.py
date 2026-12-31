@@ -10,12 +10,13 @@ changed list invalidates its cache.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import pathlib
 import pickle
 from collections.abc import Mapping
 
-from .formats import RNA, id_from_path, read_bpseq
+from .formats import INDEX_GAP_REPAIRS, INVALID_PARTNER_REPAIRS, RNA, id_from_path, read_bpseq
 
 DATA_ROOT = pathlib.Path(os.environ.get("RBA5_DATA_ROOT", "/data/rba5"))
 EXTRACT = DATA_ROOT / "extract"
@@ -63,7 +64,7 @@ def load(name: str, *, use_cache: bool = True) -> dict[str, RNA]:
         with key.open("rb") as fh:
             return pickle.load(fh)
 
-    out: dict[str, RNA] = {}
+    paths: list[pathlib.Path] = []
     for line in lst.read_text().splitlines():
         line = line.strip()
         if not line:
@@ -71,15 +72,48 @@ def load(name: str, *, use_cache: bool = True) -> dict[str, RNA]:
         p = base / line
         if not p.exists():  # lists are relative to the tarball's own data/ dir
             p = base / line.lstrip("./")
-        rna = read_bpseq(p, id_from_path(p))
+        paths.append(p)
+
+    # The published identifier is the file's basename, and that is what the
+    # authors' own result files key on, so it is kept wherever it is unique.
+    # RNAStrAlign reuses 44 basenames across its family directories (the same
+    # organism appears in SRP and tmRNA, for instance), and those are
+    # disambiguated by prefixing the family directory.
+    ids = [id_from_path(p) for p in paths]
+    seen: dict[str, int] = {}
+    for i in ids:
+        seen[i] = seen.get(i, 0) + 1
+    before_bad = dict(INVALID_PARTNER_REPAIRS)
+    before_gap = set(INDEX_GAP_REPAIRS)
+    out: dict[str, RNA] = {}
+    for p, short in zip(paths, ids):
+        rid = short if seen[short] == 1 else f"{p.parent.name}/{short}"
+        rna = read_bpseq(p, rid, invalid_partner="unpaired")
         if rna.rna_id in out:
-            raise ValueError(f"{name}: duplicate id {rna.rna_id}")
+            raise ValueError(f"{name}: duplicate id {rna.rna_id} ({p})")
         out[rna.rna_id] = rna
+    repairs = {
+        "n_invalid_partner_repairs": sum(
+            v - before_bad.get(k, 0) for k, v in INVALID_PARTNER_REPAIRS.items()
+        ),
+        "n_files_with_index_gaps": len(set(INDEX_GAP_REPAIRS) - before_gap),
+    }
     if use_cache:
         CACHE.mkdir(parents=True, exist_ok=True)
         with key.open("wb") as fh:
             pickle.dump(out, fh, protocol=5)
+        key.with_suffix(".repairs.json").write_text(json.dumps(repairs))
     return out
+
+
+def repairs(name: str) -> dict[str, int]:
+    """Annotation repairs applied when this dataset was last read from disk."""
+    rel, _root = REGISTRY[name]
+    side = CACHE / f"{name}.{_sha256(EXTRACT / rel)}.repairs.json"
+    if side.exists():
+        return json.loads(side.read_text())
+    load(name, use_cache=True)
+    return json.loads(side.read_text()) if side.exists() else {}
 
 
 def summarize(name: str, data: Mapping[str, RNA] | None = None) -> dict[str, float | int | str]:
@@ -99,4 +133,5 @@ def summarize(name: str, data: Mapping[str, RNA] | None = None) -> dict[str, flo
         "n_unpaired_structures": sum(1 for v in d.values() if not v.pairs),
         "list_file": str(list_file(name)),
         "list_sha256_16": _sha256(list_file(name)),
+        **repairs(name),
     }

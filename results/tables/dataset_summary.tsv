@@ -1,0 +1,11 @@
+dataset	n	len_min	len_median	len_max	len_mean	pairs_mean	n_with_ambiguous	n_unpaired_structures	list_file	list_sha256_16	n_invalid_partner_repairs	n_files_with_index_gaps
+TR0	10814	33	105	498	133.8	26.7	132	15	/data/rba5/extract/bpRNA/data/TR0-canonicals.lst	938919afbbd2f1f5	0	0
+VL0	1300	33	106	497	131.9	26.4	14	1	/data/rba5/extract/bpRNA/data/VL0-canonicals.lst	f59faecd84fd8e13	0	0
+TS0	1305	22	109	499	136.1	27.3	17	1	/data/rba5/extract/bpRNA/data/TS0-canonicals.lst	c69a6bdd38411b2f	0	0
+bpRNAnew	5401	33	92	489	110.0	23.7	13	0	/data/rba5/extract/bpRNAnew/data/bpRNAnew.nr500.canonicals.lst	8a938f6104fbf820	0	0
+TrainSetA	3166	10	114	734	199.1	52.8	2	0	/data/rba5/extract/Rivas/data/TrainSetA.lst	ef3b21d9e9862bf8	0	0
+TestSetA	592	10	74	768	164.5	44.8	13	0	/data/rba5/extract/Rivas/data/TestSetA.lst	e88e452503a3dfdf	0	0
+TrainSetB	1094	27	100	237	102.7	23.8	33	0	/data/rba5/extract/Rivas/data/TrainSetB.lst	75b434d1114cc7a5	0	0
+TestSetB	430	27	109	244	121.2	26.6	2	0	/data/rba5/extract/Rivas/data/TestSetB.lst	994871346e49c155	0	0
+archiveII	3966	28	120	1800	208.2	57.8	0	5	/data/rba5/extract/archiveII/data/archiveII.lst	1d87aed5a8a58378	0	0
+RNAStrAlign600-train	20923	30	117	600	155.7	43.2	1625	5	/data/rba5/extract/RNAStrAlign/data/RNAStrAlign600-train.lst	6541f3aff8ea233b	13	56
