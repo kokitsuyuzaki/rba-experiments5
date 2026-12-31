@@ -1,0 +1,2 @@
+method	n_shared	identical_structures	identical_fraction	mean_pair_jaccard	ours_under_f1_strict	ours_under_project_rule	theirs_under_f1_strict	theirs_under_project_rule	metric_effect_on_our_predictions	prediction_effect_under_f1_strict	published_own_paper	published_sincfold	authors_stated_reason
+MXfold2	1305	27	0.0207	0.5408	0.574829	0.574829	0.502317	0.502317	0.0	0.072512	0.575	0.502316665	authors re-trained all DL methods from scratch on the same partitions (PMC11163250); released checkpoints were not used
