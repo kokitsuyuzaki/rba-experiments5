@@ -55,7 +55,12 @@ PRIMARY_CONTROL = "C2"  # matched on source DB, length and GC; C1 is sensitivity
 
 def load(path: pathlib.Path) -> pd.DataFrame:
     d = pd.read_csv(path, sep="\t")
-    d = d[d.status == "ok"].copy()
+    # "ok;reused_from_legacy" marks a run whose training list was verified
+    # byte-identical before and after the control-arm fix, so its result still
+    # stands.  An exact match on "ok" silently dropped those rows, which on
+    # this table meant dropping the full-training-set arm the figure is
+    # measured against.
+    d = d[d.status.str.startswith("ok")].copy()
     # The arm and the removal seed come from the one parser the training
     # script uses, so the figure cannot disagree with the runs about which arm
     # a result belongs to.  C1 and C2 stay distinct.

@@ -1,0 +1,2 @@
+condition	label	n_removed	n_train_removal	f_full	f_removal	n_runs_removal	f_random	n_runs_random	control_arm	n_removal_seeds	sd_random	total_drop	cost_of_less_data	cost_of_losing_relatives	f_random_C1	n_runs_random_C1	cost_of_losing_relatives_C1
+E4_id70	≥ 70% identity	1399	9415	0.534918	0.523201	1	0.524852	3	C2	3	0.003482	0.011717	0.010066	0.001651	0.526438	1	0.003237
