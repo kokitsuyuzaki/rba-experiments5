@@ -7,3 +7,4 @@ wrote /data/rba5/ablation/runs_gpu/ablation_results.tsv
 2026-12-31T08:47:51+00:00 GPU has 44 GiB free, starting
 4 runs over 4 variants, 1 at a time, 3 epochs each
   E4_id70_B              seed 1  ok           F=0.523201  66.8 min
+  E4_id70_C_seed1        seed 1  ok           F=0.528445  60.6 min

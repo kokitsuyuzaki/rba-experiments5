@@ -1,1 +1,3 @@
 5 runs over 5 variants, 3 at a time, 3 epochs each
+Terminated                 python scripts/ablation/train_mxfold2_variants.py --variants /data/rba5/ablation/TR0_TS0 --test TS0 --test-list /data/rba5/extract/bpRNA/data/TS0-canonicals.lst --outdir /data/rba5/ablation/runs_cpu --epochs 3 --jobs 3 --seeds 1 --gpu -1 --only E0_full E6_family
+PHASE8 CPU DONE
