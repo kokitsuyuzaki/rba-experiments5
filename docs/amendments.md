@@ -325,3 +325,103 @@ shift 許容を認めるかで変わる。
 Tier D は対応のある検定から除外するが、記述的な定量比較までは禁じない
 (`docs/analysis_plan.md` の Tier 定義)。
 本監査は後者であり、信頼区間は付けない。
+
+---
+
+## A-11 (2026-12-31) 最近傍の同率処理を 1 箇所に統一
+
+**事前規定の変更ではなく実装の誤りの修正である。**
+
+`docs/analysis_plan.md` §2 が定める規則は
+
+1. identity 最大
+2. 次に alignment score 最大
+3. 次に**クエリの長さに最も近い**鋳型
+4. 次に template id の辞書順最小
+
+である。`src/rba5/nnsearch.py` はこの通りだが、
+解析スクリプト 3 本が独自の写しを持っており、
+3 番目が `-abs(template_length)` と書かれていた。
+長さは正なのでこれは「全体で最も短い鋳型」を選ぶ規則であり、
+さらに 4 番目が存在しないため、残った同率は
+候補リストの到着順という再現性のない基準で決まっていた。
+
+影響: TS0 の 1,305 本のうち **3 本**で選ばれる鋳型が変わっていた
+(bpRNA_CRW_53777, bpRNA_RFAM_17374, bpRNA_RFAM_35704)。
+
+修正後、F0 は保存済み B1f と**鋳型 ID・転写された塩基対集合・F1 の
+すべてで 1,305 本全件一致**する (F1 の差は 1e-9 未満、塩基対集合は完全一致)。
+
+規則は `nnsearch.rank_key` / `distance_key` / `pick` の 1 箇所のみに置き、
+`search_one` もこれを呼ぶ。`tests/test_tie_breaking.py` の 12 件で固定した。
+
+## A-12 (2026-12-31) Phase 8 の実行識別子
+
+`train_stamp.json` が出力ディレクトリ共有だったため、
+各 run が直前の run の鍵を上書きしていた。
+`--jobs` が 2 以上なら互いの stamp を見て自分の学習済みモデルを削除し、
+逐次実行でも完了済み条件を再実行すると他条件の鍵を見て再学習していた。
+stamp を run 固有のディレクトリに移し、
+訓練リストのハッシュと件数、condition、arm、removal_seed、
+training_seed、epochs、architecture、device、コード版を記録する。
+
+条件名の解析 `stem.replace("_B","").split("_C_")[0]` は
+対照腕の名前に 1 つも一致しない。
+`E4_id70_C2_rseed3` はそのまま返り、`n_removed` が空欄になっていた。
+`parse_variant` に置き換え、`tests/test_variant_naming.py` の 11 件で固定した
+(うち 1 件は旧式を明示した回帰ガード)。
+
+完了判定を「ファイルが存在する」から
+「結果が test list を ID と件数で完全に覆う」に変更した。
+結果は 1 run ごとに書き出す (従来は batch 終了時のみで、
+中断すると完了済み run をすべて失っていた)。
+
+Figure 5 は C1 と C2 を単一の arm "C" に平均していた。
+マッチ済み対照と非マッチ対照を混ぜることになる。
+C2 を主対照、C1 を併記 (プールしない) に変更し、
+`n_removed` に `n_train` を代入していた誤りも直した。
+
+## A-13 (2026-12-31) 探索的: 正解構造の生成過程の直接検証
+
+**結果を見た後に追加した解析であり探索的である。**
+
+bpRNA の原著 (Danaee et al. 2018, PMC6009582) は生成手順を明示している。
+
+> For each family, we projected consensus structures to individual sequences
+> using multiple sequence alignments provide by RFAM and custom perl scripts.
+> Base-paired positions in the consensus structure were mapped to individual
+> sequences, while removing gaps in the alignment
+
+これは構造転写が行う操作そのものである。
+従来この対応は推測だったが、今回は直接検証した。
+
+Rfam **12.2** (bpRNA が使った版、2016-12) の seed alignment から
+`cmbuild` で各ファミリーの CM を作り、`cmalign` で各 RNA を整列し、
+SS_cons の括弧対をギャップ除去でクエリ座標に射影して、
+bpRNA が配布する正解構造と比較する。
+現行の家族判定は Rfam 15.2 の cmscan によるものであり、
+**生成時の release とは別物**として扱う。
+
+TS0 の結果 (1,210 本中 1,204 本が整列、6 本は 12.2 に家族が存在しない):
+
+| 由来 DB | n | 正解塩基対 | 射影が再現 | 比 | 中央値 | ≥99% |
+|---|---|---|---|---|---|---|
+| RFAM | 1049 | 26412 | 24725 | **0.9361** | 1.0000 | 739/1043 |
+| CRW | 94 | 2663 | 1944 | 0.7300 | 0.9545 | 44/94 |
+| SPR | 20 | 409 | 392 | 0.9584 | 0.9524 | 9/20 |
+| tmRNA | 20 | 1439 | 1039 | 0.7220 | 0.7335 | **0/20** |
+| RNP | 17 | 1528 | 1020 | 0.6675 | 0.7143 | **0/17** |
+| SRP | 10 | 848 | 554 | 0.6533 | 0.6601 | **0/10** |
+
+RFAM 由来では正解構造が実質的にコンセンサス射影そのものであり、
+比較解析由来の DB ではそうならない。
+構造が生物学的に保存されているだけなら全 DB で高い一致が出るはずで、
+実際 70% 前後までは出る。識別する統計量は ≥99% の件数であり、
+RFAM の 71% に対し tmRNA・RNP・SRP は 0 件である。
+
+**この解析が示さないこと**:
+射影と一致する塩基対は共通由来と**整合的**なだけで、
+真に保存された塩基対も一致する。
+また bpRNA は Rfam 提供の alignment を使っており、
+`cmalign` による再整列は手順の再現であって同一カラムの再現ではない。
+SPR は n=20 で 0.958 と高く、例外として記録する。

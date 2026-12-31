@@ -1,0 +1,51 @@
+Collecting flash-attn
+  Downloading flash_attn-2.8.3.post2.tar.gz (8.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.5/8.5 MB 134.8 MB/s  0:00:00
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Preparing metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [31 lines of output]
+      
+      
+      torch.__version__  = 2.5.1+cu121
+      
+      
+      Traceback (most recent call last):
+        File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 406, in <module>
+          main()
+        File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 381, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 181, in prepare_metadata_for_build_wheel
+          return hook(metadata_directory, config_settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/setuptools/build_meta.py", line 380, in prepare_metadata_for_build_wheel
+          self.run_setup()
+        File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+        File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ^^^^^^^^^^^^^^^^^^^^
+        File "<string>", line 227, in <module>
+        File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1078, in CUDAExtension
+          library_dirs += library_paths(cuda=True)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 1209, in library_paths
+          if (not os.path.exists(_join_cuda_home(lib_dir)) and
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/utils/cpp_extension.py", line 2416, in _join_cuda_home
+          raise OSError('CUDA_HOME environment variable is not set. '
+      OSError: CUDA_HOME environment variable is not set. Please set it to your CUDA install root.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> flash-attn
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.

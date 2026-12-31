@@ -1,0 +1,33 @@
+1210 RNAs over 585 families (source filter: none)
+2588 families in the Rfam 12.2 seed release
+  25/585 families
+  50/585 families
+  75/585 families
+  100/585 families
+  125/585 families
+  150/585 families
+  175/585 families
+  200/585 families
+  225/585 families
+  250/585 families
+  275/585 families
+  300/585 families
+  325/585 families
+  350/585 families
+  375/585 families
+  400/585 families
+  425/585 families
+  450/585 families
+  475/585 families
+  500/585 families
+  525/585 families
+  550/585 families
+  575/585 families
+
+1210 RNAs: 1204 aligned, 6 in a family absent from 12.2, 0 whose model would not build, 0 did not align
+reference pairs reproduced by the consensus projection: 29674/33299 = 0.8911 (ratio of sums)
+per-RNA explained share: median 1.0000, mean 0.9158
+  RNAs with at least 50% of their reference pairs explained: 1155/1204
+  RNAs with at least 90% of their reference pairs explained: 937/1204
+  RNAs with at least 99% of their reference pairs explained: 792/1204
+wrote results/tables/consensus_provenance_TS0.tsv
