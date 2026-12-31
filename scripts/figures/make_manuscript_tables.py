@@ -126,6 +126,37 @@ def table3() -> str:
             + "\n: {tbl-colwidths=\"[18,10,7,7,7,7,8,18,6,12]\"}\n")
 
 
+def table4() -> str:
+    """ArchiveII split by whether the test sequence is in the training split.
+
+    The exposure counts and the accuracy are two separate facts until they are
+    crossed, and this crosses them.  Intervals are over ArchiveII's own family
+    labels, of which the three strata hold six, three and nine, so they are
+    wide by construction and the point estimates carry most of the message.
+    """
+    d = pd.read_csv(REPO / "results/tables/archiveII_exposure_strata.tsv", sep="\t")
+    rows = [[r["exposure"], f"{r['n']}", f"{r['n_families']}",
+             f"{r['UFold']:.3f}", f"{r['1-NN transfer']:.3f}",
+             f"{r['retrieval or fold']:.3f}", f"{r['RNAfold']:.3f}",
+             (f"{r['UFold - 1-NN transfer']:+.3f} ["
+              + ", ".join(f"{float(x):+.3f}" for x in
+                          r['1-NN transfer CI'].strip('[]').split(', ')) + "]")]
+            for r in d.to_dict("records")]
+    header = ["exposure", "n", "families", "UFold", "1-NN transfer",
+              "retrieval or fold", "RNAfold", "UFold - transfer, 95% CI"]
+    caption = (
+        "Table 4. UFold's ArchiveII subset split by whether the test sequence "
+        "occurs in the training split, scored under UFold's own rule. Intervals "
+        "are bootstrapped over ArchiveII's own family labels, of which the three "
+        "strata hold six, three and nine, so they are wide by construction. The "
+        "retrieval pool is the RNAStrAlign distribution released with MXfold2, "
+        "not UFold's own unreleased split.")
+    return (caption + "\n\n| " + " | ".join(header) + " |\n"
+            + "|:--|--:|--:|--:|--:|--:|--:|:--|\n"
+            + "\n".join("| " + " | ".join(r) + " |" for r in rows)
+            + "\n: {tbl-colwidths=\"[21,5,7,8,11,13,8,22]\"}\n")
+
+
 # The Japanese manuscript carries the same tables with translated captions;
 # the cells come from the same call, so the two languages cannot drift apart.
 CAPTION_JA = {
@@ -140,6 +171,12 @@ CAPTION_JA = {
         "Rfam 族クラスタでブートストラップした。"
         "優位が失われても、その主張が競合手法を名指ししていた場合、"
         "原著の主張が偽になるわけではない。最良の競合は @fig-audit に示す。"),
+    4: ("表 4. UFold の ArchiveII 部分集合を、テスト配列が訓練分割に現れるか"
+        "どうかで分けたもの。採点は UFold 自身の規則による。"
+        "区間は ArchiveII 自身の族ラベルでブートストラップしており、"
+        "3 層の族数はそれぞれ 6、3、9 である。したがって区間は構造的に広い。"
+        "検索プールは UFold 自身の (未公開の) 分割ではなく、"
+        "MXfold2 とともに配布された RNAStrAlign 分布である。"),
 }
 HEADER_JA = {
     "test set": "テスト集合", "training set": "訓練集合", "n": "n",
@@ -153,7 +190,12 @@ HEADER_JA = {
     "best comp.": "最良競合", "orig. margin": "original margin",
     "audited margin": "audited margin",
     "paired difference, 95% CI": "対応のある差と 95% CI", "verdict": "判定",
+    "exposure": "露出", "families": "族数",
+    "UFold": "UFold", "UFold - transfer, 95% CI": "UFold − 転写と 95% CI",
 }
+CELL_JA = {"same sequence and structure": "同一配列かつ同一構造",
+           "same sequence only": "同一配列のみ",
+           "not in training": "訓練集合にない"}
 VERDICT_JA = {"supported flip": "支持された逆転", "lead retained": "優位を保持",
               "numeric flip unsupported": "数値上の逆転 (支持されず)", "numeric flip": "数値上の逆転", "tie within rounding": "丸めの範囲で同点"}
 
@@ -166,14 +208,14 @@ def to_japanese(md: str) -> str:
     cells = [c.strip() for c in header.strip("|").split("|")]
     body[0] = "| " + " | ".join(HEADER_JA.get(c, c) for c in cells) + " |"
     for i, l in enumerate(body):
-        for en, ja in VERDICT_JA.items():
+        for en, ja in list(VERDICT_JA.items()) + list(CELL_JA.items()):
             l = l.replace("| " + en + " |", "| " + ja + " |")
         body[i] = l
     return "\n".join(body) + "\n"
 
 
 def main() -> None:
-    for i, fn in enumerate((table1, table2, table3), start=1):
+    for i, fn in enumerate((table1, table2, table3, table4), start=1):
         md = fn()
         (OUT / f"_table{i}.md").write_text(md)
         (OUT / f"_table{i}_ja.md").write_text(CAPTION_JA[i] + "\n\n" + to_japanese(md))

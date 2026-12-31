@@ -167,7 +167,7 @@ def main() -> None:
                 "baseline": b, "is_primary_baseline": b == PRIMARY_BASELINE,
                 "proposed_method": proposed_row["method"], "proposed_published": proposed,
                 "best_competitor": best_name, "best_competitor_value": best_value,
-                "baseline_value": round(mean, 4),
+                "baseline_value": round(mean, 6),
                 **{k: round(v, 4) for k, v in m.items()},
                 "verdict": classify_flip(proposed, best_value, mean, decimals=decimals, supported=supported),
                 "baseline_beats_best_competitor": mean > best_value

@@ -38,24 +38,32 @@ TITLE = {
     "A01-T2-famwise": "MXfold2 Table 2, family-wise (bpRNA-new)",
     "A01-F3-TestSetA": "MXfold2 Figure 3, TestSetA",
     "A01-F3-TestSetB": "MXfold2 Figure 3, TestSetB",
+    "A02-ArchiveII": "UFold Figure 2, ArchiveII (393)",
+    "A02-TS0": "UFold Figure 3, TS0",
 }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--audited", default="results/tables/audited_tables_A01_MXfold2.tsv")
-    ap.add_argument("--audit", default="results/tables/claim_audit_A01_MXfold2.tsv")
+    ap.add_argument("--audited", nargs="+",
+                    default=["results/tables/audited_tables_A01_MXfold2.tsv",
+                             "results/tables/audited_tables_A02_UFold.tsv"])
+    ap.add_argument("--audit", nargs="+",
+                    default=["results/tables/claim_audit_A01_MXfold2.tsv",
+                             "results/tables/claim_audit_A02_UFold.tsv"])
     ap.add_argument("--out", default="results/figures/figure3_claim_audit.pdf")
     args = ap.parse_args()
 
     use_style()
-    tab = pd.read_csv(args.audited, sep="\t")
+    tab = pd.concat([pd.read_csv(f, sep="\t") for f in args.audited],
+                    ignore_index=True)
     # the audited table names the row's part as `kind`; published rows carry the
     # paper's printed value, added rows carry only ours
     tab["role"] = tab["kind"].replace({"added_baseline": "baseline"})
     tab["value"] = tab["published"].where(tab["published"].notna(),
                                           tab["reconstructed"]).astype(float)
-    aud = pd.read_csv(args.audit, sep="\t")
+    aud = pd.concat([pd.read_csv(f, sep="\t") for f in args.audit],
+                    ignore_index=True)
 
     comparisons = [c for c in TITLE if c in set(tab.comparison_id)]
     fig = plt.figure(figsize=(10.4, 1.05 + 1.35 * len(comparisons)))

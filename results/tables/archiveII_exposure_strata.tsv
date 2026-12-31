@@ -1,0 +1,4 @@
+exposure	n	n_families	UFold	1-NN transfer	UFold - 1-NN transfer	1-NN transfer CI	retrieval or fold	UFold - retrieval or fold	retrieval or fold CI	RNAfold
+same sequence and structure	170	6	0.9386	1.0	-0.0614	[-0.1201, -0.0206]	1.0	-0.0614	[-0.1201, -0.0206]	0.5549
+same sequence only	33	3	0.9017	0.9525	-0.0508	[-0.0979, +0.0000]	0.9525	-0.0508	[-0.0979, +0.0000]	0.5991
+not in training	190	9	0.8866	0.8542	0.0324	[-0.0123, +0.0794]	0.8736	0.013	[-0.0478, +0.0536]	0.6263
