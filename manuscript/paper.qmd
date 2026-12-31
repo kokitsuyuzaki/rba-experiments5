@@ -409,6 +409,15 @@ unseen families. The paper describes the augmentation in its own words
 > to generate predicted structures on the synthetic data and treat them as
 > ground truth.
 
+![The route UFold's synthetic training data took (a): bpRNA-new test
+sequences are mutated, CONTRAfold labels the mutants, the mutants become
+training data, and the model is then evaluated on the originals. The
+reference structures never travel this route, which is what makes this
+test-input exposure and pseudo-label transfer rather than direct label
+leakage. (b) How much of the test set is a parent. (c) How far each child
+sits from its parent, against the 20--30% the Methods
+describes.](../results/figures/figure7_augmentation.pdf){#fig-augmentation width=100%}
+
 This is stated, not concealed, and we treat it as a design choice to be
 measured rather than a fault to be alleged. The released augmented file names
 each synthetic sequence's parent in its FASTA header, so the parentage can be
@@ -650,9 +659,17 @@ Stating this explicitly is part of the design. The retraining experiments ---
 removing training RNAs above identity thresholds, and separately removing the
 same number at random, matched on length, GC content and provenance, so that
 the cost of losing relatives can be told from the cost of losing data --- are
-implemented and their training-set variants defined, but not executed; they
-need the reverse neighbour search and Rfam annotation of TR0, which were
-still running. Foundation-model pretraining audits are limited by access:
+implemented, and their training-set variants are now built and counted: of
+TR0's 10,814 sequences, removing everything at or above 70% identity to TS0
+takes 1,399, at 60% takes 4,669, same-family takes 6,776 and same-clan takes
+4,215, each with a size-matched random-removal arm at three seeds. Exact and
+90% removal take nothing at all, which is itself worth recording: the
+TR0/TS0 split is already clean at high identity, so the transfer baseline's
+0.734 there comes from genuine homology below 80% rather than from
+duplicates. The retraining is queued but not finished: the one GPU available
+is shared with another project and the runs wait for memory rather than
+compete for it. The numbers are therefore absent from this version, and we
+would rather say so than report a drop without its control. Foundation-model pretraining audits are limited by access:
 ERNIE-RNA's pretraining corpus returns HTTP 403. Two 2026 preprints could not
 be read in full and their axes are marked unknown rather than absent. The
 full list, with reason codes, is `docs/blockers.md`.
