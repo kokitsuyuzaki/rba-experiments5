@@ -243,20 +243,40 @@ Genome Biology や PLOS Computational Biology を狙うなら 2 を埋めるべ�
 
 ## 14. 実行できなかった実験と具体的な阻害要因
 
-`docs/blockers.md` に理由コード付きで 8 件。主なもの:
+`docs/blockers.md` に理由コード付きで 9 件。主なもの:
 
 | ID | 件名 | コード | 具体的な阻害要因 |
 |---|---|---|---|
-| BL-02 | CHANRG / Shifu の全文 | B-ACCESS | プレプリントで PMC に未収載 |
-| BL-03 | "Gauging Generalizability" (2026) | B-ACCESS | Europe PMC にも Crossref にも一致する記録がない。捏造を避けるため引用しない |
+| BL-02 | CHANRG / Shifu の全文 | B-ACCESS | プレプリントで PMC に未収載。競合行列では unknown のまま |
+| BL-03 | "Gauging Generalizability" (2026) | — | **解消。** 機械的な選別で PMC12990807 として解決し、全文取得。§12 参照 |
 | BL-04 | ERNIE-RNA 事前学習コーパス | B-ACCESS | figshare が 403 |
-| BL-06 | 基盤モデルの事前学習からの再実行 | B-COMPUTE | GPU 1 枚では非現実的 |
-| — | Phase 8 再学習 | (時間) | TR0 の Rfam 注釈と逆向き近傍探索が走行中 |
-| — | UFold の TS0 / bpRNA-new 再実行 | B-DEFECT | 配布コードが曖昧塩基で例外を投げる。最小修正を当てて実行中 |
+| BL-06 | 基盤モデルの事前学習からの再実行 | B-COMPUTE | GPU 1 枚では非現実的。計画どおり配布された重みのみを使う |
+| BL-09 | Phase 8 の再学習 | B-COMPUTE | **実行中。** GPU を別プロジェクトと共有しており空きが 0–4.5 GiB。E6 群を CPU で、残りを GPU の空き待ちで走らせている。CPU は GPU の 15.6 倍遅く、1 群に約 8 時間 |
+| — | UFold の TS0 / bpRNA-new 再実行 | B-DEFECT | **解消。** 配布コードが曖昧塩基で例外を投げる。1 行の修正を当てて実行済み |
+
+実行できていないのは実質的に Phase 8 の学習結果だけであり、
+その手前 (変種の作成、対照群の設計、図とその source data を作るスクリプト) は
+すべて揃っている。
 
 ## 15. コミットの粒度
 
-4 コミット。基盤 (ライブラリ・計画・最初の復元)、
-A01 の Table 2 再現と監査、類似度解析とヌル較正、
-Phase 1 の新規性評価と Rivas ベンチマークと最初の 3 図、
-ArchiveII の測定と UFold 拡張の追跡と原稿。
+18 コミット。実装・設定・集計・原稿を、1 つの判断が 1 つのコミットになるように分けた。
+
+- `e4d70ac Initial commit`
+- `c76d89c Phase 1-5 foundation: the library, the plan, and the first reconstruction`
+- `5e2a3cb A01 MXfold2: Table 2 reproduced to the third decimal, and audited`
+- `5c3002c Where the model's advantage lives, and what 0.52 identity actually means`
+- `8ff2ced Phase 1 novelty, the Rivas benchmark audited, and the first three figures`
+- `14006c0 The ArchiveII benchmark, measured: a copy scores 0.926 where UFold reports 0.91`
+- `3207c3b UFold rerun at 0.9104, both manuscripts rendering, and the final report`
+- `e2512b4 A02 UFold audited: both published rows reproduced, and a bug in our own id parsing`
+- `30b8613 Cold reader's findings fixed, and the one analysis it said was missing`
+- `d65d7b7 Verifier's findings: one claim withdrawn, several numbers corrected`
+- `abcb44e The second UFold checkpoint resolved, and the teacher comparison restored`
+- `256b15f Four analysis decisions logged, with what had been seen when each was made`
+- `9dd08f3 Figure 7, the Phase 8 variants, and a GPU that belongs to someone else`
+- `133791f BL-03 resolved, and it costs us a novelty claim`
+- `b82a25c The repository scaffolding the plan asks for: Snakefile, envs, versions, supplementary`
+- `449f185 The paper says what was checked independently, and what was not`
+- `70b5b6d Phase 8 goes to CPU, because the GPU is not coming free`
+- `33f46b0 Throttle the CPU run so the other project on this machine can still work`
