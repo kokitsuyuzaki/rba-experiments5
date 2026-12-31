@@ -41,3 +41,17 @@ three testing experiments」がどちらを指すかは本文から確定でき�
 
 ArchiveII は `ufold_train.pt` で F1 = 0.9104 となり公表値 0.91 と一致するので、
 少なくとも ArchiveII についてはこれが該当するチェックポイントである。
+
+## Patch 4: dump the predicted base pairs (2026-12-31)
+
+`ufold_test.py` reports scores and discards the predictions. The commented-out
+`get_ct_dict_fast` calls in the released file show the authors had a way to
+write them and turned it off. To decompose which base pairs the model
+contributes over the transfer baseline (analysis plan §10), the pairs
+themselves are needed, so a block guarded by `RBA5_UFOLD_PAIRS` writes one
+`<id>.pairs` file per sequence: upper triangle of the thresholded contact map,
+1-based, tab separated, which is how the rest of this project writes pairs.
+
+The block reads `map_no_train`, the same tensor `evaluate_exact_new` is given,
+so the dumped pairs are by construction the ones that produced the reported
+score. Nothing is changed when the variable is unset.

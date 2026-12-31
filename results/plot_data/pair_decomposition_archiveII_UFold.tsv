@@ -1,0 +1,394 @@
+rna_id	stratum	family	n_ref	both	model_only	transfer_only	missed_by_transfer	hit_by_transfer	model_beyond	novel_right
+srp_Zea.mays._X14661	same sequence and structure	srp	99	90	0	9	0	99	14	0
+5s_Drosophila-teissieri-1	not in training	5s	36	36	0	0	0	36	0	0
+grp1_a.I1.e.B.yamatoana.JCM2896.C1.SSU.943	not in training	grp1	140	79	46	4	57	83	67	46
+RNaseP_M.barkeri	not in training	RNaseP	111	12	78	0	99	12	92	78
+srp_Leis.braz._AY722725	same sequence and structure	srp	12	12	0	0	0	12	1	0
+5s_Xenopus-borealis-4	same sequence and structure	5s	36	36	0	0	0	36	0	0
+tmRNA_Arth.spec._CP000454_1-369	same sequence and structure	tmRNA	98	93	0	5	0	98	19	0
+srp_Aspe.fumi._GSP-41122	same sequence and structure	srp	86	77	0	9	0	86	19	0
+tmRNA_Acti.acti._TRW-272556_1-366	same sequence and structure	tmRNA	100	95	0	5	0	100	11	0
+5s_Methylobacterium-extorquens-1	same sequence and structure	5s	35	35	0	0	0	35	0	0
+RNaseP_S.castellii	same sequence only	RNaseP	84	72	7	4	8	76	39	7
+tRNA_tdbR00000192-Saccharomyces_cerevisiae-4932-Lys-CUU	not in training	tRNA	21	21	0	0	0	21	0	0
+tRNA_tdbR00000327-Enterobacteria_phage_T4-10665-Gln-NUG	not in training	tRNA	20	20	0	0	0	20	0	0
+srp_Sino.meli._AL591782	not in training	srp	7	7	0	0	0	7	0	0
+tmRNA_Baci.anth._AE016879_1-355	same sequence and structure	tmRNA	98	95	0	3	0	98	5	0
+5s_Emericella-nidulans-4	not in training	5s	35	35	0	0	0	35	1	0
+5s_Xenopus-tropicalis-1	not in training	5s	35	35	0	0	0	35	0	0
+tRNA_tdbR00000412-Candida_cylindracea-44322-Ser-CGA	not in training	tRNA	21	21	0	0	0	21	2	0
+5s_Fusarium-asiaticum-7	not in training	5s	35	35	0	0	0	35	0	0
+tRNA_tdbR00000358-Escherichia_coli-562-Arg-CU	same sequence and structure	tRNA	21	21	0	0	0	21	0	0
+5s_Xenopus-laevis-1	same sequence and structure	5s	36	36	0	0	0	36	0	0
+RNaseP_D.radiodurans-g	same sequence only	RNaseP	140	116	8	12	12	128	38	8
+tRNA_tdbR00000054-Saccharomyces_cerevisiae-4932-Glu-3UC	not in training	tRNA	20	20	0	0	0	20	0	0
+RNaseP_S.faciem	not in training	RNaseP	86	73	6	6	7	79	24	6
+tRNA_tdbR00000261-Cucumis_sativus-3659-Leu-NAA	not in training	tRNA	21	20	1	0	1	20	1	1
+srp_Psyc.sp.._CP000713	not in training	srp	24	13	0	6	5	19	12	0
+5s_Brevibacterium-helvolum-1	same sequence only	5s	33	31	0	0	2	31	0	0
+RNaseP_S.lividans	not in training	RNaseP	130	114	4	4	12	118	14	4
+5s_Paracoccus-sp.-1	not in training	5s	35	35	0	0	0	35	0	0
+srp_Stre.pyog._AE006489	same sequence and structure	srp	26	25	0	1	0	26	4	0
+5s_Cunninghamella-elegans-1	not in training	5s	37	35	1	0	2	35	5	1
+tmRNA_Legi.pneu._CR628337_1-406	same sequence and structure	tmRNA	96	90	0	6	0	96	22	0
+5s_Nocardia-asteroides-1	not in training	5s	34	33	1	0	1	33	1	1
+5s_Bartonella-henselae-2	same sequence and structure	5s	34	34	0	0	0	34	0	0
+5s_Mycoplasma-mycoides-1	not in training	5s	28	27	1	0	1	27	3	1
+srp_Esch.coli._BA000007	same sequence and structure	srp	38	38	0	0	0	38	1	0
+RNaseP_SM-A1113	not in training	RNaseP	81	62	7	7	12	69	18	7
+tmRNA_uncu.bact._TRW-32033-1_1-354	same sequence and structure	tmRNA	102	86	0	16	0	102	22	0
+RNaseP_ESH212C	not in training	RNaseP	102	61	37	1	40	62	40	37
+tRNA_tdbR00000389-Bacillus_subtilis-1423-Ser-GGA	same sequence only	tRNA	21	21	0	0	0	21	0	0
+5s_Pseudomonas-syringae-4	not in training	5s	34	34	0	0	0	34	0	0
+5s_Methanococcus-vannielii-1	not in training	5s	33	22	3	7	4	29	10	3
+RNaseP_Prochlorococcus-TAK9803-2	not in training	RNaseP	88	69	6	6	13	75	18	6
+5s_Ralstonia-solanacearum-2	not in training	5s	31	30	0	1	0	31	0	0
+5s_Escherichia-coli-15	not in training	5s	36	36	0	0	0	36	0	0
+grp1_a.I1.e.C.grayi.UNK.SSU.1516	not in training	grp1	64	0	54	0	64	0	81	54
+5s_Leifsonia-xyli-1	not in training	5s	34	34	0	0	0	34	0	0
+srp_Caul.cres._AE005673	not in training	srp	21	19	0	2	0	21	7	0
+5s_Bacillus-cereus-8	same sequence and structure	5s	32	32	0	0	0	32	0	0
+tmRNA_Lact.brev._CP000416_1-372	same sequence and structure	tmRNA	94	88	0	6	0	94	21	0
+5s_Tuberoidobacter-mutans-1	same sequence and structure	5s	31	31	0	0	0	31	0	0
+srp_Stre.pneu._AE008386	same sequence and structure	srp	21	21	0	0	0	21	2	0
+grp1_a.I1.b.S.hofmanii.C3.tMET	not in training	grp1	71	56	11	1	14	57	13	11
+RNaseP_W.fluorescens	same sequence and structure	RNaseP	50	49	0	1	0	50	27	0
+srp_Dani.rrer._CU179657	same sequence and structure	srp	88	80	0	8	0	88	7	0
+srp_Meth.vann._CP000742	not in training	srp	8	7	0	0	1	7	0	0
+RNaseP_F.antarctica	same sequence only	RNaseP	92	83	0	5	4	88	7	0
+5s_Anthopleura-japonica-1	same sequence and structure	5s	36	36	0	0	0	36	0	0
+5s_Thermotoga-neapolitana-1	not in training	5s	33	22	4	0	11	22	6	4
+tmRNA_Tric.eryt._CP000393_1-398	same sequence and structure	tmRNA	106	86	0	20	0	106	26	0
+RNaseP_M.bovis	same sequence only	RNaseP	131	111	7	8	12	119	33	7
+telomerase_AF221909.98-496	same sequence and structure	telomerase	96	87	0	9	0	96	25	0
+RNaseP_K.polysporus	same sequence and structure	RNaseP	54	49	0	5	0	54	22	0
+RNaseP_PS24	not in training	RNaseP	111	96	8	5	10	101	29	8
+5s_Bacillus-subtilis-5	same sequence and structure	5s	32	32	0	0	0	32	0	0
+tRNA_tdbR00000450-Haloferax_volcanii-2246-Val-GAC	not in training	tRNA	20	18	2	0	2	18	2	2
+tmRNA_Synt.acid._CP000252_1-356	same sequence and structure	tmRNA	72	53	0	19	0	72	52	0
+RNaseP_ESH7-16	not in training	RNaseP	93	73	7	8	12	81	20	7
+16s_T.gondii_domain4	not in training	16s	50	10	30	3	37	13	37	30
+grp1_a.I1.e.C.ellipsoidea.IAMC-87.C1.SSU.1506	not in training	grp1	134	112	14	7	15	119	48	14
+5s_Streptomyces-avermitilis-3	not in training	5s	33	33	0	0	0	33	0	0
+5s_Fusarium-cerealis-7	not in training	5s	35	35	0	0	0	35	3	0
+5s_Chlorella-sp.-1	same sequence only	5s	31	31	0	0	0	31	0	0
+srp_Clos.botu._CP000727	same sequence and structure	srp	71	68	0	3	0	71	7	0
+tmRNA_Porp.ging._TRW-242619_1-407	not in training	tmRNA	109	65	43	1	43	66	54	43
+5s_Methanothermobacter-thermautotrophicus-5	not in training	5s	34	32	2	0	2	32	2	2
+5s_Emericella-nidulans-3	not in training	5s	36	36	0	0	0	36	1	0
+tRNA_tdbR00000043-Haloferax_volcanii-2246-Glu-NUC	not in training	tRNA	21	20	1	0	1	20	1	1
+5s_Desulfovibrio-vulgaris-2	not in training	5s	34	31	1	1	2	32	1	1
+5s_Pythium-torulosum-1	not in training	5s	37	37	0	0	0	37	1	0
+tmRNA_Lact.case._CP000423_1-364	same sequence and structure	tmRNA	101	94	0	7	0	101	16	0
+srp_Dros.mela._AC095014	same sequence and structure	srp	101	101	0	0	0	101	5	0
+tRNA_tdbR00000140-Escherichia_coli-562-His-QUG	same sequence only	tRNA	21	21	0	0	0	21	0	0
+srp_Ther.mela._CP000716	not in training	srp	9	8	1	0	1	8	1	1
+5s_Fusarium-lunulosporum-5	not in training	5s	35	34	1	0	1	34	2	1
+srp_Popu.trem._BU866844	same sequence and structure	srp	93	90	0	3	0	93	13	0
+16s_Z.mays_domain4	not in training	16s	41	23	2	16	2	39	18	2
+tmRNA_Neis.gono._TRW-242231_1-363	not in training	tmRNA	108	107	1	0	1	107	5	1
+tRNA_tdbR00000382-Haloferax_volcanii-2246-Ser-MGA	not in training	tRNA	22	22	0	0	0	22	0	0
+tmRNA_Vibr.chol._U39068_1-367	same sequence and structure	tmRNA	102	98	0	4	0	102	12	0
+5s_Mycoplasma-pulmonis-1	not in training	5s	21	17	1	3	1	20	8	1
+srp_Rick.typh._AE017197	not in training	srp	22	9	4	0	13	9	8	4
+RNaseP_SM-A2237	not in training	RNaseP	89	74	7	3	12	77	14	7
+srp_Stre.pyog._CP000017	same sequence and structure	srp	26	25	0	1	0	26	4	0
+5s_Ustilago-hordei-1	same sequence and structure	5s	35	35	0	0	0	35	0	0
+tRNA_tdbR00000499-Halobacterium_salinarum-2242-Ini-CAU	not in training	tRNA	20	20	0	0	0	20	0	0
+5s_Chaetomorpha-moniligera-1	same sequence only	5s	32	32	0	0	0	32	4	0
+tRNA_tdbR00000266-Bos_taurus-9913-Leu-AA	not in training	tRNA	19	18	1	0	1	18	1	1
+srp_Oryz.sati._AP003253	same sequence and structure	srp	91	68	0	23	0	91	28	0
+5s_Mannheimia-succiniciproducens-2	same sequence and structure	5s	34	34	0	0	0	34	0	0
+srp_Meth.ther._X15364	not in training	srp	107	88	14	4	15	92	23	14
+tmRNA_Myco.capr._S67602_1-408	same sequence and structure	tmRNA	105	74	0	31	0	105	37	0
+5s_Thiomonas-intermedia-1	same sequence and structure	5s	33	33	0	0	0	33	0	0
+5s_Aurelia_aurita-1	same sequence and structure	5s	33	32	0	1	0	33	3	0
+5s_Bombyx-mori-3	same sequence and structure	5s	36	36	0	0	0	36	0	0
+5s_Atractiella-solani-1	same sequence and structure	5s	37	37	0	0	0	37	0	0
+5s_Sinorhizobium-meliloti-1	same sequence and structure	5s	34	34	0	0	0	34	0	0
+srp_Clos.perf._D49784	same sequence and structure	srp	90	89	0	1	0	90	2	0
+tmRNA_Brev.line._TRW-321955_1-377	not in training	tmRNA	100	85	12	1	14	86	21	12
+grp1_a.I1.e.A.capsulatus.G186B.C1.SSU	not in training	grp1	119	92	16	10	17	102	38	16
+RNaseP_E.coli-JM109	same sequence only	RNaseP	121	107	0	2	12	109	6	0
+tRNA_tdbR00000227-Geobacillus_stearothermophilus-1422-Leu-BAA	not in training	tRNA	21	21	0	0	0	21	0	0
+srp_Pyro.occu._M21085	same sequence and structure	srp	103	95	0	8	0	103	12	0
+5s_Rhcoc_fas1B	not in training	5s	33	30	0	0	3	30	1	0
+5s_Cryptosporidium-parvum-2	same sequence only	5s	36	35	1	0	1	35	1	1
+5s_Mycobacterium-tuberculosis-2	not in training	5s	33	30	1	0	3	30	1	1
+5s_Mortierella-formosensis-1	same sequence only	5s	37	36	0	0	1	36	1	0
+5s_Mycoplasma-mycoides-2	not in training	5s	27	25	0	2	0	27	6	0
+tmRNA_Xyle.fast._TRW-155919_1-355	same sequence and structure	tmRNA	100	94	0	6	0	100	14	0
+5s_Streptomyces-sclerotialus-1	same sequence only	5s	35	33	0	0	2	33	0	0
+5s_Fusarium-cerealis-1	not in training	5s	36	36	0	0	0	36	0	0
+RNaseP_T.syrichta	same sequence only	RNaseP	37	27	0	6	4	33	12	0
+5s_Staphylococcus-aureus-1	same sequence and structure	5s	32	32	0	0	0	32	1	0
+srp_Hype.buty._CP000493	same sequence and structure	srp	74	67	0	7	0	74	14	0
+5s_Halothiobacillus-neapolitanus-1	same sequence and structure	5s	35	35	0	0	0	35	0	0
+5s_Vibrio-vulnificus-1	same sequence and structure	5s	35	35	0	0	0	35	0	0
+srp_Enta.terr._GSP-110771	same sequence and structure	srp	91	87	0	4	0	91	9	0
+5s_Bartonella-quintana-1	same sequence and structure	5s	34	34	0	0	0	34	0	0
+RNaseP_A.ambivalens	not in training	RNaseP	73	57	7	3	13	60	21	7
+5s_Bacillus-cereus-9	same sequence and structure	5s	32	32	0	0	0	32	0	0
+5s_Microtetraspora-glauca-1	not in training	5s	33	31	0	1	1	32	2	0
+RNaseP_E.thermomarinus	not in training	RNaseP	100	87	8	1	12	88	13	8
+tRNA_tdbR00000017-Homo_sapiens-9606-Ala-IGC	not in training	tRNA	21	19	2	0	2	19	2	2
+tmRNA_Pseu.halo._CR954246_1-357	not in training	tmRNA	93	67	14	12	14	79	37	14
+5s_Pneumocystis-carinii-1	not in training	5s	36	35	1	0	1	35	1	1
+5s_Pasteurella-multocida-1	same sequence and structure	5s	34	34	0	0	0	34	1	0
+tmRNA_Stre.muta._TRW-210007_1-349	same sequence and structure	tmRNA	99	98	0	1	0	99	8	0
+RNaseP_SM-A1417	not in training	RNaseP	87	74	3	1	12	75	6	3
+srp_Rhod.spec._CP000431	not in training	srp	27	8	16	0	19	8	19	16
+telomerase_U85256.1-451	same sequence and structure	telomerase	113	103	0	10	0	113	36	0
+16s_H.sapiens.mito_domain4	not in training	16s	22	10	0	5	7	15	14	0
+tRNA_tdbR00000517-Neurospora_crassa-5141-Ini-CAU	not in training	tRNA	21	14	7	0	7	14	7	7
+5s_Pseudomonas-fluorescens-1	same sequence and structure	5s	35	35	0	0	0	35	0	0
+RNaseP_C.tepidum-g	same sequence only	RNaseP	125	108	8	5	12	113	15	8
+RNaseP_K.thermotolerans	same sequence and structure	RNaseP	47	44	0	3	0	47	18	0
+srp_Para.bras._EH652573	same sequence and structure	srp	21	21	0	0	0	21	1	0
+5s_Fusarium-asiaticum-1	not in training	5s	36	36	0	0	0	36	0	0
+5s_Mesorhizobium-loti-1	same sequence and structure	5s	34	34	0	0	0	34	0	0
+5s_Asterina-pectinifera-1	same sequence and structure	5s	36	36	0	0	0	36	0	0
+5s_Streptomyces-griseus-2	same sequence only	5s	35	33	0	0	2	33	0	0
+tmRNA_Vibr.para._BA000031_1-368	same sequence and structure	tmRNA	99	95	0	4	0	99	12	0
+srp_Vibr.vuln._AE016807	not in training	srp	27	18	2	6	3	24	13	2
+tRNA_tdbR00000154-Mycoplasma_capricolum-2095-Ile-GAU	same sequence and structure	tRNA	21	21	0	0	0	21	0	0
+5s_Thermomyces-lanuginosus-1	same sequence and structure	5s	36	35	0	1	0	36	4	0
+5s_Bordetella-pertussis-1	same sequence and structure	5s	33	33	0	0	0	33	0	0
+5s_Agrobacterium-tumefaciens-8	not in training	5s	33	32	0	1	0	33	0	0
+srp_Lact.delb._CR954253	same sequence and structure	srp	19	19	0	0	0	19	2	0
+16s_C.reinhardtii.chloro_domain2	not in training	16s	100	81	8	8	11	89	21	8
+tmRNA_Stre.aver._BA000030_1-389	not in training	tmRNA	103	86	10	4	13	90	33	10
+tRNA_tdbR00000605-Lupinus_luteus-3873-Leu-CAG	not in training	tRNA	20	20	0	0	0	20	0	0
+srp_Caen.rema._GSP-31234	same sequence and structure	srp	98	98	0	0	0	98	8	0
+srp_List.mono._U15684	same sequence and structure	srp	86	80	0	6	0	86	13	0
+tmRNA_Erwi.amyl._TRW-552_1-381	same sequence and structure	tmRNA	103	98	0	5	0	103	14	0
+srp_Medi.trun._CX540689	same sequence and structure	srp	79	67	0	12	0	79	29	0
+tRNA_tdbR00000573-Leishmania_tarentolae-5689-Gln-3UG	same sequence only	tRNA	20	20	0	0	0	20	0	0
+tRNA_tdbR00000158-Escherichia_coli-562-Ile-GAU	same sequence and structure	tRNA	21	21	0	0	0	21	0	0
+5s_Neurospora-africana-1	not in training	5s	34	27	2	5	2	32	9	2
+RNaseP_P.marinus	same sequence only	RNaseP	120	91	8	16	13	107	22	8
+tRNA_tdbR00000457-Geobacillus_stearothermophilus-1422-Val-GAC	not in training	tRNA	21	20	1	0	1	20	1	1
+srp_Chla.pneu._AE002161	same sequence and structure	srp	28	25	0	3	0	28	10	0
+tRNA_tdbR00000352-Mycoplasma_capricolum-2095-Arg-ICG	same sequence and structure	tRNA	20	20	0	0	0	20	0	0
+5s_Acidovorax-delafieldii-1	not in training	5s	33	32	1	0	1	32	1	1
+5s_Lingula-anatina-1	same sequence and structure	5s	36	36	0	0	0	36	0	0
+srp_Neis.meni._AL162755	not in training	srp	30	14	15	1	15	15	17	15
+srp_Rhod.palu._CP000250	not in training	srp	31	27	3	1	3	28	4	3
+5s_Sporolactobacillus-inulinus-1	same sequence and structure	5s	32	30	0	2	0	32	6	0
+srp_Para.bras._CN241137	not in training	srp	21	8	0	13	0	21	16	0
+telomerase_AF221921.98-548	same sequence and structure	telomerase	105	84	0	21	0	105	44	0
+tRNA_tdbR00000482-Spiroplasma_citri-2133-Trp-CCA	same sequence and structure	tRNA	21	21	0	0	0	21	0	0
+5s_Clostridium-butyricum-1	same sequence and structure	5s	33	33	0	0	0	33	0	0
+tRNA_tdbR00000614-Nanoarchaeum_equitans-160232-Ini-CAU	not in training	tRNA	21	17	0	4	0	21	4	0
+tmRNA_Chlo.chlo._CP000108_1-401	same sequence and structure	tmRNA	118	110	0	8	0	118	11	0
+5s_Pirellula-sp.-2	same sequence and structure	5s	30	30	0	0	0	30	0	0
+tmRNA_uncu.bact._TRW-135621-1_1-397	same sequence and structure	tmRNA	102	93	0	9	0	102	14	0
+tmRNA_Stre.suis._TRW-286604_1-348	same sequence and structure	tmRNA	98	93	0	5	0	98	14	0
+RNaseP_SM-A3048	not in training	RNaseP	75	50	6	10	15	60	38	6
+srp_Cand.Bloc._CP000016	same sequence and structure	srp	25	23	0	2	0	25	3	0
+RNaseP_C.pneumoniae-AR39	same sequence only	RNaseP	126	104	7	11	11	115	35	7
+5s_Rickettsia-conorii-1	same sequence and structure	5s	33	33	0	0	0	33	0	0
+tRNA_tdbR00000097-Bos_taurus-9913-Phe-AA	not in training	tRNA	21	20	1	0	1	20	1	1
+5s_Corynebacterium-glutamicum-1	not in training	5s	33	27	5	1	5	28	8	5
+tmRNA_Ther.rose._TRW-309801_1-353	same sequence and structure	tmRNA	104	95	0	9	0	104	10	0
+5s_Geobacillus-kaustophilus-7	not in training	5s	28	26	0	0	2	26	0	0
+5s_Limulus-polyphemus-1	same sequence and structure	5s	34	34	0	0	0	34	0	0
+srp_Baci.amyl._CP000560	same sequence and structure	srp	7	7	0	0	0	7	0	0
+5s_Thermotoga-petrophila-1	not in training	5s	33	22	4	0	11	22	8	4
+tmRNA_Ther.mari._TRW-243274-1_1-356	same sequence and structure	tmRNA	112	104	0	8	0	112	7	0
+grp1_a.I1.c.S.maritima.C3.tLEU	not in training	grp1	69	39	2	24	6	63	87	2
+RNaseP_S.liquefaciens	not in training	RNaseP	88	75	8	1	12	76	9	8
+5s_Lactuca-sativa-1	same sequence and structure	5s	34	34	0	0	0	34	0	0
+RNaseP_S.bayanus	same sequence and structure	RNaseP	95	83	0	12	0	95	27	0
+5s_Empedobacter-brevis-1	same sequence and structure	5s	34	34	0	0	0	34	0	0
+srp_Stre.pyog._CP000262	same sequence and structure	srp	21	20	0	1	0	21	1	0
+5s_Planococcus-citreus-1	same sequence and structure	5s	33	33	0	0	0	33	0	0
+tRNA_tdbR00000312-Haloferax_volcanii-2246-Pro-GGG	not in training	tRNA	21	19	2	0	2	19	2	2
+5s_Candida-azyma-1	same sequence only	5s	35	31	0	3	1	34	7	0
+5s_Achromobacter-cycloclastes-1	same sequence and structure	5s	34	34	0	0	0	34	0	0
+5s_Methanolobus-tindarius-1	not in training	5s	35	33	2	0	2	33	4	2
+srp_Lept.coll._AF006750	same sequence and structure	srp	93	84	0	9	0	93	13	0
+RNaseP_S.caesia-SB01	not in training	RNaseP	103	92	5	0	11	92	12	5
+5s_Fusobacterium-mortiferum-1	not in training	5s	31	31	0	0	0	31	0	0
+tRNA_tdbR00000478-Haloferax_volcanii-2246-Trp-BCA	not in training	tRNA	22	20	2	0	2	20	2	2
+5s_Cyanidium-caldarium-1	not in training	5s	33	28	5	0	5	28	8	5
+tmRNA_Bord.aviu._AM167904_1-406	same sequence and structure	tmRNA	114	107	0	7	0	114	13	0
+srp_Yarr.lipo._X51658	same sequence and structure	srp	82	73	0	9	0	82	17	0
+srp_Rals.eutr._AM260479	not in training	srp	33	16	16	0	17	16	19	16
+5s_Chlamydophila-caviae-1	same sequence only	5s	33	31	0	0	2	31	0	0
+5s_Acidithiobacillus-ferrooxidans-3	same sequence and structure	5s	34	34	0	0	0	34	0	0
+tmRNA_Myco.mobi._TRW-267748_1-376	same sequence and structure	tmRNA	96	89	0	7	0	96	23	0
+tRNA_tdbR00000142-Saccharomyces_cerevisiae-4932-His-GUG	not in training	tRNA	20	11	9	0	9	11	9	9
+5s_Halichondria-japonica-1	same sequence and structure	5s	35	35	0	0	0	35	0	0
+tmRNA_Cory.diph._BX248356_1-385	same sequence and structure	tmRNA	100	100	0	0	0	100	15	0
+RNaseP_N.plantarum	same sequence only	RNaseP	80	75	0	1	4	76	12	0
+tRNA_tdbR00000160-Escherichia_coli-562-Ile-AU	same sequence and structure	tRNA	22	22	0	0	0	22	0	0
+tRNA_tdbR00000298-Asterias_amurensis-7602-Asn-GUU	not in training	tRNA	21	14	7	0	7	14	7	7
+RNaseP_T.acidophilum	same sequence only	RNaseP	91	71	6	6	14	77	26	6
+5s_Bacillus-cereus-1	same sequence and structure	5s	33	33	0	0	0	33	0	0
+RNaseP_P.furiosus	not in training	RNaseP	98	67	1	15	16	82	18	1
+tRNA_tdbR00000366-Rattus_norvegicus-10116-Arg-UCG	not in training	tRNA	22	13	9	0	9	13	9	9
+5s_Salmonella-enterica-1	same sequence and structure	5s	36	36	0	0	0	36	0	0
+srp_Buch.aphi._AE014122	not in training	srp	35	18	14	3	14	21	19	14
+5s_Vibrio-cholerae-1	not in training	5s	35	35	0	0	0	35	0	0
+5s_Bacillus-anthracis-1	same sequence and structure	5s	33	33	0	0	0	33	0	0
+5s_Methylococcus-capsulatus-3	same sequence and structure	5s	33	33	0	0	0	33	0	0
+5s_Bresslaua-vorax-1	same sequence and structure	5s	35	35	0	0	0	35	0	0
+5s_Ascaris-suum-1	same sequence and structure	5s	33	33	0	0	0	33	0	0
+srp_Xant.camp._CP000050	not in training	srp	35	16	19	0	19	16	21	19
+tRNA_tdbR00000015-Bombyx_mori-7091-Ala-IGC	not in training	tRNA	21	19	2	0	2	19	2	2
+5s_Paramecium-tetraurelia-1	not in training	5s	34	34	0	0	0	34	0	0
+grp1_a.I1.e.C.botrytis.C1.SSU.1506	not in training	grp1	149	45	32	47	57	92	103	32
+tRNA_tdbR00000138-Haloferax_volcanii-2246-His-GUG	not in training	tRNA	21	21	0	0	0	21	0	0
+5s_Bacillus-cereus-6	same sequence and structure	5s	31	31	0	0	0	31	0	0
+tmRNA_Stap.epid._TRW-176280_1-361	same sequence and structure	tmRNA	102	96	0	6	0	102	11	0
+tRNA_tdbR00000424-Drosophila_melanogaster-7227-Ser-GCU	not in training	tRNA	21	21	0	0	0	21	0	0
+srp_Pseu.aeru._M31829	not in training	srp	39	38	0	1	0	39	1	0
+tRNA_tdbR00000134-Bombyx_mori-7091-Gly-CC	not in training	tRNA	22	22	0	0	0	22	0	0
+5s_Platymonas-subcordiformis-1	same sequence only	5s	31	31	0	0	0	31	0	0
+tRNA_tdbR00000574-Leishmania_tarentolae-5689-Trp-CCA	same sequence and structure	tRNA	21	21	0	0	0	21	0	0
+5s_Neurospora-crassa-14	not in training	5s	35	34	1	0	1	34	2	1
+srp_Fran.tula._AM286280	not in training	srp	32	30	0	2	0	32	3	0
+16s_B.burgdorferi_domain2	not in training	16s	102	53	9	32	17	85	35	9
+tRNA_tdbR00000053-Bos_taurus-9913-Glu-NUC	not in training	tRNA	22	21	1	0	1	21	1	1
+tmRNA_Neis.meni._AL162755_1-360	same sequence and structure	tmRNA	109	108	0	1	0	109	5	0
+5s_Salmonella-enterica-7	same sequence and structure	5s	36	36	0	0	0	36	0	0
+5s_Fusarium-sporotrichioides-3	not in training	5s	35	35	0	0	0	35	1	0
+tRNA_tdbR00000415-Nicotiana_rustica-4093-Ser-GA	not in training	tRNA	21	21	0	0	0	21	0	0
+16s_E.coli_domain3	not in training	16s	138	100	2	36	2	136	50	2
+5s_Ectothiorhodospira-mobilis-1	same sequence and structure	5s	34	34	0	0	0	34	1	0
+5s_Taxus-baccata-1	same sequence and structure	5s	32	32	0	0	0	32	0	0
+srp_Enta.hist._BK005670	same sequence and structure	srp	91	87	0	4	0	91	9	0
+tRNA_tdbR00000454-Escherichia_coli-562-Val-GAC	same sequence and structure	tRNA	21	21	0	0	0	21	0	0
+5s_Thermus-thermophilus-3	not in training	5s	35	33	2	0	2	33	2	2
+tmRNA_Yers.pest._AE017042_1-364	same sequence and structure	tmRNA	101	96	0	5	0	101	7	0
+5s_Xenopus-laevis-6	same sequence and structure	5s	36	36	0	0	0	36	0	0
+23s_H.pylori_domain3	not in training	23s	105	1	30	1	103	2	98	30
+RNaseP_Prochlorococcus-NATL1	not in training	RNaseP	96	76	8	7	13	83	21	8
+RNaseP_N.olivacea-chloroplast	same sequence only	RNaseP	124	103	1	10	11	113	29	1
+srp_Heli.pylo._BD010626	not in training	srp	32	29	0	3	0	32	5	0
+5s_Streptomyces-nodosus-1	not in training	5s	34	32	0	0	2	32	0	0
+tmRNA_uncu.mari._TRW-363180_1-347	same sequence and structure	tmRNA	96	85	0	11	0	96	26	0
+tRNA_tdbR00000275-Thermus_thermophilus-274-Met-CAU	not in training	tRNA	20	20	0	0	0	20	0	0
+tmRNA_Kine.radi._TRW-266940_1-366	not in training	tmRNA	105	81	14	6	18	87	26	14
+tmRNA_Anab.vari._CP000117_1-390	same sequence and structure	tmRNA	111	105	0	6	0	111	12	0
+tmRNA_Salm.ente._TRW-149539_1-363	not in training	tmRNA	102	99	0	3	0	102	4	0
+5s_Tremella-mesenterica-2	same sequence and structure	5s	34	34	0	0	0	34	2	0
+tRNA_tdbR00000016-Homo_sapiens-9606-Ala-IGC	not in training	tRNA	21	19	2	0	2	19	2	2
+23s_S.aureus_domain4	not in training	23s	96	0	58	0	96	0	78	58
+srp_Pseu.stut._CP000304	not in training	srp	38	38	0	0	0	38	0	0
+tmRNA_Fibr.succ._TRW-59374_1-361	not in training	tmRNA	101	38	57	0	63	38	65	57
+RNaseP_R.rubrum	not in training	RNaseP	140	80	49	4	56	84	63	49
+16s_A.pyrophilus_domain4	not in training	16s	42	27	6	8	7	35	9	6
+srp_Cocc.immi._GSP-396776	not in training	srp	99	86	1	12	1	98	16	1
+grp1_a.I1.e.E.dermatitidis.C1.SSU.943	not in training	grp1	127	101	16	4	22	105	31	16
+5s_Pseudonocardia-thermophila-1	same sequence and structure	5s	35	35	0	0	0	35	0	0
+tmRNA_Nost.spec._BA000019_1-390	same sequence and structure	tmRNA	109	104	0	5	0	109	11	0
+RNaseP_S.equi	not in training	RNaseP	86	50	5	29	7	79	44	5
+5s_Schizosaccharomyces-pombe-1	not in training	5s	36	36	0	0	0	36	0	0
+tRNA_tdbR00000168-Bos_taurus-9913-Ile-GAU	not in training	tRNA	20	20	0	0	0	20	0	0
+telomerase_AF221925.98-540	not in training	telomerase	111	74	2	35	2	109	54	2
+5s_Schizosaccharomyces-pombe-3	not in training	5s	35	35	0	0	0	35	0	0
+tRNA_tdbR00000044-Mycoplasma_capricolum-2095-Glu-UC	same sequence and structure	tRNA	20	20	0	0	0	20	0	0
+tmRNA_Grac.tenu._AY673996_1-396	not in training	tmRNA	34	14	11	0	20	14	87	11
+srp_Ento.sulc._AF095839	same sequence and structure	srp	108	101	0	7	0	108	11	0
+5s_Streptococcus-thermophilus-1	same sequence and structure	5s	30	24	0	6	0	30	10	0
+RNaseP_L.japonicus-IFO15385	same sequence only	RNaseP	93	84	0	5	4	89	9	0
+5s_Thiothrix-nivea-1	not in training	5s	36	36	0	0	0	36	0	0
+5s_Meloidogyne-arenaria-3	not in training	5s	34	33	0	1	0	34	1	0
+srp_Clos.teta._AE015927	same sequence and structure	srp	90	82	0	8	0	90	10	0
+srp_Burk.mall._CP000546	not in training	srp	22	6	9	1	15	7	15	9
+srp_Rick.feli._CP000053	not in training	srp	35	10	24	0	25	10	26	24
+RNaseP_A.eutrophus	same sequence only	RNaseP	110	96	8	2	12	98	18	8
+5s_Prosthecochloris-aestuarii-1	same sequence only	5s	29	27	0	0	2	27	0	0
+tRNA_tdbR00000204-Loligo_bleekeri-6617-Lys-CUU	not in training	tRNA	21	20	1	0	1	20	1	1
+grp1_a.I1.e.L.dispersa.UNK.SSU.789	not in training	grp1	45	2	3	6	37	8	42	3
+tRNA_tdbR00000503-Thermoplasma_acidophilum-2303-Ini-CAU	not in training	tRNA	21	19	2	0	2	19	2	2
+5s_Oceanobacillus-iheyensis-2	same sequence and structure	5s	32	32	0	0	0	32	0	0
+RNaseP_Synechococcus-MINOS1	not in training	RNaseP	79	64	1	2	13	66	17	1
+5s_Salmonella-enterica-3	same sequence and structure	5s	36	36	0	0	0	36	0	0
+srp_Trit.aest._CJ572413	same sequence and structure	srp	73	65	0	8	0	73	17	0
+srp_Baci.clau._AP006627	not in training	srp	31	29	0	2	0	31	4	0
+srp_Shew.spec._CP000469	not in training	srp	25	20	0	5	0	25	11	0
+tmRNA_Esch.coli._CP000468_1-363	same sequence and structure	tmRNA	104	101	0	3	0	104	3	0
+5s_Bacillus-sp.-1	same sequence and structure	5s	33	33	0	0	0	33	0	0
+grp1_a.I1.e.T.malaccensis.C1.LSU.1925	not in training	grp1	125	102	3	18	5	120	36	3
+5s_Brucella-suis-2	same sequence and structure	5s	34	34	0	0	0	34	0	0
+srp_Stre.pyog._CP000259	same sequence and structure	srp	20	19	0	1	0	20	2	0
+tmRNA_Bifi.long._TRW-205913_1-397	same sequence and structure	tmRNA	104	99	0	5	0	104	13	0
+srp_Lemu.catt._GSP-9447	same sequence and structure	srp	88	71	0	17	0	88	24	0
+tRNA_tdbR00000284-Saccharomyces_cerevisiae-4932-Met-CAU	not in training	tRNA	20	19	1	0	1	19	1	1
+5s_Caulobacter-sp.-4	same sequence and structure	5s	32	32	0	0	0	32	0	0
+tRNA_tdbR00000011-Neurospora_crassa-5141-Ala-UGC	not in training	tRNA	22	16	6	0	6	16	6	6
+5s_Spiroplasma-melliferum-1	same sequence and structure	5s	27	25	0	2	0	27	6	0
+srp_Baci.poly._D11421	same sequence and structure	srp	91	86	0	5	0	91	7	0
+tmRNA_Buch.aphi._BD061520_1-369	same sequence and structure	tmRNA	96	84	0	12	0	96	32	0
+tRNA_tdbR00000452-Mycoplasma_mycoides-2102-Val-UAC	same sequence and structure	tRNA	21	21	0	0	0	21	0	0
+srp_Clos.perf._CP000246	same sequence and structure	srp	90	89	0	1	0	90	2	0
+16s_F.ananassa_domain4	not in training	16s	54	10	0	8	36	18	28	0
+tRNA_tdbR00000357-Escherichia_coli-562-Arg-CU	not in training	tRNA	21	21	0	0	0	21	0	0
+grp1_a.I1.e.P.carinii.C1.SSU.1506	not in training	grp1	114	74	29	4	36	78	53	29
+5s_Gossypium-hirsutum-1	same sequence and structure	5s	32	32	0	0	0	32	3	0
+5s_Planocera-reticulata-1	same sequence and structure	5s	34	34	0	0	0	34	0	0
+RNaseP_SM-A4876	not in training	RNaseP	80	66	0	2	12	68	11	0
+srp_Trit.aest._CJ679223	same sequence and structure	srp	73	65	0	8	0	73	17	0
+srp_Bifi.adol._AP009256	not in training	srp	27	6	11	3	18	9	24	11
+tmRNA_Trop.whip._BX251411_1-369	not in training	tmRNA	109	50	40	5	54	55	47	40
+grp1_a.I1.e.P.carinii.Pc3.C1.LSU.1921	not in training	grp1	108	87	3	9	12	96	16	3
+5s_Oerskovia-turbata-1	not in training	5s	35	32	0	0	3	32	0	0
+tRNA_tdbR00000496-Nicotiana_tabacum-4097-Trp-BCA	same sequence and structure	tRNA	21	21	0	0	0	21	0	0
+5s_Methanosarcina-barkeri-1	same sequence only	5s	33	32	0	1	0	33	3	0
+srp_Shew.onei._AE015625	not in training	srp	28	27	0	1	0	28	2	0
+srp_Para.bras._CN239248	same sequence and structure	srp	21	21	0	0	0	21	1	0
+srp_Pseu.syri._CP000058	not in training	srp	26	6	16	0	20	6	20	16
+tRNA_tdbR00000104-Enterobacteria_phage_T4-10665-Gly-NCC	not in training	tRNA	20	20	0	0	0	20	0	0
+5s_Cryptococcus-albidus-1	same sequence and structure	5s	35	35	0	0	0	35	0	0
+5s_Candidatus-Phytoplasma-asteris-1	same sequence only	5s	27	27	0	0	0	27	0	0
+srp_Halo.mari._AY596297	not in training	srp	99	71	12	12	16	83	35	12
+RNaseP_CPA63	not in training	RNaseP	93	76	8	5	12	81	17	8
+5s_Xylella-fastidiosa-1	same sequence and structure	5s	34	34	0	0	0	34	0	0
+5s_Mycoplasma-sp.-1	same sequence and structure	5s	27	25	0	2	0	27	6	0
+5s_Homarus-gammarus-1	same sequence and structure	5s	35	35	0	0	0	35	0	0
+tRNA_tdbR00000267-Bos_taurus-9913-Leu-IAG	not in training	tRNA	21	19	2	0	2	19	2	2
+tRNA_tdbR00000093-Bombyx_mori-7091-Phe-AA	not in training	tRNA	21	20	1	0	1	20	1	1
+srp_Homo.sapi._X04249	same sequence and structure	srp	101	101	0	0	0	101	4	0
+5s_Mycobacterium-bovis-3	same sequence only	5s	33	31	0	0	2	31	0	0
+tRNA_tdbR00000520-Aedes_albopictus-7160-Ini-CAU	not in training	tRNA	21	5	16	0	16	5	16	16
+5s_Oceanobacillus-iheyensis-1	same sequence and structure	5s	32	32	0	0	0	32	0	0
+5s_Arthrobacter-luteus-1	not in training	5s	35	32	0	0	3	32	0	0
+srp_Heli.hepa._AE017125	not in training	srp	38	35	3	0	3	35	3	3
+RNaseP_A.paspali	not in training	RNaseP	85	72	0	1	12	73	8	0
+5s_Streptococcus-pyogenes-1	same sequence and structure	5s	31	31	0	0	0	31	0	0
+tmRNA_Myco.smeg._CP000480_1-369	same sequence and structure	tmRNA	97	91	0	6	0	97	18	0
+srp_Kluy.lact._CR382126	same sequence and structure	srp	119	80	0	39	0	119	58	0
+tRNA_tdbR00000532-Oryctolagus_cuniculus-9986-Ini-CAU	not in training	tRNA	21	21	0	0	0	21	0	0
+5s_Nocardia-farcinica-1	same sequence and structure	5s	34	34	0	0	0	34	0	0
+grp1_a.I1.e.S.paniceum.UNK.SSU.1210	not in training	grp1	77	0	66	0	77	0	82	66
+5s_Pseudomonas-fluorescens-3	same sequence and structure	5s	35	35	0	0	0	35	1	0
+tmRNA_Jako.libe._TRW-143017_1-102	not in training	tmRNA	31	2	29	0	29	2	29	29
+5s_Methylophilus-methylotrophus-1	same sequence and structure	5s	32	32	0	0	0	32	0	0
+srp_Esch.coli._AE014075	same sequence and structure	srp	39	39	0	0	0	39	0	0
+tRNA_tdbR00000581-Aeropyrum_pernix-56636-Lys-CUU	not in training	tRNA	21	21	0	0	0	21	0	0
+tRNA_tdbR00000092-Oryctolagus_cuniculus-9986-Phe-AA	not in training	tRNA	21	20	1	0	1	20	1	1
+tRNA_tdbR00000146-Lupinus_luteus-3873-His-GUG	not in training	tRNA	21	21	0	0	0	21	0	0
+5s_Methanothermobacter-thermautotrophicus-6	same sequence only	5s	36	33	3	0	3	33	5	3
+RNaseP_C.pneumoniae-CWL029	same sequence only	RNaseP	125	102	0	13	10	115	30	0
+srp_Odon.sine._Z67753	not in training	srp	29	12	17	0	17	12	18	17
+tmRNA_Buch.aphi._AE016826_1-367	same sequence and structure	tmRNA	106	99	0	7	0	106	14	0
+5s_Carpopeltis-crispata-1	same sequence and structure	5s	36	36	0	0	0	36	0	0
+16s_H.volcanii_domain3	not in training	16s	139	55	16	65	19	120	71	16
+tmRNA_Colw.psyc._CP000083_1-350	same sequence and structure	tmRNA	89	80	0	9	0	89	28	0
+RNaseP_B.subtilis-g	not in training	RNaseP	112	71	19	19	22	90	43	19
+tmRNA_Bloc.flor._BX248583_1-393	same sequence and structure	tmRNA	103	93	0	10	0	103	22	0
+5s_Oryza-sativa-2	not in training	5s	33	32	1	0	1	32	1	1
+5s_Escherichia-coli-5	same sequence and structure	5s	36	36	0	0	0	36	0	0
+RNaseP_U.stansburiana	not in training	RNaseP	52	38	6	2	12	40	32	6
+tRNA_tdbR00000620-Toxoplasma_gondii-5811-Ini-CAU	not in training	tRNA	21	21	0	0	0	21	0	0
+srp_Yers.pest._AL590842	not in training	srp	31	31	0	0	0	31	1	0
+srp_Baci.subt._D11417	same sequence and structure	srp	91	88	0	3	0	91	5	0
+5s_Rhodosporidium-toruloides-1	same sequence and structure	5s	36	36	0	0	0	36	0	0
+5s_P_cynthiaE	same sequence and structure	5s	35	35	0	0	0	35	0	0
+srp_Vibr.chol._CP000627	not in training	srp	36	33	1	2	1	35	4	1
+srp_Prun.arme._CV045835	same sequence and structure	srp	8	8	0	0	0	8	0	0
+RNaseP_CPA58	not in training	RNaseP	103	84	7	7	12	91	33	7
+5s_Efibulobasidium-albescens-1	same sequence and structure	5s	34	34	0	0	0	34	0	0

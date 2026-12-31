@@ -1,0 +1,25 @@
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+Loading test file:  ArchiveII
+/data/rba5/vendor/UFold-main/ufold_test.py:355: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  contact_net.load_state_dict(torch.load(MODEL_SAVED,map_location='cuda:0'))
+Max seq length  600
+==========Start Loading==========
+==========Finish Loading==========
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+Batch number:  0
+RBA5: wrote per-sequence scores to /data/rba5/rerun/ufold/ArchiveII_check.tsv
+Average testing F1 score with pure post-processing:  0.9103653
+Average testing precision with pure post-processing:  0.89360887
+Average testing recall with pure post-processing:  0.9310523

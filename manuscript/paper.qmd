@@ -352,6 +352,28 @@ The model's accuracy, such as it is, is earned on the part of the benchmark
 that is not exposed; the benchmark's headline number, 0.910, is set largely
 on the part that is. Reporting a single mean over all 393 mixes the two.
 
+Decomposing the base pairs themselves sharpens this. We patched UFold to
+write out its predicted pairs rather than only their score --- the rerun
+reproduces 0.9104 exactly, so the patch changes nothing --- and partitioned
+every reference pair by whether the model found it and whether transfer did.
+
+On the 170 exposed sequences, transfer missed none of the 9,703 reference
+pairs, so the recovery rate has a zero denominator and is reported as NA
+rather than as zero. UFold kept 94.1% [91.7, 98.2] of those pairs and lost
+572 of them. It also predicted 1,249 pairs that transfer did not, of which
+exactly none are correct --- which is arithmetic rather than a finding, since
+transfer already had every reference pair, so anything beyond transfer is
+necessarily wrong. The point is what that arithmetic means for the
+benchmark: on two fifths of it there is no upside available to any model.
+Every pair added is an error and every pair dropped is a loss.
+
+On the 190 unexposed sequences the model is doing real work. Transfer missed
+1,900 reference pairs and UFold recovered 1,308 of them, a recovery rate of
+0.688 [0.590, 0.788]; of the 2,846 pairs it predicted that transfer did not,
+1,308 are correct, a precision of 0.460 [0.387, 0.536]. That is the behaviour
+of a model that folds, measured on the part of the benchmark where folding is
+what is being asked.
+
 This stratification is the ArchiveII counterpart of @sec-similarity's
 identity analysis on TS0, and it points the same way.
 
