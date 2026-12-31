@@ -8,3 +8,4 @@ wrote /data/rba5/ablation/runs/ablation_results.tsv
 5 runs over 5 variants, 1 at a time, 3 epochs each
   E6_family_B            seed 1  ok           F=0.470792  20.2 min
   E6_family_C1_rseed1    seed 1  ok           F=0.521459  27.0 min
+  E6_family_C2_rseed1    seed 1  ok           F=0.466748  22.6 min

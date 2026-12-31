@@ -132,6 +132,12 @@ def main() -> int:
         # The rate at which a control that ignored relatedness would still
         # happen to remove B's RNAs, i.e. B's share of the training set.
         chance = len(b_removed) / len(full)
+        if chance >= 0.50:
+            print(f"  WARN  B removes {chance:.0%} of the training set, so any "
+                  f"same-sized control removes about that share of the "
+                  f"relatives by chance alone. This condition has little power "
+                  f"to separate the cost of losing relatives from the cost of "
+                  f"losing data, whatever the runs show.")
         for arm in ("C2", "C1"):
             for p in sorted(arms.get(arm, [])):
                 c_keep = read_list(p)
@@ -149,9 +155,18 @@ def main() -> int:
                 shared = len(b_removed & c_removed)
                 repro = shared / len(b_removed)
                 flag = ""
+                # What the estimand needs is separation: the control must
+                # leave relatives in place that B takes away.  A control that
+                # already removes most of them cannot tell the cost of losing
+                # relatives from the cost of losing data, however many seeds
+                # are run, because the two arms differ in little else.  The
+                # chance rate alone fixes this: when B's removal set is most
+                # of the training data, any same-sized control hits most of it.
                 if repro >= 0.95:
-                    flag = "  <- reproduces B; this condition is not identifiable"
+                    flag = "  <- reproduces B; not identifiable"
                     failures.append(f"{tag}: reproduces {repro:.1%} of B's removals")
+                elif repro >= 0.60:
+                    flag = (f"  <- only {1 - repro:.0%} separation from B; weak")
                 print(f"  ok    {tag}: same count, different set; reproduces "
                       f"{shared}/{len(b_removed)} = {repro:.3f} of B's removals "
                       f"(chance {chance:.3f}){flag}")
