@@ -121,11 +121,57 @@ def table3() -> str:
             + "\n: {tbl-colwidths=\"[17,11,8,8,8,8,9,19,12]\"}\n")
 
 
+# The Japanese manuscript carries the same tables with translated captions;
+# the cells come from the same call, so the two languages cannot drift apart.
+CAPTION_JA = {
+    1: ("表 1. 訓練 RNA 1 本の複製が到達する水準。各ベンチマーク自身の採点コードで"
+        "採点した。1-NN transfer があらかじめ宣言した主要ベースライン、"
+        "random template は陰性対照である。"),
+    2: ("表 2. 各テスト集合が、評価に使われる訓練集合と何を共有しているか。"
+        "配列を共有していること自体はベンチマークの性質であって手法への判定ではない。"
+        "参照構造まで一致する 3 列目だけが direct label exposure である。"),
+    3: ("表 3. MXfold2 自身の比較にベースラインを挿入したもの。"
+        "対応のある差は両者が採点した配列上での proposed − baseline で、"
+        "Rfam 族クラスタでブートストラップした。"
+        "優位が失われても、その主張が競合手法を名指ししていた場合、"
+        "原著の主張が偽になるわけではない。最良の競合は @fig-audit に示す。"),
+}
+HEADER_JA = {
+    "test set": "テスト集合", "training set": "訓練集合", "n": "n",
+    "1-NN transfer": "1-NN transfer", "retrieval or fold": "retrieval or fold",
+    "RNAfold": "RNAfold", "random template": "random template",
+    "test set and training set": "テスト集合と訓練集合", "verbatim": "完全一致",
+    "+ same structure": "構造も一致", "median identity": "同一性の中央値",
+    "≥ 0.95": "≥ 0.95", "median transfer F": "転写 F の中央値",
+    "comparison": "比較", "baseline": "ベースライン", "proposed": "提案手法",
+    "best comp.": "最良競合", "orig. margin": "original margin",
+    "audited margin": "audited margin",
+    "paired difference, 95% CI": "対応のある差と 95% CI", "verdict": "判定",
+}
+VERDICT_JA = {"supported flip": "支持された逆転", "lead retained": "優位を保持",
+              "numeric flip": "数値上の逆転", "tie within rounding": "丸めの範囲で同点"}
+
+
+def to_japanese(md: str) -> str:
+    """Swap the caption, the header row and the verdict words; leave numbers."""
+    lines = md.split("\n")
+    body = [l for l in lines[1:] if l.strip()]
+    header = body[0]
+    cells = [c.strip() for c in header.strip("|").split("|")]
+    body[0] = "| " + " | ".join(HEADER_JA.get(c, c) for c in cells) + " |"
+    for i, l in enumerate(body):
+        for en, ja in VERDICT_JA.items():
+            l = l.replace("| " + en + " |", "| " + ja + " |")
+        body[i] = l
+    return "\n".join(body) + "\n"
+
+
 def main() -> None:
     for i, fn in enumerate((table1, table2, table3), start=1):
-        path = OUT / f"_table{i}.md"
-        path.write_text(fn())
-        print(f"wrote {path}")
+        md = fn()
+        (OUT / f"_table{i}.md").write_text(md)
+        (OUT / f"_table{i}_ja.md").write_text(CAPTION_JA[i] + "\n\n" + to_japanese(md))
+        print(f"wrote {OUT / f'_table{i}.md'} and its Japanese twin")
 
 
 if __name__ == "__main__":

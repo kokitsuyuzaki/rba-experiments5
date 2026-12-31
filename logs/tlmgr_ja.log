@@ -1,0 +1,10 @@
+tlmgr: package repository https://tlnet.yihui.org (verified)
+tlmgr: prefetching 4 containers using 4 parallel downloads (curl)
+[1/4, ??:??/??:??] install: ctablestack [2k]
+[2/4, 00:01/06:36:40] install: haranoaji [25645k]
+[3/4, 00:03/00:03] install: luatexbase [4k]
+[4/4, 00:03/00:03] install: luatexja [197k]
+running mktexlsr ...
+done running mktexlsr.
+tlmgr: package log updated: /home/ubuntu/.TinyTeX/texmf-var/web2c/tlmgr.log
+tlmgr: command log updated: /home/ubuntu/.TinyTeX/texmf-var/web2c/tlmgr-commands.log

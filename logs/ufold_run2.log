@@ -1,0 +1,4 @@
+RBA5: wrote per-sequence scores to /data/rba5/rerun/ufold/bpnew.tsv
+Average testing F1 score with pure post-processing:  0.60790366
+Average testing precision with pure post-processing:  0.53741324
+Average testing recall with pure post-processing:  0.7226597

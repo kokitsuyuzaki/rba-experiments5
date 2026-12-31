@@ -1,0 +1,7 @@
+tlmgr: package repository https://tlnet.yihui.org (verified)
+tlmgr: prefetching 1 containers using 1 parallel downloads (curl)
+[1/1, ??:??/??:??] update: texlive.infra [461k] (80721 -> 81710) ... done
+running mktexlsr ...
+done running mktexlsr.
+tlmgr: package log updated: /home/ubuntu/.TinyTeX/texmf-var/web2c/tlmgr.log
+tlmgr: command log updated: /home/ubuntu/.TinyTeX/texmf-var/web2c/tlmgr-commands.log

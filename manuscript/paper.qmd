@@ -135,7 +135,14 @@ rule.
 
 ## Why the range is so wide {#sec-exposure}
 
-Table 2 measures what each test set shares with its training set.
+Table 2 and @fig-exposure measure what each test set shares with its
+training set.
+
+![What each benchmark's test set already contains of its training set.
+(a) The share occurring verbatim, and the share occurring with an identical
+reference structure. (b) The same fact as a distribution of maximum identity.
+(c) What a copy scores against that
+exposure.](../results/figures/figure2_exposure.pdf){#fig-exposure width=100%}
 
 {{< include _table2.md >}}
 
@@ -216,6 +223,31 @@ designed to be structurally unlike TrainSetA, MXfold2 beats the baseline by
 TestSetA the margin over retrieval-or-fold is 0.0155 with an interval of
 [−0.0041, 0.0346] that contains zero: on that benchmark the two cannot be told
 apart.
+
+## Running UFold itself {#sec-ufold}
+
+For ArchiveII we reran UFold with its released weights rather than
+transcribing its published value: F1 = 0.9104, matching the published 0.91.
+Scoring our baselines with UFold's own rule (`evaluate_exact_new`, exact
+matching, averaged per sequence) gives 1-NN structure transfer 0.9255 and
+retrieval-or-fold 0.9349.
+
+With the sequence as the unit, the paired differences are UFold minus
+transfer −0.0151 [−0.0313, +0.0012] and UFold minus retrieval-or-fold
+−0.0245 [−0.0385, −0.0101]. With ArchiveII's own nine family labels as the
+unit, both intervals contain zero (−0.0151 [−0.0490, +0.0163] and −0.0245
+[−0.0732, +0.0070]). Nine families make that second interval wide, and the
+honest reading of it is not "there is no difference" but "a family-clustered
+test on this benchmark has little power". Per family, transfer is ahead in
+six of nine and UFold in three (tRNA, group I introns, 23S); the last has two
+sequences, and there transfer collapses to 0.013, because the RNAStrAlign
+training split is capped at 600 nt and a 2,900-nt 23S rRNA has nothing to
+copy from.
+
+The conclusion to draw is not that UFold loses to a copy. It is that on this
+benchmark the two cannot be told apart --- and that indistinguishability is
+itself the thing worth knowing about a test set half of which appears
+verbatim in training.
 
 ## The margin tracks similarity {#sec-similarity}
 
