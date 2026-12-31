@@ -3,4 +3,5 @@ D02_ERNIE_RNA_new	ERNIE-RNA	Table 2	bpRNA-new	RNAfold	0.6166	0.614				Eternafold
 D03_ERNIE_RNA_TS0	ERNIE-RNA	Table 1	TS0	RNAfold	0.508	0.492				CONTRAfold	0.522	0.226	0.047	F1 (binary)			ERNIE-RNA attn-map	0.748	True	RiNALMo	0.701	False	D	not_comparable_scoring_rule_differs
 D04_RNAret	RNAret	Table 2	TS0	none									0.0127	F1			1-mer RNAret	0.6537	True	3-mer RNAret	0.641	False	D	not_comparable_no_anchor
 D05_BPfold	BPfold	Table 1	TS0	RNAfold	0.508	0.508	-0.0765	True	True	CONTRAfold	0.547	0.111	0.033	F1	0.7654	0.7345	BPfold	0.658	True	SPOT-RNA	0.625	True	D	baseline_leads_table_tier_D
+D05_BPfold	BPfold	Table 1 (ArchiveII)	archiveII	RNAfold	0.5772	0.577	0.002	False	False	LinearFold	0.606	0.214	0.002	F1	0.8424	0.8165	BPfold	0.82	True	ContextFold	0.818	True	D	lead_retained_tier_D
 D06_TrioFold	TrioFold	Table 1	bpRNA-new	RNAfold	0.6166	0.617	0.004	False	False	CONTRAfold	0.639	0.02	0.004	F1		0.0345	TrioFold	0.659	True	TrioFold-lite	0.655	True	D	lead_retained_tier_D

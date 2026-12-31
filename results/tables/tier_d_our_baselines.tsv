@@ -5,3 +5,6 @@ TS0	B3_retrieval_or_fold	0.7654
 bpRNA-new	B0_RNAfold	0.6166
 bpRNA-new	B1f_transfer_filtered	0.0345
 bpRNA-new	CONTRAfold	0.6388
+archiveII	B0_RNAfold	0.5772
+archiveII	B1f_transfer_filtered	0.8165
+archiveII	B3_retrieval_or_fold	0.8424
