@@ -1,0 +1,15 @@
+field	value
+test_set	TS0
+train_set	TR0
+test_rna	bpRNA_RFAM_40428
+template_rna	bpRNA_RFAM_40426
+identity	0.7024
+median_identity_of_test_set	0.7019
+test_length	83
+template_length	79
+reference_pairs	26
+template_pairs	27
+transferred_pairs	21
+dropped_unaligned	0
+dropped_noncanonical	0
+f1_exact	0.5532

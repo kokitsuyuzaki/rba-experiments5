@@ -1,1 +1,9 @@
 cmscan: 592 sequences of TestSetA against Rfam.cm
+TestSetA: 333/592 assigned a family at the gathering threshold
+wrote results/tables/rfam/rfam_TestSetA.tsv
+results/tables/clusters_TestSetA_rfam.tsv: 592 sequences, 27 named family groups, 259 unassigned kept as singletons
+cmscan: 430 sequences of TestSetB against Rfam.cm
+TestSetB: 409/430 assigned a family at the gathering threshold
+wrote results/tables/rfam/rfam_TestSetB.tsv
+results/tables/clusters_TestSetB_rfam.tsv: 430 sequences, 23 named family groups, 21 unassigned kept as singletons
+cmscan: 3966 sequences of archiveII against Rfam.cm

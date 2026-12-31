@@ -1,0 +1,471 @@
+---
+title: "Beyond structure transfer: a retrospective audit of generalization claims in RNA secondary structure prediction"
+author:
+  - name: Koki Tsuyuzaki
+date: 2026-12-31
+abstract: |
+  Deep learning methods for RNA secondary structure prediction are compared
+  against thermodynamic folders and against each other. They are not compared
+  against the simplest thing one can do with a training set: find the most
+  similar RNA in it and copy that RNA's known base pairs across an alignment.
+  We reconstructed the benchmarks of published papers, inserted this
+  comparator into each paper's own comparison table under its own scoring
+  code, and asked which of its conclusions survive. On the benchmark pairing
+  most widely used in the field --- ArchiveII evaluated after training on
+  RNAStrAlign --- copying one neighbour's structure reaches F = 0.926 on the
+  393-sequence test set released with UFold, against UFold's published 0.91,
+  because half of that test set appears verbatim in the training data and
+  two fifths of it appears there with an identical reference structure. On
+  bpRNA-new, built to contain families absent from training, the same
+  procedure collapses to F = 0.035, and the published lead of the deep model
+  stands. Between these poles the margin over copying tracks sequence
+  identity continuously: on bpRNA-1m's TS0 split, MXfold2 trails structure
+  transfer by 0.160 overall, yet leads it by 0.285 on the test RNAs whose
+  closest training relative falls below 50% identity. A model's advantage
+  lives exactly where retrieval fails, and the benchmarks that report the
+  largest absolute numbers are the ones where retrieval does not fail. We
+  also trace, sequence by sequence, the augmentation that UFold used to
+  improve its cross-family score: all 2,721 parents of its 9,617 synthetic
+  training sequences are themselves bpRNA-new test sequences, a procedure the
+  paper states plainly and whose consequence for the word "unseen" has not
+  been measured before. We argue that a structure-transfer baseline belongs
+  in every such table, and that the quantity worth reporting is not accuracy
+  but accuracy above what copying already achieves.
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    geometry:
+      - margin=2.5cm
+    number-sections: true
+    colorlinks: true
+    fig-pos: 'htbp'
+  html:
+    toc: true
+bibliography: references.bib
+---
+
+# Introduction
+
+A method for predicting RNA secondary structure is judged by how well its
+predicted base pairs match a reference annotation on a test set. For
+thermodynamic folders this is a reasonable thing to measure, because the
+method has no training set and the test RNA could in principle be any
+molecule. For a model fitted to thousands of annotated RNAs it measures
+something less clear, since the test RNA may have a close relative among
+those thousands, and RNA structure is conserved far more strongly than RNA
+sequence [@szikszai2022]. A model can score well by having learnt to fold,
+and it can score well by having learnt which molecule it is looking at.
+Nothing in a table of F values separates the two.
+
+The separation is not hard to make. Take the test sequence, align it against
+every RNA in the training set, keep the one with the highest sequence
+identity, and copy that RNA's known base pairs onto the test sequence through
+the alignment. Keep a pair when both of its ends have an aligned partner;
+throw the rest away. Nothing is learnt, no energy model is consulted, and the
+test RNA's own structure is never used. We call this **1-NN structure
+transfer**, written out in full throughout to keep it clear of the
+thermodynamic nearest-neighbour energy model, with which it has nothing to do.
+Whatever a trained model's score on a benchmark, the score this procedure
+achieves on the same benchmark is the part of it that required no model.
+
+That number is not reported. We read eight works that have criticised
+generalization in this field, across fourteen axes, and none of them runs a
+structure-transfer comparator (@sec-novelty). The critical literature is
+substantial and we take it as given: Rivas and colleagues showed in 2012 that
+a model's advantage can vanish on a test set chosen to be structurally
+unlike its training set [@rivas2012]; Szikszai and colleagues showed in 2022
+that deep models trained with family-fold cross-validation do not generalize
+across families [@szikszai2022]; Qiu quantified the relation between sequence
+identity and performance [@qiu2023]; recent benchmark efforts build splits
+that hold out whole clans. What that literature establishes is that models
+fail outside their training families. What it leaves unmeasured is how much
+of their success *inside* those families is retrieval.
+
+This paper measures it. We work paper by paper rather than dataset by dataset:
+for each audited work we reconstruct the comparison it actually ran, keep its
+training and test sets, its scoring code and its competitors, insert the
+missing baselines, and ask which of its own written claims still hold. The
+unit of audit is a claim, not a leaderboard.
+
+# Results
+
+## What a copy of one neighbour achieves {#sec-baseline}
+
+![1-NN structure transfer. The test sequence is aligned against every RNA in
+the training set; the best match's known base pairs are carried across the
+alignment; a pair survives when both of its ends have an aligned partner and,
+under the filtered variant, when the resulting nucleotides can pair. Nothing
+is learnt and the test RNA's own structure is never
+consulted.](../results/figures/figure1_concept.pdf){#fig-concept width=85%}
+
+@fig-concept states the procedure. Table 1 gives what it achieves on four
+benchmarks, each with the training set the original paper used and each
+scored by the code that paper released.
+
+{{< include _table1.md >}}
+
+The range is the result. On ArchiveII evaluated after training on
+RNAStrAlign --- the pairing introduced by E2Efold and inherited by UFold,
+sincFold, REDfold and others --- 1-NN structure transfer reaches
+F = 0.926 on the 393 sequences released with UFold, and F = 0.911 on the full
+3,966-sequence ArchiveII. UFold reports F1 = 0.91 on this benchmark and
+MXfold2 0.77 [@fu2022]. On bpRNA-new, assembled from families that entered
+Rfam after bpRNA-1m was built, the same procedure returns F = 0.035, and
+MXfold2's published 0.632 stands unthreatened. The two numbers come from the
+same code, differing only in which training set the retrieval sees.
+
+Between them sit the bpRNA-1m split (TS0, F = 0.735) and the two Rivas sets
+(TestSetA, 0.704; TestSetB, 0.500). On TS0 the baseline exceeds every
+published row of MXfold2's own Table 2, including the best competitor
+SPOT-RNA at 0.597 and MXfold2 itself at 0.575.
+
+Adding a single rule --- use the retrieved structure when the best identity
+exceeds a threshold, otherwise fold with RNAfold --- raises this further
+wherever retrieval is sometimes right and sometimes not. The threshold is
+fitted on the validation set only, never per test RNA; on VL0 it comes out at
+0.57. This baseline, B3, reaches 0.765 on TS0 and 0.935 on UFold's ArchiveII,
+and never falls below plain RNAfold, because at low identity it *is* RNAfold.
+
+The negative controls behave as they should. Transferring from a randomly
+chosen training RNA gives F = 0.013 on TS0, from a length-matched random one
+0.049, and from a correctly retrieved neighbour whose structure label has
+been permuted 0.017. The baseline's score is not an artifact of the scoring
+rule.
+
+## Why the range is so wide {#sec-exposure}
+
+Table 2 measures what each test set shares with its training set.
+
+{{< include _table2.md >}}
+
+Of the 393 ArchiveII sequences released with UFold, 203 (51.7%) occur
+verbatim in the RNAStrAlign training split, and 170 (43.3%) occur there with
+an identical reference structure. The median maximum sequence identity to
+training is 1.0000. For the full 3,966-sequence ArchiveII the figures are
+47.1% and 40.5%, with a median identity of 0.9915. Redundancy removal, which
+took ArchiveII from 3,975 sequences to 393, removed redundancy within the
+test set and left the overlap with training untouched --- indeed the released
+subset is slightly *more* exposed than the full set.
+
+That ArchiveII and RNAStrAlign share families was known: Szikszai and
+colleagues wrote that the ArchiveII evaluation "explicitly only contained
+families that overlap with the RNAStralign dataset" [@szikszai2022]. What has
+not been reported is the count of exact duplicates in the evaluated subset,
+or what a copy scores on it.
+
+The comparison sets behave differently. TS0 and bpRNA-new contain no sequence
+that occurs verbatim in TR0, and TestSetA contains five such sequences out of
+592. Their median identities to training are 0.702, 0.522 and 0.674. The
+difference between these benchmarks and the ArchiveII pairing is not a matter
+of degree.
+
+It is worth knowing what an identity of 0.522 means, since gapped alignment
+of two unrelated RNAs is not free. We replaced each training set with a
+dinucleotide-shuffled version of itself, preserving composition and
+dinucleotide frequency while destroying homology, and repeated the search.
+For TS0 the real mean maximum identity is 0.685 against a shuffled null of
+0.514, and only 5.5% of test sequences fail to beat their own null. For
+bpRNA-new the observed 0.522 sits at the floor: the identity that any sequence
+of that composition achieves against any sufficiently large database. bpRNA-new
+is genuinely unrelated to its training set, and the baseline's collapse there
+is the expected behaviour of a method that has nothing to copy.
+
+## What the audited tables look like {#sec-audit}
+
+@fig-audit shows each reconstructed table with the baselines inserted, and
+Table 3 gives the margins and the paired tests behind it.
+
+![Each audited comparison as the paper printed it, with the baselines
+inserted (a), and the movement from the original margin to the audited one
+(b). A point below zero in (b) is a lead that a baseline takes
+away.](../results/figures/figure3_claim_audit.pdf){#fig-audit width=100%}
+
+{{< include _table3.md >}}
+
+We reproduced four published MXfold2 rows to three decimal places using the
+weights the authors distributed for each evaluation --- not the default
+weights that `pip install mxfold2` provides, which are different
+(@sec-methods). TS0: 0.5748 against a published 0.575. bpRNA-new: 0.6323
+against 0.632. TestSetA: 0.7609 against 0.761. TestSetB: 0.6005 against
+0.601. RNAfold reproduces likewise (TS0 0.5080 against 0.508). The
+reconstruction is exact, so the differences below are differences of
+comparison, not of implementation.
+
+Of the four comparisons, three keep their lead once 1-NN structure transfer
+is admitted and one does not.
+
+**Sequence-wise on TS0, the lead is lost.** MXfold2's published 0.575 is
+below the baseline's 0.735. The paired difference, bootstrapped over 680 Rfam
+family clusters, is −0.1597 with a 95% interval of [−0.1930, −0.1289]; against
+B3 it is −0.1906 [−0.2244, −0.1582]. This is a supported reversal, not a
+rounding artifact. It does not make MXfold2's own written claim false: the
+paper compared itself to a named set of methods and did not claim to beat a
+retrieval baseline. It does mean that the sequence-wise column of that table
+measures something a copy does better.
+
+**Family-wise on bpRNA-new, the lead holds against everything.** MXfold2
+beats the transfer baseline by 0.598 [0.562, 0.636] and beats retrieval-or-fold
+by 0.029 [0.016, 0.042]. It also beats RNAfold by 0.0156 [0.0035, 0.0277] ---
+a supported margin on the comparison the paper itself presents as its
+cross-family evidence.
+
+**On the Rivas sets both leads hold**, though not equally. On TestSetB,
+designed to be structurally unlike TrainSetA, MXfold2 beats the baseline by
+0.101 [0.068, 0.134] and retrieval-or-fold by 0.041 [0.023, 0.059]. On
+TestSetA the margin over retrieval-or-fold is 0.0155 with an interval of
+[−0.0041, 0.0346] that contains zero: on that benchmark the two cannot be told
+apart.
+
+## The margin tracks similarity {#sec-similarity}
+
+![Accuracy against similarity to the training set on TS0. (a) F by identity
+stratum. (b) The model's advantage over 1-NN structure transfer, which
+crosses zero near 60% identity. (c) The identity distribution, with the
+dinucleotide-shuffled null marked, which fixes what a given identity
+means.](../results/figures/figure4_similarity.pdf){#fig-similarity width=100%}
+
+@fig-similarity puts the two together. Stratifying TS0 by each test RNA's maximum
+identity to TR0, the model's advantage over structure transfer is −0.252
+[−0.315, −0.196] in the 70–80% stratum (n = 663), −0.193 [−0.232, −0.157] in
+60–70% (n = 433), and turns positive below: +0.204 [0.127, 0.289] at 50–60%
+(n = 178) and +0.285 [0.127, 0.419] below 50% (n = 25).
+
+The crossing is near 60% identity, and the distribution decides the
+aggregate: 1,102 of TS0's 1,305 RNAs sit above it, where copying wins, and
+203 sit below, where the model wins. The overall figure of −0.160 is the
+weighted average of a method that is better than copying on a fifth of the
+test set and worse on four fifths. A benchmark's headline number is in this
+sense a statement about the benchmark's identity distribution as much as
+about the methods in it.
+
+## Which base pairs the model contributes {#sec-pairs}
+
+An F value cannot say whether a model that scores higher is finding different
+base pairs or the same ones. Partitioning every reference pair by whether the
+model found it and whether transfer found it can (@fig-pairs).
+
+![Which base pairs each method finds. (a) Every reference pair partitioned by
+whether the model and 1-NN structure transfer found it. (b) Recovery and
+retention, pooled over pairs with cluster-bootstrap intervals. (c) Recovery
+against similarity.](../results/figures/figure6_pair_decomposition.pdf){#fig-pairs width=100%}
+
+On TS0, of the 11,605 reference pairs that structure transfer missed, MXfold2
+recovered 6,713 --- a recovery rate of 0.579 [0.548, 0.609]. Of the 23,968 it
+found, MXfold2 kept 17,668: a retention rate of 0.737 [0.699, 0.778]. On
+bpRNA-new the same quantities are 0.694 [0.652, 0.740] and 0.839 [0.803,
+0.869]. Both numbers matter: the model contributes real pairs that no
+neighbour supplies, and it also loses a quarter of the pairs a copy would
+have got right. Among the pairs the model predicts that transfer does not,
+0.238 are correct on TS0 and 0.582 on bpRNA-new.
+
+These are set operations on exact base-pair coordinates, and agreement
+between two predictions is not evidence that a model retrieves internally;
+we draw no such conclusion.
+
+## Where UFold's cross-family improvement comes from {#sec-augmentation}
+
+UFold reports that data augmentation improved its performance on previously
+unseen families. The paper describes the augmentation in its own words
+[@fu2022]:
+
+> The synthetic data are generated by randomly mutating sequences in the
+> bpRNA-new dataset (previously unseen RNA families). We then use Contrafold
+> to generate predicted structures on the synthetic data and treat them as
+> ground truth.
+
+This is stated, not concealed, and we treat it as a design choice to be
+measured rather than a fault to be alleged. The released augmented file names
+each synthetic sequence's parent in its FASTA header, so the parentage can be
+read rather than inferred. It contains 9,617 records with 2,721 distinct
+parents, and **every one of those 2,721 parents is a bpRNA-new test
+sequence** --- 50.4% of that 5,401-sequence test set. Measured by global
+alignment, a child differs from its parent at a median of 7.4% of positions
+(identity range 0.877–0.950).
+
+Two details of the released file do not match the Methods. The text says
+"we randomly choose 20–30% present of single nucleotides to perform random
+mutation", which would leave identities near 0.80 or below; the file's
+children sit at 0.877–0.950. The text says "CD-HIT 80 to remove any sequences
+that have similarity over 80% to real sequences", yet these children, at
+88–95% identity to real bpRNA-new sequences, survived --- so the filter cannot
+have been applied against bpRNA-new. And the text describes a synthetic pool
+"with size 2000" where the released file holds 9,617 records. We report these
+as discrepancies between the released artifact and its description, not as
+claims about what was run.
+
+The consequence for the word "unseen" is the point. Under the categories we
+fixed in advance (@sec-methods), this is test-input exposure combined with
+pseudo-label transfer: the test sequences' own nucleotides entered training,
+carrying labels from CONTRAfold. It is not direct label leakage, since the
+reference structures never did. The honest reading is that UFold's
+cross-family result measures transduction over bpRNA-new rather than
+induction to families never seen in any form.
+
+The teacher is the test that follows. Run on bpRNA-new with released default
+parameters, CONTRAfold scores F = 0.639 under MXfold2's scoring code --- above
+MXfold2's published 0.632 on the same set. A student trained on CONTRAfold's
+labels over mutated copies of this very test set has, at best, a teacher
+already at the top of the table.
+
+# Discussion
+
+The result we would defend most strongly is the narrow one. A benchmark's
+absolute accuracy is uninformative about a method unless the accuracy of
+copying is reported beside it, and on the field's most-used benchmark that
+accuracy is 0.926. Reporting it costs a few minutes of alignment and changes
+how every other row should be read.
+
+The result we would not overstate is what this says about deep learning.
+MXfold2 keeps its lead in three of four audited comparisons, beats RNAfold on
+bpRNA-new by a margin the original paper never tested for, and recovers 58%
+of the base pairs that copying misses. The model is doing something real; it
+is doing it in the part of the test set that the aggregate score weights
+least. If a benchmark's purpose is to measure folding rather than recall,
+the useful quantity is the margin over transfer, stratified by similarity,
+and the useful benchmark is one whose identity distribution puts most of its
+mass where copying fails.
+
+Nothing here shows that any paper's authors did anything improper. UFold
+describes its augmentation. The ArchiveII/RNAStrAlign overlap is a property
+of a benchmark the community built and inherited, and the paper that defined
+the family-wise split, MXfold2, is also the paper whose family-wise claim
+survives our audit untouched. The problem is a comparator everyone omitted,
+not a rule anyone broke.
+
+Four limitations bound what we claim. First, UFold's own training split is
+not released, so its overlap figures use the RNAStrAlign split distributed
+with MXfold2 as a stand-in; both derive from the same database, but the
+exact held-out sets differ, and we grade that audit Tier C accordingly.
+Second, we audit one paper at Tier A in full and a second at Tier C; the
+counts below are small and we report the number of papers and the number of
+independent datasets separately rather than pooling them. Third, the
+retraining experiments that would separate the cost of removing relatives
+from the cost of having less data are set up but not yet run
+(@sec-unfinished). Fourth, structure transfer is not a method anyone should
+use: it needs the whole training set at inference, and its failure mode on an
+unfamiliar RNA is total.
+
+# Methods {#sec-methods}
+
+All analysis decisions below were fixed in `docs/analysis_plan.md` before the
+main analysis and changes are logged with dates and the results visible at
+the time in `docs/amendments.md`. This work was not registered with any
+external registry and we do not describe it as preregistered.
+
+## Datasets
+
+We use each original paper's own split files rather than rebuilding them.
+Sequence counts match the publications exactly: TR0 10,814, VL0 1,300, TS0
+1,305, bpRNA-new 5,401, TrainSetA 3,166, TestSetA 592, TrainSetB 1,094,
+TestSetB 430, ArchiveII 3,966, RNAStrAlign (≤600 nt training split) 20,923.
+Provenance, versions and checksums are in `docs/data_dictionary.md`. The
+RNAStrAlign distribution carries annotation defects --- 13 partner entries of
+`-1`, 56 files with non-contiguous numbering, 44 basenames reused across
+family directories --- which we repair by renumbering present positions and
+translating partners through the same map; every repair is counted. No other
+dataset is affected, and A01's numbers do not depend on it.
+
+## Sequence identity and retrieval
+
+Identity is computed from a full Needleman–Wunsch alignment (match +1,
+mismatch −1, gap open 5, gap extend 1) with the denominator being the whole
+alignment length including terminal gaps. T is read as U; ambiguous
+nucleotides never count as identical, which we enforce by mapping query and
+template ambiguity to distinct symbols over the alphabet `ACGUXZ`, since the
+aligner compares alphabet indices rather than characters. Retrieval is
+exhaustive, not approximate. Ties are broken deterministically by identity,
+then alignment score, then identifier.
+
+## Baselines
+
+B0 is RNAfold at ViennaRNA 2.8.0 defaults. B1 transfers the best neighbour's
+pairs; B1f adds a complementarity filter keeping only AU, UA, GC, CG, GU and
+UG, and is the pre-declared primary baseline. B2 votes over k = 3, 5, 10
+neighbours. B3 uses the retrieved structure above an identity threshold
+chosen on the validation set only and RNAfold below it. B4 is CONTRAfold, run
+wherever a paper used it to generate pseudo-labels. B5 comprises three
+negative controls: a random training RNA, a length-matched random one, and a
+correctly retrieved neighbour with permuted structure labels.
+
+## Scoring
+
+Each paper's own scoring rule takes priority. For the MXfold2 audit this
+means a bit-exact reimplementation of its `compbpseq.py` and `avg-res.py`:
+exact matching, a mismatched partner charged one false positive *and* one
+false negative, undefined values counted as 0 rather than dropped, and
+published figures being arithmetic means of per-sequence values. We validated
+the reimplementation against the authors' own code on 200 random structures;
+they agree exactly. We note, without calling it an error, that the MXfold2
+Methods print `SEN = TP/(TP+TN)` while the released code computes
+`TP/(TP+FN)`; the code is what reproduces the published table.
+
+## Statistics
+
+Intervals are 95% percentile bootstrap intervals resampling whole clusters,
+with the cluster being the Rfam 15.2 family assigned by `cmscan --cut_ga
+--rfam --nohmmonly --clanin`, and sequences without an assignment kept as
+singletons: 680 clusters for TS0, 593 for bpRNA-new. We switched to Rfam
+families from identity clusters before seeing any interval, because TS0 is
+already CD-HIT-deduplicated at 80% and identity clustering at that threshold
+leaves all 1,305 sequences as singletons. Rates pooled over base pairs use a
+ratio-of-sums estimator with the same cluster bootstrap. We never average raw
+F across papers with different metrics or test sets, and we report the number
+of papers and the number of independent evaluation datasets separately.
+
+## Overlap categories
+
+We distinguish, and never collapse into a single score: direct label leakage
+(test sequence and its reference structure both in training), test-input
+exposure, train–test homology, pseudo-label transfer, a mismatch between what
+was evaluated and what was claimed, and the undecidable case. Homology alone
+is not called leakage. Rfam is pinned at 15.2; unassigned sequences are
+`unknown`, never pooled into one clan, and never treated as evidence of
+independence.
+
+## Reproducibility tiers
+
+A: original weights and data released, published numbers reproduced. B:
+rerunnable, published numbers not exactly reproduced. C: evaluation
+rerunnable but some input substituted. D: published values transcribed only.
+E: insufficient information. Tier D comparisons are excluded from paired
+statistical tests and Tier E from quantitative rank comparisons. MXfold2 is
+Tier A; UFold is Tier C, because its training split is not released.
+
+# What is set up but not yet run {#sec-unfinished}
+
+Stating this explicitly is part of the design. The retraining experiments ---
+removing training RNAs above identity thresholds, and separately removing the
+same number at random, matched on length, GC content and provenance, so that
+the cost of losing relatives can be told from the cost of losing data --- are
+implemented and their training-set variants defined, but not executed; they
+need the reverse neighbour search and Rfam annotation of TR0, which were
+still running. Foundation-model pretraining audits are limited by access:
+ERNIE-RNA's pretraining corpus returns HTTP 403. Two 2026 preprints could not
+be read in full and their axes are marked unknown rather than absent. The
+full list, with reason codes, is `docs/blockers.md`.
+
+# Novelty with respect to existing criticism {#sec-novelty}
+
+We claim no novelty for the finding that deep models generalize poorly across
+families, nor for family-wise or clan-wise splits, nor for the monotone
+relation between identity and performance: these are established
+[@rivas2012; @szikszai2022; @qiu2023]. Across eight critical works and
+fourteen axes, what is absent is a nearest-neighbour structure-transfer
+comparator (6 no, 2 unknown), a matched random-removal control (7 no, 1
+unknown), and a claim-level audit of the original tables (6 no, 2 partial).
+Those three, with the base-pair decomposition against a transfer baseline,
+are what we claim.
+
+# Data and code availability
+
+All analysis code, configuration, aggregate tables and figure source data are
+in the repository. Large data live under `RBA5_DATA_ROOT` and are not
+redistributed; `docs/data_dictionary.md` gives every source, version,
+retrieval date and checksum. Every number in this paper traces to a file
+under `results/`.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

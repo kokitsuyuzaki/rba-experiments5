@@ -9,3 +9,6 @@ manuscript/*.pdf
 !manuscript/paper_ja.pdf
 *.tar.gz
 data/
+manuscript/*.pdf
+manuscript/*_files/
+manuscript/.quarto/

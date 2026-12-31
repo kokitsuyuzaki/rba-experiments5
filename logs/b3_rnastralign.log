@@ -1,1 +1,3 @@
 RNAStrAlign600-train: 16765 templates, 4158 held out
+best threshold 0.6 with held-out F 0.9704
+wrote results/tables/b3_threshold_RNAStrAlign_internal.tsv

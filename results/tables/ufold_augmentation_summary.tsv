@@ -1,0 +1,14 @@
+field	value
+augmented_records	9617
+records_without_a_named_parent	0
+distinct_parents	2721
+parents_present_in_bpRNAnew	2721
+parents_absent_from_bpRNAnew	0
+test_sequences	5401
+share_of_test_set_that_is_a_parent	0.5038
+children_per_parent_mean	3.53
+parent_child_identity_min	0.8769
+parent_child_identity_median	0.9259
+parent_child_identity_max	0.95
+pseudo_label_source	CONTRAfold, per the paper's own Results section
+stated_by_the_paper	yes

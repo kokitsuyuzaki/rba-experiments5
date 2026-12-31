@@ -1,0 +1,593 @@
+dataset	rna_id	rfam_acc	rfam_id	clan_acc	bitscore	rfam_release
+TestSetA	0	RF00005	tRNA	CL00001	58.9	15.2
+TestSetA	1	RF00005	tRNA	CL00001	69.5	15.2
+TestSetA	10	unknown		unknown		15.2
+TestSetA	100	RF00005	tRNA	CL00001	57.2	15.2
+TestSetA	101	RF00005	tRNA	CL00001	60.8	15.2
+TestSetA	102	RF00005	tRNA	CL00001	53.5	15.2
+TestSetA	103	RF00005	tRNA	CL00001	56.4	15.2
+TestSetA	104	RF00005	tRNA	CL00001	63.0	15.2
+TestSetA	105	RF00005	tRNA	CL00001	47.3	15.2
+TestSetA	106	RF00005	tRNA	CL00001	67.4	15.2
+TestSetA	107	unknown		unknown		15.2
+TestSetA	108	RF00005	tRNA	CL00001	70.1	15.2
+TestSetA	109	RF00005	tRNA	CL00001	40.1	15.2
+TestSetA	11	RF00005	tRNA	CL00001	70.3	15.2
+TestSetA	110	RF00005	tRNA	CL00001	65.5	15.2
+TestSetA	111	RF00005	tRNA	CL00001	49.8	15.2
+TestSetA	112	RF00005	tRNA	CL00001	39.2	15.2
+TestSetA	113	RF00005	tRNA	CL00001	66.0	15.2
+TestSetA	114	RF00005	tRNA	CL00001	54.9	15.2
+TestSetA	115	RF00005	tRNA	CL00001	50.1	15.2
+TestSetA	116	unknown		unknown		15.2
+TestSetA	117	RF00169	Bacteria_small_SRP	CL00003	48.5	15.2
+TestSetA	118	RF00169	Bacteria_small_SRP	CL00003	78.5	15.2
+TestSetA	119	RF00169	Bacteria_small_SRP	CL00003	63.3	15.2
+TestSetA	12	RF00005	tRNA	CL00001	58.1	15.2
+TestSetA	120	RF00169	Bacteria_small_SRP	CL00003	50.2	15.2
+TestSetA	121	unknown		unknown		15.2
+TestSetA	122	RF00009	RNaseP_nuc	CL00002	31.1	15.2
+TestSetA	123	RF00009	RNaseP_nuc	CL00002	35.8	15.2
+TestSetA	124	RF00001	5S_rRNA	CL00113	66.6	15.2
+TestSetA	125	RF00001	5S_rRNA	CL00113	56.0	15.2
+TestSetA	126	RF00001	5S_rRNA	CL00113	63.5	15.2
+TestSetA	127	RF00001	5S_rRNA	CL00113	102.2	15.2
+TestSetA	128	RF00001	5S_rRNA	CL00113	75.8	15.2
+TestSetA	129	RF00001	5S_rRNA	CL00113	86.6	15.2
+TestSetA	13	RF00005	tRNA	CL00001	39.4	15.2
+TestSetA	130	RF00001	5S_rRNA	CL00113	87.6	15.2
+TestSetA	131	RF00001	5S_rRNA	CL00113	83.6	15.2
+TestSetA	132	RF00001	5S_rRNA	CL00113	85.3	15.2
+TestSetA	133	RF00001	5S_rRNA	CL00113	78.3	15.2
+TestSetA	134	RF00001	5S_rRNA	CL00113	83.8	15.2
+TestSetA	135	RF00001	5S_rRNA	CL00113	82.8	15.2
+TestSetA	136	RF00001	5S_rRNA	CL00113	86.9	15.2
+TestSetA	137	RF00001	5S_rRNA	CL00113	77.5	15.2
+TestSetA	138	RF00001	5S_rRNA	CL00113	77.4	15.2
+TestSetA	139	RF00001	5S_rRNA	CL00113	73.2	15.2
+TestSetA	14	RF00005	tRNA	CL00001	69.2	15.2
+TestSetA	140	RF00001	5S_rRNA	CL00113	45.1	15.2
+TestSetA	141	RF00001	5S_rRNA	CL00113	43.4	15.2
+TestSetA	142	RF00001	5S_rRNA	CL00113	62.7	15.2
+TestSetA	143	RF00001	5S_rRNA	CL00113	60.7	15.2
+TestSetA	144	RF00001	5S_rRNA	CL00113	65.7	15.2
+TestSetA	145	RF00001	5S_rRNA	CL00113	63.0	15.2
+TestSetA	146	RF00001	5S_rRNA	CL00113	63.8	15.2
+TestSetA	147	RF00001	5S_rRNA	CL00113	98.1	15.2
+TestSetA	148	RF00001	5S_rRNA	CL00113	84.7	15.2
+TestSetA	149	RF00001	5S_rRNA	CL00113	95.6	15.2
+TestSetA	15	RF00005	tRNA	CL00001	57.7	15.2
+TestSetA	150	RF00001	5S_rRNA	CL00113	103.4	15.2
+TestSetA	151	RF00001	5S_rRNA	CL00113	99.1	15.2
+TestSetA	152	RF00001	5S_rRNA	CL00113	92.7	15.2
+TestSetA	153	RF00001	5S_rRNA	CL00113	85.3	15.2
+TestSetA	154	RF00001	5S_rRNA	CL00113	87.8	15.2
+TestSetA	155	RF00001	5S_rRNA	CL00113	94.6	15.2
+TestSetA	156	RF00001	5S_rRNA	CL00113	99.6	15.2
+TestSetA	157	RF00001	5S_rRNA	CL00113	99.1	15.2
+TestSetA	158	RF00001	5S_rRNA	CL00113	97.8	15.2
+TestSetA	159	RF00001	5S_rRNA	CL00113	90.6	15.2
+TestSetA	16	RF00005	tRNA	CL00001	66.2	15.2
+TestSetA	160	RF00001	5S_rRNA	CL00113	82.7	15.2
+TestSetA	161	RF00001	5S_rRNA	CL00113	90.2	15.2
+TestSetA	162	RF00001	5S_rRNA	CL00113	99.2	15.2
+TestSetA	163	RF00001	5S_rRNA	CL00113	77.9	15.2
+TestSetA	164	RF00001	5S_rRNA	CL00113	106.7	15.2
+TestSetA	165	RF00001	5S_rRNA	CL00113	79.2	15.2
+TestSetA	166	RF00001	5S_rRNA	CL00113	88.6	15.2
+TestSetA	167	RF00024	Telomerase-vert	CL00004	237.9	15.2
+TestSetA	168	RF00024	Telomerase-vert	CL00004	131.9	15.2
+TestSetA	169	RF00028	Intron_gpI	unknown	85.4	15.2
+TestSetA	17	RF00005	tRNA	CL00001	61.7	15.2
+TestSetA	170	RF00028	Intron_gpI	unknown	93.1	15.2
+TestSetA	171	RF00028	Intron_gpI	unknown	59.8	15.2
+TestSetA	172	unknown		unknown		15.2
+TestSetA	173	unknown		unknown		15.2
+TestSetA	174	RF00028	Intron_gpI	unknown	61.4	15.2
+TestSetA	175	unknown		unknown		15.2
+TestSetA	176	RF00028	Intron_gpI	unknown	67.7	15.2
+TestSetA	177	unknown		unknown		15.2
+TestSetA	178	unknown		unknown		15.2
+TestSetA	179	RF00028	Intron_gpI	unknown	128.4	15.2
+TestSetA	18	RF00005	tRNA	CL00001	67.5	15.2
+TestSetA	180	unknown		unknown		15.2
+TestSetA	181	RF00028	Intron_gpI	unknown	87.3	15.2
+TestSetA	182	RF00028	Intron_gpI	unknown	62.3	15.2
+TestSetA	183	RF00029	Intron_gpII	CL00102	70.2	15.2
+TestSetA	184	RF00029	Intron_gpII	CL00102	65.8	15.2
+TestSetA	185	unknown		unknown		15.2
+TestSetA	186	unknown		unknown		15.2
+TestSetA	187	unknown		unknown		15.2
+TestSetA	188	unknown		unknown		15.2
+TestSetA	189	RF00011	RNaseP_bact_b	CL00002	156.8	15.2
+TestSetA	19	RF00005	tRNA	CL00001	50.9	15.2
+TestSetA	190	unknown		unknown		15.2
+TestSetA	191	unknown		unknown		15.2
+TestSetA	192	unknown		unknown		15.2
+TestSetA	193	unknown		unknown		15.2
+TestSetA	194	unknown		unknown		15.2
+TestSetA	195	unknown		unknown		15.2
+TestSetA	196	unknown		unknown		15.2
+TestSetA	197	unknown		unknown		15.2
+TestSetA	198	unknown		unknown		15.2
+TestSetA	199	unknown		unknown		15.2
+TestSetA	2	RF00005	tRNA	CL00001	61.2	15.2
+TestSetA	20	RF00005	tRNA	CL00001	61.9	15.2
+TestSetA	200	unknown		unknown		15.2
+TestSetA	201	unknown		unknown		15.2
+TestSetA	202	unknown		unknown		15.2
+TestSetA	203	unknown		unknown		15.2
+TestSetA	204	unknown		unknown		15.2
+TestSetA	205	unknown		unknown		15.2
+TestSetA	206	unknown		unknown		15.2
+TestSetA	207	unknown		unknown		15.2
+TestSetA	208	unknown		unknown		15.2
+TestSetA	209	RF00177	SSU_rRNA_bacteria	CL00111	424.2	15.2
+TestSetA	21	RF00005	tRNA	CL00001	66.8	15.2
+TestSetA	210	RF00177	SSU_rRNA_bacteria	CL00111	501.1	15.2
+TestSetA	211	unknown		unknown		15.2
+TestSetA	212	unknown		unknown		15.2
+TestSetA	213	unknown		unknown		15.2
+TestSetA	214	unknown		unknown		15.2
+TestSetA	215	unknown		unknown		15.2
+TestSetA	216	unknown		unknown		15.2
+TestSetA	217	unknown		unknown		15.2
+TestSetA	218	RF00177	SSU_rRNA_bacteria	CL00111	491.5	15.2
+TestSetA	219	unknown		unknown		15.2
+TestSetA	22	RF04351	Plastid-psbl-rps4	unknown	76.6	15.2
+TestSetA	220	unknown		unknown		15.2
+TestSetA	221	unknown		unknown		15.2
+TestSetA	222	RF00177	SSU_rRNA_bacteria	CL00111	405.5	15.2
+TestSetA	223	unknown		unknown		15.2
+TestSetA	224	RF00177	SSU_rRNA_bacteria	CL00111	454.4	15.2
+TestSetA	225	unknown		unknown		15.2
+TestSetA	226	unknown		unknown		15.2
+TestSetA	227	unknown		unknown		15.2
+TestSetA	228	unknown		unknown		15.2
+TestSetA	229	RF00177	SSU_rRNA_bacteria	CL00111	300.1	15.2
+TestSetA	23	RF00005	tRNA	CL00001	72.7	15.2
+TestSetA	230	RF00177	SSU_rRNA_bacteria	CL00111	210.4	15.2
+TestSetA	231	unknown		unknown		15.2
+TestSetA	232	RF00177	SSU_rRNA_bacteria	CL00111	78.5	15.2
+TestSetA	233	unknown		unknown		15.2
+TestSetA	234	unknown		unknown		15.2
+TestSetA	235	unknown		unknown		15.2
+TestSetA	236	unknown		unknown		15.2
+TestSetA	237	RF00177	SSU_rRNA_bacteria	CL00111	113.4	15.2
+TestSetA	238	RF00177	SSU_rRNA_bacteria	CL00111	445.9	15.2
+TestSetA	239	unknown		unknown		15.2
+TestSetA	24	unknown		unknown		15.2
+TestSetA	240	unknown		unknown		15.2
+TestSetA	241	RF00177	SSU_rRNA_bacteria	CL00111	303.5	15.2
+TestSetA	242	unknown		unknown		15.2
+TestSetA	243	unknown		unknown		15.2
+TestSetA	244	unknown		unknown		15.2
+TestSetA	245	unknown		unknown		15.2
+TestSetA	246	unknown		unknown		15.2
+TestSetA	247	RF00177	SSU_rRNA_bacteria	CL00111	275.2	15.2
+TestSetA	248	RF00177	SSU_rRNA_bacteria	CL00111	481.6	15.2
+TestSetA	249	unknown		unknown		15.2
+TestSetA	25	RF00005	tRNA	CL00001	49.6	15.2
+TestSetA	250	RF00177	SSU_rRNA_bacteria	CL00111	161.4	15.2
+TestSetA	251	RF00177	SSU_rRNA_bacteria	CL00111	157.1	15.2
+TestSetA	252	RF00177	SSU_rRNA_bacteria	CL00111	134.9	15.2
+TestSetA	253	RF00177	SSU_rRNA_bacteria	CL00111	251.7	15.2
+TestSetA	254	RF00177	SSU_rRNA_bacteria	CL00111	310.6	15.2
+TestSetA	255	unknown		unknown		15.2
+TestSetA	256	unknown		unknown		15.2
+TestSetA	257	unknown		unknown		15.2
+TestSetA	258	unknown		unknown		15.2
+TestSetA	259	unknown		unknown		15.2
+TestSetA	26	RF00005	tRNA	CL00001	49.5	15.2
+TestSetA	260	unknown		unknown		15.2
+TestSetA	261	unknown		unknown		15.2
+TestSetA	262	unknown		unknown		15.2
+TestSetA	263	unknown		unknown		15.2
+TestSetA	264	unknown		unknown		15.2
+TestSetA	265	RF01960	SSU_rRNA_eukarya	CL00111	92.5	15.2
+TestSetA	266	unknown		unknown		15.2
+TestSetA	267	unknown		unknown		15.2
+TestSetA	268	unknown		unknown		15.2
+TestSetA	269	RF01960	SSU_rRNA_eukarya	CL00111	68.5	15.2
+TestSetA	27	RF00005	tRNA	CL00001	74.0	15.2
+TestSetA	270	unknown		unknown		15.2
+TestSetA	271	unknown		unknown		15.2
+TestSetA	272	RF01960	SSU_rRNA_eukarya	CL00111	75.5	15.2
+TestSetA	273	unknown		unknown		15.2
+TestSetA	274	unknown		unknown		15.2
+TestSetA	275	unknown		unknown		15.2
+TestSetA	276	unknown		unknown		15.2
+TestSetA	277	unknown		unknown		15.2
+TestSetA	278	unknown		unknown		15.2
+TestSetA	279	unknown		unknown		15.2
+TestSetA	28	RF00005	tRNA	CL00001	48.6	15.2
+TestSetA	280	unknown		unknown		15.2
+TestSetA	281	RF01960	SSU_rRNA_eukarya	CL00111	91.4	15.2
+TestSetA	282	unknown		unknown		15.2
+TestSetA	283	unknown		unknown		15.2
+TestSetA	284	unknown		unknown		15.2
+TestSetA	285	unknown		unknown		15.2
+TestSetA	286	unknown		unknown		15.2
+TestSetA	287	unknown		unknown		15.2
+TestSetA	288	RF01960	SSU_rRNA_eukarya	CL00111	518.6	15.2
+TestSetA	289	unknown		unknown		15.2
+TestSetA	29	RF00005	tRNA	CL00001	56.8	15.2
+TestSetA	290	unknown		unknown		15.2
+TestSetA	291	unknown		unknown		15.2
+TestSetA	292	RF01960	SSU_rRNA_eukarya	CL00111	95.1	15.2
+TestSetA	293	unknown		unknown		15.2
+TestSetA	294	unknown		unknown		15.2
+TestSetA	295	unknown		unknown		15.2
+TestSetA	296	unknown		unknown		15.2
+TestSetA	297	unknown		unknown		15.2
+TestSetA	298	unknown		unknown		15.2
+TestSetA	299	unknown		unknown		15.2
+TestSetA	3	RF00005	tRNA	CL00001	58.8	15.2
+TestSetA	30	RF00005	tRNA	CL00001	42.1	15.2
+TestSetA	300	unknown		unknown		15.2
+TestSetA	301	unknown		unknown		15.2
+TestSetA	302	unknown		unknown		15.2
+TestSetA	303	RF01960	SSU_rRNA_eukarya	CL00111	87.5	15.2
+TestSetA	304	RF01960	SSU_rRNA_eukarya	CL00111	84.3	15.2
+TestSetA	305	RF01960	SSU_rRNA_eukarya	CL00111	488.1	15.2
+TestSetA	306	unknown		unknown		15.2
+TestSetA	307	unknown		unknown		15.2
+TestSetA	308	unknown		unknown		15.2
+TestSetA	309	unknown		unknown		15.2
+TestSetA	31	RF00005	tRNA	CL00001	56.8	15.2
+TestSetA	310	unknown		unknown		15.2
+TestSetA	311	unknown		unknown		15.2
+TestSetA	312	RF01960	SSU_rRNA_eukarya	CL00111	91.4	15.2
+TestSetA	313	unknown		unknown		15.2
+TestSetA	314	unknown		unknown		15.2
+TestSetA	315	unknown		unknown		15.2
+TestSetA	316	unknown		unknown		15.2
+TestSetA	317	RF02542	SSU_rRNA_microsporidia	CL00111	210.8	15.2
+TestSetA	318	RF02542	SSU_rRNA_microsporidia	CL00111	330.3	15.2
+TestSetA	319	unknown		unknown		15.2
+TestSetA	32	RF00005	tRNA	CL00001	73.0	15.2
+TestSetA	320	unknown		unknown		15.2
+TestSetA	321	unknown		unknown		15.2
+TestSetA	322	unknown		unknown		15.2
+TestSetA	323	RF00177	SSU_rRNA_bacteria	CL00111	163.8	15.2
+TestSetA	324	RF00177	SSU_rRNA_bacteria	CL00111	158.4	15.2
+TestSetA	325	unknown		unknown		15.2
+TestSetA	326	RF00177	SSU_rRNA_bacteria	CL00111	416.0	15.2
+TestSetA	327	RF00177	SSU_rRNA_bacteria	CL00111	416.1	15.2
+TestSetA	328	RF02541	LSU_rRNA_bacteria	CL00112	253.1	15.2
+TestSetA	329	unknown		unknown		15.2
+TestSetA	33	RF00005	tRNA	CL00001	54.5	15.2
+TestSetA	330	RF02541	LSU_rRNA_bacteria	CL00112	574.4	15.2
+TestSetA	331	RF02541	LSU_rRNA_bacteria	CL00112	648.4	15.2
+TestSetA	332	unknown		unknown		15.2
+TestSetA	333	RF02541	LSU_rRNA_bacteria	CL00112	342.2	15.2
+TestSetA	334	unknown		unknown		15.2
+TestSetA	335	RF02541	LSU_rRNA_bacteria	CL00112	234.3	15.2
+TestSetA	336	RF02541	LSU_rRNA_bacteria	CL00112	109.7	15.2
+TestSetA	337	RF02541	LSU_rRNA_bacteria	CL00112	617.5	15.2
+TestSetA	338	unknown		unknown		15.2
+TestSetA	339	unknown		unknown		15.2
+TestSetA	34	RF00005	tRNA	CL00001	64.0	15.2
+TestSetA	340	RF02541	LSU_rRNA_bacteria	CL00112	241.2	15.2
+TestSetA	341	RF02541	LSU_rRNA_bacteria	CL00112	244.2	15.2
+TestSetA	342	RF02541	LSU_rRNA_bacteria	CL00112	222.8	15.2
+TestSetA	343	RF02541	LSU_rRNA_bacteria	CL00112	464.6	15.2
+TestSetA	344	unknown		unknown		15.2
+TestSetA	345	RF02541	LSU_rRNA_bacteria	CL00112	212.0	15.2
+TestSetA	346	unknown		unknown		15.2
+TestSetA	347	unknown		unknown		15.2
+TestSetA	348	unknown		unknown		15.2
+TestSetA	349	RF02541	LSU_rRNA_bacteria	CL00112	485.9	15.2
+TestSetA	35	RF00005	tRNA	CL00001	66.5	15.2
+TestSetA	350	RF02541	LSU_rRNA_bacteria	CL00112	207.2	15.2
+TestSetA	351	unknown		unknown		15.2
+TestSetA	352	RF02541	LSU_rRNA_bacteria	CL00112	112.8	15.2
+TestSetA	353	RF02541	LSU_rRNA_bacteria	CL00112	352.1	15.2
+TestSetA	354	unknown		unknown		15.2
+TestSetA	355	RF02541	LSU_rRNA_bacteria	CL00112	618.4	15.2
+TestSetA	356	RF02541	LSU_rRNA_bacteria	CL00112	366.8	15.2
+TestSetA	357	RF02541	LSU_rRNA_bacteria	CL00112	324.2	15.2
+TestSetA	358	unknown		unknown		15.2
+TestSetA	359	RF02543	LSU_rRNA_eukarya	CL00112	137.1	15.2
+TestSetA	36	RF00005	tRNA	CL00001	65.9	15.2
+TestSetA	360	unknown		unknown		15.2
+TestSetA	361	unknown		unknown		15.2
+TestSetA	362	RF02543	LSU_rRNA_eukarya	CL00112	182.2	15.2
+TestSetA	363	RF02543	LSU_rRNA_eukarya	CL00112	410.2	15.2
+TestSetA	364	RF02543	LSU_rRNA_eukarya	CL00112	145.7	15.2
+TestSetA	365	RF02543	LSU_rRNA_eukarya	CL00112	280.2	15.2
+TestSetA	366	unknown		unknown		15.2
+TestSetA	367	unknown		unknown		15.2
+TestSetA	368	unknown		unknown		15.2
+TestSetA	369	RF02543	LSU_rRNA_eukarya	CL00112	245.6	15.2
+TestSetA	37	RF00005	tRNA	CL00001	52.2	15.2
+TestSetA	370	RF02543	LSU_rRNA_eukarya	CL00112	200.2	15.2
+TestSetA	371	unknown		unknown		15.2
+TestSetA	372	unknown		unknown		15.2
+TestSetA	373	RF02543	LSU_rRNA_eukarya	CL00112	532.3	15.2
+TestSetA	374	RF02543	LSU_rRNA_eukarya	CL00112	383.8	15.2
+TestSetA	375	unknown		unknown		15.2
+TestSetA	376	unknown		unknown		15.2
+TestSetA	377	unknown		unknown		15.2
+TestSetA	378	unknown		unknown		15.2
+TestSetA	379	unknown		unknown		15.2
+TestSetA	38	RF00005	tRNA	CL00001	63.9	15.2
+TestSetA	380	unknown		unknown		15.2
+TestSetA	381	unknown		unknown		15.2
+TestSetA	382	unknown		unknown		15.2
+TestSetA	383	unknown		unknown		15.2
+TestSetA	384	unknown		unknown		15.2
+TestSetA	385	unknown		unknown		15.2
+TestSetA	386	unknown		unknown		15.2
+TestSetA	387	unknown		unknown		15.2
+TestSetA	388	unknown		unknown		15.2
+TestSetA	389	unknown		unknown		15.2
+TestSetA	39	RF00005	tRNA	CL00001	41.7	15.2
+TestSetA	390	unknown		unknown		15.2
+TestSetA	391	unknown		unknown		15.2
+TestSetA	392	unknown		unknown		15.2
+TestSetA	393	unknown		unknown		15.2
+TestSetA	394	unknown		unknown		15.2
+TestSetA	395	unknown		unknown		15.2
+TestSetA	396	unknown		unknown		15.2
+TestSetA	397	unknown		unknown		15.2
+TestSetA	398	RF02541	LSU_rRNA_bacteria	CL00112	81.7	15.2
+TestSetA	399	unknown		unknown		15.2
+TestSetA	4	unknown		unknown		15.2
+TestSetA	40	RF00005	tRNA	CL00001	50.6	15.2
+TestSetA	400	unknown		unknown		15.2
+TestSetA	401	unknown		unknown		15.2
+TestSetA	402	unknown		unknown		15.2
+TestSetA	403	RF02541	LSU_rRNA_bacteria	CL00112	230.7	15.2
+TestSetA	404	RF02541	LSU_rRNA_bacteria	CL00112	274.9	15.2
+TestSetA	405	unknown		unknown		15.2
+TestSetA	406	RF02541	LSU_rRNA_bacteria	CL00112	71.9	15.2
+TestSetA	407	RF02541	LSU_rRNA_bacteria	CL00112	91.1	15.2
+TestSetA	408	RF02541	LSU_rRNA_bacteria	CL00112	353.9	15.2
+TestSetA	409	unknown		unknown		15.2
+TestSetA	41	RF00005	tRNA	CL00001	67.1	15.2
+TestSetA	410	unknown		unknown		15.2
+TestSetA	411	RF02541	LSU_rRNA_bacteria	CL00112	626.3	15.2
+TestSetA	412	RF00001	5S_rRNA	CL00113	75.0	15.2
+TestSetA	413	RF00001	5S_rRNA	CL00113	76.5	15.2
+TestSetA	414	RF00001	5S_rRNA	CL00113	76.1	15.2
+TestSetA	415	RF00001	5S_rRNA	CL00113	79.1	15.2
+TestSetA	416	RF00001	5S_rRNA	CL00113	50.8	15.2
+TestSetA	417	RF00001	5S_rRNA	CL00113	72.3	15.2
+TestSetA	418	RF00001	5S_rRNA	CL00113	78.7	15.2
+TestSetA	419	unknown		unknown		15.2
+TestSetA	42	unknown		unknown		15.2
+TestSetA	420	unknown		unknown		15.2
+TestSetA	421	unknown		unknown		15.2
+TestSetA	422	RF00005	tRNA	CL00001	69.6	15.2
+TestSetA	423	unknown		unknown		15.2
+TestSetA	424	unknown		unknown		15.2
+TestSetA	425	RF00005	tRNA	CL00001	54.9	15.2
+TestSetA	426	RF00005	tRNA	CL00001	59.6	15.2
+TestSetA	427	unknown		unknown		15.2
+TestSetA	428	unknown		unknown		15.2
+TestSetA	429	unknown		unknown		15.2
+TestSetA	43	RF00005	tRNA	CL00001	56.9	15.2
+TestSetA	430	unknown		unknown		15.2
+TestSetA	431	RF00005	tRNA	CL00001	57.5	15.2
+TestSetA	432	unknown		unknown		15.2
+TestSetA	433	RF00005	tRNA	CL00001	65.9	15.2
+TestSetA	434	unknown		unknown		15.2
+TestSetA	435	unknown		unknown		15.2
+TestSetA	436	unknown		unknown		15.2
+TestSetA	437	unknown		unknown		15.2
+TestSetA	438	unknown		unknown		15.2
+TestSetA	439	unknown		unknown		15.2
+TestSetA	44	unknown		unknown		15.2
+TestSetA	440	unknown		unknown		15.2
+TestSetA	441	unknown		unknown		15.2
+TestSetA	442	unknown		unknown		15.2
+TestSetA	443	unknown		unknown		15.2
+TestSetA	444	unknown		unknown		15.2
+TestSetA	445	unknown		unknown		15.2
+TestSetA	446	unknown		unknown		15.2
+TestSetA	447	unknown		unknown		15.2
+TestSetA	448	unknown		unknown		15.2
+TestSetA	449	unknown		unknown		15.2
+TestSetA	45	RF00005	tRNA	CL00001	59.1	15.2
+TestSetA	450	RF00011	RNaseP_bact_b	CL00002	156.8	15.2
+TestSetA	451	unknown		unknown		15.2
+TestSetA	452	unknown		unknown		15.2
+TestSetA	453	RF00028	Intron_gpI	unknown	79.8	15.2
+TestSetA	454	RF00028	Intron_gpI	unknown	64.0	15.2
+TestSetA	455	RF01959	SSU_rRNA_archaea	CL00111	477.0	15.2
+TestSetA	456	RF01959	SSU_rRNA_archaea	CL00111	359.1	15.2
+TestSetA	457	RF01959	SSU_rRNA_archaea	CL00111	648.7	15.2
+TestSetA	458	RF01959	SSU_rRNA_archaea	CL00111	440.6	15.2
+TestSetA	459	RF01959	SSU_rRNA_archaea	CL00111	337.2	15.2
+TestSetA	46	RF00005	tRNA	CL00001	64.2	15.2
+TestSetA	460	RF01959	SSU_rRNA_archaea	CL00111	550.6	15.2
+TestSetA	461	RF00177	SSU_rRNA_bacteria	CL00111	401.8	15.2
+TestSetA	462	RF02540	LSU_rRNA_archaea	CL00112	509.4	15.2
+TestSetA	463	RF02540	LSU_rRNA_archaea	CL00112	346.2	15.2
+TestSetA	464	RF02540	LSU_rRNA_archaea	CL00112	375.9	15.2
+TestSetA	465	RF02540	LSU_rRNA_archaea	CL00112	635.2	15.2
+TestSetA	466	RF02540	LSU_rRNA_archaea	CL00112	236.7	15.2
+TestSetA	467	RF02541	LSU_rRNA_bacteria	CL00112	475.2	15.2
+TestSetA	468	unknown		unknown		15.2
+TestSetA	469	unknown		unknown		15.2
+TestSetA	47	unknown		unknown		15.2
+TestSetA	470	unknown		unknown		15.2
+TestSetA	471	RF02541	LSU_rRNA_bacteria	CL00112	109.8	15.2
+TestSetA	472	RF02541	LSU_rRNA_bacteria	CL00112	245.2	15.2
+TestSetA	473	unknown		unknown		15.2
+TestSetA	474	RF00028	Intron_gpI	unknown	87.1	15.2
+TestSetA	475	unknown		unknown		15.2
+TestSetA	476	unknown		unknown		15.2
+TestSetA	477	RF00028	Intron_gpI	unknown	110.3	15.2
+TestSetA	478	RF00028	Intron_gpI	unknown	84.5	15.2
+TestSetA	479	RF00028	Intron_gpI	unknown	97.8	15.2
+TestSetA	48	RF00005	tRNA	CL00001	66.1	15.2
+TestSetA	480	RF00028	Intron_gpI	unknown	83.3	15.2
+TestSetA	481	unknown		unknown		15.2
+TestSetA	482	unknown		unknown		15.2
+TestSetA	483	RF00028	Intron_gpI	unknown	92.7	15.2
+TestSetA	484	RF00028	Intron_gpI	unknown	79.6	15.2
+TestSetA	485	unknown		unknown		15.2
+TestSetA	486	unknown		unknown		15.2
+TestSetA	487	RF00177	SSU_rRNA_bacteria	CL00111	107.0	15.2
+TestSetA	488	RF00177	SSU_rRNA_bacteria	CL00111	206.9	15.2
+TestSetA	489	RF00177	SSU_rRNA_bacteria	CL00111	166.6	15.2
+TestSetA	49	unknown		unknown		15.2
+TestSetA	490	RF00177	SSU_rRNA_bacteria	CL00111	262.8	15.2
+TestSetA	491	unknown		unknown		15.2
+TestSetA	492	unknown		unknown		15.2
+TestSetA	493	RF02542	SSU_rRNA_microsporidia	CL00111	277.6	15.2
+TestSetA	494	RF02542	SSU_rRNA_microsporidia	CL00111	387.8	15.2
+TestSetA	495	RF02542	SSU_rRNA_microsporidia	CL00111	59.5	15.2
+TestSetA	496	RF02542	SSU_rRNA_microsporidia	CL00111	382.1	15.2
+TestSetA	497	RF02542	SSU_rRNA_microsporidia	CL00111	251.7	15.2
+TestSetA	498	RF02542	SSU_rRNA_microsporidia	CL00111	451.7	15.2
+TestSetA	499	RF02542	SSU_rRNA_microsporidia	CL00111	425.0	15.2
+TestSetA	5	RF00005	tRNA	CL00001	64.4	15.2
+TestSetA	50	RF00005	tRNA	CL00001	42.2	15.2
+TestSetA	500	RF02542	SSU_rRNA_microsporidia	CL00111	258.9	15.2
+TestSetA	501	RF02542	SSU_rRNA_microsporidia	CL00111	467.9	15.2
+TestSetA	502	RF02542	SSU_rRNA_microsporidia	CL00111	348.7	15.2
+TestSetA	503	RF02542	SSU_rRNA_microsporidia	CL00111	230.9	15.2
+TestSetA	504	RF02542	SSU_rRNA_microsporidia	CL00111	446.4	15.2
+TestSetA	505	RF02542	SSU_rRNA_microsporidia	CL00111	369.7	15.2
+TestSetA	506	RF02542	SSU_rRNA_microsporidia	CL00111	245.0	15.2
+TestSetA	507	RF02542	SSU_rRNA_microsporidia	CL00111	442.4	15.2
+TestSetA	508	unknown		unknown		15.2
+TestSetA	509	unknown		unknown		15.2
+TestSetA	51	RF00005	tRNA	CL00001	66.2	15.2
+TestSetA	510	unknown		unknown		15.2
+TestSetA	511	unknown		unknown		15.2
+TestSetA	512	unknown		unknown		15.2
+TestSetA	513	unknown		unknown		15.2
+TestSetA	514	unknown		unknown		15.2
+TestSetA	515	unknown		unknown		15.2
+TestSetA	516	unknown		unknown		15.2
+TestSetA	517	unknown		unknown		15.2
+TestSetA	518	RF00177	SSU_rRNA_bacteria	CL00111	97.8	15.2
+TestSetA	519	unknown		unknown		15.2
+TestSetA	52	unknown		unknown		15.2
+TestSetA	520	unknown		unknown		15.2
+TestSetA	521	unknown		unknown		15.2
+TestSetA	522	unknown		unknown		15.2
+TestSetA	523	unknown		unknown		15.2
+TestSetA	524	unknown		unknown		15.2
+TestSetA	525	unknown		unknown		15.2
+TestSetA	526	unknown		unknown		15.2
+TestSetA	527	unknown		unknown		15.2
+TestSetA	528	unknown		unknown		15.2
+TestSetA	529	unknown		unknown		15.2
+TestSetA	53	RF00005	tRNA	CL00001	56.5	15.2
+TestSetA	530	unknown		unknown		15.2
+TestSetA	531	unknown		unknown		15.2
+TestSetA	532	unknown		unknown		15.2
+TestSetA	533	unknown		unknown		15.2
+TestSetA	534	unknown		unknown		15.2
+TestSetA	535	RF00030	RNase_MRP	CL00002	159.2	15.2
+TestSetA	536	RF00109	Vimentin3	unknown	43.0	15.2
+TestSetA	537	RF00163	Hammerhead_1	CL00010	39.8	15.2
+TestSetA	538	RF00524	R2_retro_el	unknown	154.6	15.2
+TestSetA	539	RF00005	tRNA	CL00001	62.7	15.2
+TestSetA	54	unknown		unknown		15.2
+TestSetA	540	RF00005	tRNA	CL00001	62.5	15.2
+TestSetA	541	RF00005	tRNA	CL00001	60.9	15.2
+TestSetA	542	RF00005	tRNA	CL00001	56.5	15.2
+TestSetA	543	unknown		unknown		15.2
+TestSetA	544	RF00005	tRNA	CL00001	65.0	15.2
+TestSetA	545	unknown		unknown		15.2
+TestSetA	546	RF00005	tRNA	CL00001	50.7	15.2
+TestSetA	547	RF00005	tRNA	CL00001	73.7	15.2
+TestSetA	548	RF00005	tRNA	CL00001	61.4	15.2
+TestSetA	549	RF00005	tRNA	CL00001	61.3	15.2
+TestSetA	55	RF00005	tRNA	CL00001	40.3	15.2
+TestSetA	550	RF00005	tRNA	CL00001	67.4	15.2
+TestSetA	551	unknown		unknown		15.2
+TestSetA	552	RF00005	tRNA	CL00001	64.0	15.2
+TestSetA	553	RF00005	tRNA	CL00001	46.1	15.2
+TestSetA	554	RF00005	tRNA	CL00001	65.2	15.2
+TestSetA	555	RF00005	tRNA	CL00001	62.0	15.2
+TestSetA	556	RF00017	Metazoa_SRP	CL00003	291.1	15.2
+TestSetA	557	unknown		unknown		15.2
+TestSetA	558	RF00017	Metazoa_SRP	CL00003	284.2	15.2
+TestSetA	559	RF01854	Bacteria_large_SRP	CL00003	214.5	15.2
+TestSetA	56	RF00005	tRNA	CL00001	51.5	15.2
+TestSetA	560	RF01502	Fungi_SRP	CL00003	114.9	15.2
+TestSetA	561	RF00169	Bacteria_small_SRP	CL00003	49.5	15.2
+TestSetA	562	RF01857	Archaea_SRP	CL00003	218.7	15.2
+TestSetA	563	unknown		unknown		15.2
+TestSetA	564	unknown		unknown		15.2
+TestSetA	565	RF01502	Fungi_SRP	CL00003	139.0	15.2
+TestSetA	566	RF01856	Protozoa_SRP	CL00003	95.8	15.2
+TestSetA	567	RF01502	Fungi_SRP	CL00003	127.6	15.2
+TestSetA	568	RF00017	Metazoa_SRP	CL00003	237.2	15.2
+TestSetA	569	RF00169	Bacteria_small_SRP	CL00003	68.8	15.2
+TestSetA	57	RF00005	tRNA	CL00001	44.1	15.2
+TestSetA	570	RF01856	Protozoa_SRP	CL00003	113.5	15.2
+TestSetA	571	RF01854	Bacteria_large_SRP	CL00003	145.9	15.2
+TestSetA	572	RF01856	Protozoa_SRP	CL00003	149.3	15.2
+TestSetA	573	RF01855	Plant_SRP	CL00003	197.0	15.2
+TestSetA	574	RF00023	tmRNA	CL00001	167.4	15.2
+TestSetA	575	RF00023	tmRNA	CL00001	190.6	15.2
+TestSetA	576	RF00023	tmRNA	CL00001	213.3	15.2
+TestSetA	577	RF00023	tmRNA	CL00001	199.2	15.2
+TestSetA	578	RF00023	tmRNA	CL00001	124.1	15.2
+TestSetA	579	unknown		unknown		15.2
+TestSetA	58	RF00005	tRNA	CL00001	59.1	15.2
+TestSetA	580	unknown		unknown		15.2
+TestSetA	581	RF00023	tmRNA	CL00001	165.7	15.2
+TestSetA	582	unknown		unknown		15.2
+TestSetA	583	RF00023	tmRNA	CL00001	226.0	15.2
+TestSetA	584	RF00023	tmRNA	CL00001	241.9	15.2
+TestSetA	585	RF00023	tmRNA	CL00001	144.7	15.2
+TestSetA	586	RF00023	tmRNA	CL00001	171.7	15.2
+TestSetA	587	RF00023	tmRNA	CL00001	216.7	15.2
+TestSetA	588	RF00023	tmRNA	CL00001	126.8	15.2
+TestSetA	589	RF00023	tmRNA	CL00001	184.9	15.2
+TestSetA	59	RF00005	tRNA	CL00001	61.1	15.2
+TestSetA	590	RF00023	tmRNA	CL00001	180.8	15.2
+TestSetA	591	RF00023	tmRNA	CL00001	155.7	15.2
+TestSetA	6	RF00005	tRNA	CL00001	44.7	15.2
+TestSetA	60	RF00005	tRNA	CL00001	38.3	15.2
+TestSetA	61	RF00005	tRNA	CL00001	57.9	15.2
+TestSetA	62	RF00005	tRNA	CL00001	63.9	15.2
+TestSetA	63	RF00005	tRNA	CL00001	46.3	15.2
+TestSetA	64	unknown		unknown		15.2
+TestSetA	65	RF00005	tRNA	CL00001	63.1	15.2
+TestSetA	66	unknown		unknown		15.2
+TestSetA	67	unknown		unknown		15.2
+TestSetA	68	RF00005	tRNA	CL00001	60.3	15.2
+TestSetA	69	RF00005	tRNA	CL00001	57.7	15.2
+TestSetA	7	RF00005	tRNA	CL00001	65.4	15.2
+TestSetA	70	RF00005	tRNA	CL00001	53.4	15.2
+TestSetA	71	RF00005	tRNA	CL00001	62.1	15.2
+TestSetA	72	RF00005	tRNA	CL00001	56.9	15.2
+TestSetA	73	unknown		unknown		15.2
+TestSetA	74	RF00005	tRNA	CL00001	51.1	15.2
+TestSetA	75	RF00005	tRNA	CL00001	49.7	15.2
+TestSetA	76	RF00005	tRNA	CL00001	42.7	15.2
+TestSetA	77	RF00005	tRNA	CL00001	49.3	15.2
+TestSetA	78	RF00005	tRNA	CL00001	56.3	15.2
+TestSetA	79	RF00005	tRNA	CL00001	38.1	15.2
+TestSetA	8	RF00005	tRNA	CL00001	69.4	15.2
+TestSetA	80	RF00005	tRNA	CL00001	52.9	15.2
+TestSetA	81	RF04351	Plastid-psbl-rps4	unknown	80.6	15.2
+TestSetA	82	RF00005	tRNA	CL00001	65.4	15.2
+TestSetA	83	RF00005	tRNA	CL00001	58.9	15.2
+TestSetA	84	unknown		unknown		15.2
+TestSetA	85	RF00005	tRNA	CL00001	63.4	15.2
+TestSetA	86	RF00005	tRNA	CL00001	42.7	15.2
+TestSetA	87	RF00005	tRNA	CL00001	66.9	15.2
+TestSetA	88	RF00005	tRNA	CL00001	57.1	15.2
+TestSetA	89	RF00005	tRNA	CL00001	40.5	15.2
+TestSetA	9	unknown		unknown		15.2
+TestSetA	90	unknown		unknown		15.2
+TestSetA	91	unknown		unknown		15.2
+TestSetA	92	RF00005	tRNA	CL00001	47.3	15.2
+TestSetA	93	RF00005	tRNA	CL00001	54.9	15.2
+TestSetA	94	RF00005	tRNA	CL00001	54.3	15.2
+TestSetA	95	unknown		unknown		15.2
+TestSetA	96	RF00005	tRNA	CL00001	59.2	15.2
+TestSetA	97	RF00005	tRNA	CL00001	52.7	15.2
+TestSetA	98	RF00005	tRNA	CL00001	48.6	15.2
+TestSetA	99	RF00005	tRNA	CL00001	66.8	15.2

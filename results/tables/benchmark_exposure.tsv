@@ -1,0 +1,7 @@
+label	test_set	train_set	n_test	L1_verbatim_in_training	L1_share	L1s_same_sequence_and_structure	L1s_share	L2_identity_median	L2_identity_mean	L2_at_least_0.95	L2_at_least_0.80	L4_family_in_training	L4_denominator_family_known	L5_clan_in_training	L5_denominator_clan_known	L6_transfer_structure_f1_median	L6_transfer_structure_f1_mean
+ArchiveII as released by UFold (393)	archiveII	RNAStrAlign600-train	393	203	0.5165	170	0.4326	1.0	0.9231	264	336					1.0	0.9326
+ArchiveII, full (3966)	archiveII	RNAStrAlign600-train	3966	1869	0.4713	1607	0.4052	0.9915	0.9091	2522	3268					1.0	0.9291
+TS0 from TR0	TS0	TR0	1305	0	0.0	0	0.0	0.7019	0.6858	0	6					0.8738	0.8041
+bpRNA-new from TR0	bpRNAnew	TR0	5401	0	0.0	0	0.0	0.5222	0.5215	0	0					0.2	0.2256
+TestSetA from TrainSetA	TestSetA	TrainSetA	592	5	0.0084	5	0.0084	0.6744	0.6802	7	84					0.8	0.7514
+TestSetB from TrainSetA	TestSetB	TrainSetA	430	0	0.0	0	0.0	0.55	0.5623	0	1					0.7059	0.6614
