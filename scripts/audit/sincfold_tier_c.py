@@ -42,7 +42,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "src"))
 
 from rba5 import datasets as ds  # noqa: E402
-from rba5.stats import cluster_bootstrap_ratio, paired_difference  # noqa: E402
+from rba5.stats import audit_comparison, paired_difference  # noqa: E402
 
 PUBLISHED_SINCFOLD_TS0 = 0.631124123  # checked against, never tuned to
 #: Which published predictions are dot-bracket strings rather than JSON pair
@@ -269,6 +269,46 @@ def main() -> None:
               f"[{d['ci_low']:+.4f}, {d['ci_high']:+.4f}] "
               f"{'supported' if d['excludes_zero'] else 'not supported'}  "
               f"W/L/T {d['wins']}/{d['losses']}/{d['ties']}")
+    # ---- 6. The verdict, with the leader comparison actually testable -------
+    # Every other audited table gives aggregates for the competitors, so
+    # whether the baseline beats the *published leader* can only be stated
+    # numerically.  Here the competitors' own per-sequence predictions are
+    # published, so the leader comparison carries a paired interval too -- the
+    # one place in this project where it can.
+    proposed = statistics.fmean(per_seq["sincFold"].values())
+    competitors = {m: statistics.fmean(s.values()) for m, s in per_seq.items()
+                   if not m.startswith("ours:") and m != "sincFold"}
+    leader_name = max({**competitors, "sincFold": proposed}, key=lambda k:
+                      competitors.get(k, proposed))
+    leader_scores = per_seq.get(leader_name, per_seq["sincFold"])
+    shared = sorted(set(leader_scores) & set(base))
+    dl = paired_difference({i: base[i] for i in shared},
+                           {i: leader_scores[i] for i in shared},
+                           {i: clusters[i] for i in shared}, n_boot=10_000)
+    shared_p = sorted(set(per_seq["sincFold"]) & set(base))
+    dp = paired_difference({i: base[i] for i in shared_p},
+                           {i: per_seq["sincFold"][i] for i in shared_p},
+                           {i: clusters[i] for i in shared_p}, n_boot=10_000)
+    verdict = audit_comparison(
+        proposed, competitors, statistics.fmean(base.values()),
+        supported=dp["excludes_zero"], supported_vs_leader=dl["excludes_zero"],
+        proposed_name="sincFold")
+    print("\n[verdict] sincFold Table, TS0")
+    for k, v in verdict.items():
+        print(f"  {k}: {v}")
+    print(f"  baseline - published leader ({leader_name}) = {dl['diff']:+.4f} "
+          f"[{dl['ci_low']:+.4f}, {dl['ci_high']:+.4f}] over {dl['n_cluster']} families")
+    with (outdir / "verdict.tsv").open("w", newline="") as fh:
+        row = {"audit": "A03_sincFold", "table": "TS0", "tier": "C",
+               "proposed": "sincFold", **verdict,
+               "baseline_minus_leader": round(dl["diff"], 6),
+               "baseline_minus_leader_ci_low": round(dl["ci_low"], 6),
+               "baseline_minus_leader_ci_high": round(dl["ci_high"], 6),
+               "n_family_clusters": dl["n_cluster"]}
+        w = csv.DictWriter(fh, fieldnames=list(row), delimiter="\t")
+        w.writeheader()
+        w.writerow(row)
+
     with (outdir / "paired_vs_baseline.tsv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(cmps[0]), delimiter="\t")
         w.writeheader()

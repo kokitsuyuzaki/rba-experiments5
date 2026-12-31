@@ -167,7 +167,9 @@ def main() -> None:
                 "test_set": test_set, "train_set": train_set, "metric": rows[0]["metric"],
                 "baseline": b, "is_primary_baseline": b == PRIMARY_BASELINE,
                 "proposed_method": proposed_row["method"], "proposed_published": proposed,
-                "best_competitor": best_name, "best_competitor_value": best_value,
+                # best_competitor / best_competitor_value and the two
+                # published_leader fields all come from audit_comparison below,
+                # so they are not set a second time here.
                 "baseline_value": round(mean, 6),
                 **{k: round(v, 4) for k, v in m.items()},
                 # Whether the proposed method led its own table is recorded
@@ -177,6 +179,7 @@ def main() -> None:
                 **{k: v for k, v in audit_comparison(
                     proposed, competitors, mean,
                     decimals=decimals, supported=supported,
+                    proposed_name=proposed_row["method"],
                 ).items() if k not in ("original_margin", "audited_margin", "margin_reduction")},
                 "baseline_beats_best_competitor": mean > best_value
                     and not tie_within_rounding(mean, best_value, decimals),

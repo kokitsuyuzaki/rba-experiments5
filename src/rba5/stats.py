@@ -188,6 +188,7 @@ def audit_comparison(
     decimals: int = 3,
     supported: bool | None = None,
     supported_vs_leader: bool | None = None,
+    proposed_name: str = "proposed method",
 ) -> dict:
     """Audit one published comparison once a new baseline is inserted.
 
@@ -244,10 +245,21 @@ def audit_comparison(
         verdict = "numeric_flip"
 
     m = margins(proposed, leader_value, baseline)
+    # Two different "leaders", kept apart because conflating them is exactly
+    # the error this function exists to prevent.  best_competitor is the best
+    # method OTHER than the proposed one, which is what a margin is measured
+    # against.  published_leader is the method that actually topped the printed
+    # table, the proposed method included -- for sincFold's TS0 table those are
+    # REDfold and sincFold respectively, and only the second answers "whose
+    # claim does the baseline overturn".
+    table_leader = ((proposed_name, proposed) if proposed_was_top
+                    else (leader, leader_value))
     return {
         "verdict": verdict,
-        "published_leader": leader,
-        "published_leader_value": leader_value,
+        "best_competitor": leader,
+        "best_competitor_value": leader_value,
+        "published_leader": table_leader[0],
+        "published_leader_value": table_leader[1],
         "proposed_was_top": proposed_was_top,
         "baseline_beats_proposed": beats_proposed,
         "baseline_beats_published_leader": beats_leader,
