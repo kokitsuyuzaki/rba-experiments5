@@ -1,0 +1,2 @@
+condition	n_removed	f_A_full	n_runs_A	f_B_removed	n_runs_B	sd_B	f_C2_matched	n_runs_C2	sd_C2	n_removal_seeds_C2	f_C1_uniform	n_runs_C1	sd_C1	total_drop_A_minus_B	data_size_effect_A_minus_C2	relative_removal_C2_minus_B	sensitivity_C1_minus_B	gap_exceeds_control_sd
+E4_id70	1399	0.534918	1	0.523201	1		0.524852	3	0.003482	3	0.526438	1		0.011717	0.010066	0.001651	0.003237	False
