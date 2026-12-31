@@ -727,6 +727,27 @@ strata --- 0.164 [0.135, 0.190] where the family is known and 0.139 [0.060,
 close relative to contribute it, and that is precisely what structure transfer
 cannot say for itself.
 
+Classifying the reference pairs themselves shows what kind of pair each method
+contributes. On bpRNA-new, RNAfold's unique recovery equals or exceeds
+MXfold2's in *every* distance class and *every* helix-length class, so its
+advantage is not confined to one sort of pair. Both rise steeply with the
+length of the stacked helix the pair sits in --- MXfold2 from 0.031 [0.022,
+0.041] for an isolated pair to 0.443 [0.403, 0.489] inside a helix of seven
+pairs or more, RNAfold from 0.032 to 0.487 --- so what either recovers alone is
+mostly long regular stems, and an isolated pair is recovered by almost nothing.
+Structure transfer behaves differently on TS0, where it is strongest: its
+unique recovery for isolated pairs, 0.392 [0.343, 0.439], towers over MXfold2's
+0.013 and RNAfold's 0.005 in that class. Copying a relative's structure
+recovers exactly the pairs that neither folding rules nor the model can place.
+
+Two of the four classifications we intended could not be computed at all. Every
+split audited here is the "-canonicals" variant the papers themselves
+distribute, from which non-canonical pairs and pseudoknots have already been
+removed, so within these benchmarks every reference pair is canonical and
+uncrossed. That is a property of the evaluation data rather than a finding
+about methods, and it bounds what any audit built on these splits can say about
+either.
+
 Two cautions on reading this. Unique contribution is a deliberately harsh
 statistic: a method is given no credit for a correct pair that a baseline also
 found, so a method whose predictions largely agree with the baselines will

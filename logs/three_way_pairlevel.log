@@ -1,0 +1,30 @@
+wrote results/plot_data/three_way_pairs_TS0_MXfold2.tsv (1305 sequences)
+
+wrote results/plot_data/three_way_pairlevel_TS0_MXfold2.tsv.gz (79440 pairs)
+
+1305 sequences, 35,573 reference pairs, 680 clusters
+reference pairs neither transfer nor RNAfold found: 5,128
+
+method           unique correct                  recovery                 precision
+MXfold2                     830   0.1619 [0.1341, 0.1864]   0.0945 [0.0767, 0.1117]
+1-NN transfer             5,346   0.5543 [0.5103, 0.5954]   0.5623 [0.5204, 0.6001]
+RNAfold                     594   0.1214 [0.0988, 0.1447]   0.0412 [0.0318, 0.0515]
+
+MXfold2          contribution of all reference pairs: 0.0233 [0.0188, 0.0283]   pairs only it proposed: 8,780, of which wrong: 7,950
+1-NN transfer    contribution of all reference pairs: 0.1503 [0.1327, 0.1683]   pairs only it proposed: 9,508, of which wrong: 4,162
+RNAfold          contribution of all reference pairs: 0.0167 [0.0129, 0.0208]   pairs only it proposed: 14,405, of which wrong: 13,811
+wrote results/plot_data/three_way_pairs_bpRNAnew_MXfold2.tsv (5401 sequences)
+
+wrote results/plot_data/three_way_pairlevel_bpRNAnew_MXfold2.tsv.gz (289083 pairs)
+
+5401 sequences, 128,025 reference pairs, 593 clusters
+reference pairs neither transfer nor RNAfold found: 35,979
+
+method           unique correct                  recovery                 precision
+MXfold2                   7,756   0.2156 [0.1975, 0.2350]   0.2297 [0.2053, 0.2573]
+1-NN transfer               321   0.0112 [0.0079, 0.0158]   0.0063 [0.0043, 0.0091]
+RNAfold                  10,123   0.2640 [0.2358, 0.2953]   0.2149 [0.1907, 0.2417]
+
+MXfold2          contribution of all reference pairs: 0.0606 [0.0505, 0.0708]   pairs only it proposed: 33,770, of which wrong: 26,014
+1-NN transfer    contribution of all reference pairs: 0.0025 [0.0017, 0.0036]   pairs only it proposed: 50,574, of which wrong: 50,253
+RNAfold          contribution of all reference pairs: 0.0791 [0.0695, 0.0898]   pairs only it proposed: 47,113, of which wrong: 36,990

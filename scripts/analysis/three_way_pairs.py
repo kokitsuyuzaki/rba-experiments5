@@ -46,6 +46,43 @@ from rba5.stats import cluster_bootstrap_ratio  # noqa: E402
 
 TRANSFER = "B1f_transfer_filtered"
 FOLD = "B0_RNAfold"
+CANONICAL = {("A", "U"), ("U", "A"), ("G", "C"), ("C", "G"),
+             ("G", "U"), ("U", "G")}
+
+
+def pair_attributes(pairs: set, seq: str, ref: set) -> dict:
+    """Per-pair properties used to stratify the decomposition.
+
+    helix_length is the length of the stacked run the pair belongs to -- the
+    chain of pairs (i+1, j-1), (i+2, j-2) ... containing it -- so an isolated
+    pair and one in the middle of a long stem can be told apart.  A pair is
+    counted as crossing (pseudoknotted) if some other *reference* pair
+    interleaves with it; the reference is used as the frame of reference for
+    every method, so the label of a given coordinate pair does not change
+    depending on which method emitted it.
+    """
+    out = {}
+    for i, j in pairs:
+        n = 1
+        a, b = i - 1, j + 1
+        while (a, b) in pairs:
+            n += 1
+            a, b = a - 1, b + 1
+        a, b = i + 1, j - 1
+        while (a, b) in pairs:
+            n += 1
+            a, b = a + 1, b - 1
+        crossing = any(k < i < m < j or i < k < j < m for k, m in ref)
+        bases = ("", "")
+        if 1 <= i <= len(seq) and 1 <= j <= len(seq):
+            bases = (seq[i - 1].upper(), seq[j - 1].upper())
+        out[(i, j)] = {
+            "distance": j - i,
+            "helix_length": n,
+            "crossing": crossing,
+            "canonical": bases in CANONICAL,
+        }
+    return out
 
 
 def parse_pairs(v) -> set[tuple[int, int]]:
@@ -93,6 +130,9 @@ def main() -> None:
     ap.add_argument("--model-bpseq-dir", required=True)
     ap.add_argument("--clusters", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--pairs-out", default="",
+                    help="optional TSV.gz of every reference pair with its "
+                         "attributes and which methods found it")
     args = ap.parse_args()
 
     import pandas as pd
@@ -109,7 +149,8 @@ def main() -> None:
         for r in csv.DictReader(open(args.clusters), delimiter="\t")
     }
 
-    rows = []
+    rows: list[dict] = []
+    pair_rows: list[dict] = []
     for rid in sorted(test):
         f = bpdir / f"{rid}.bpseq"
         if not f.exists():
@@ -138,6 +179,19 @@ def main() -> None:
             row[f"{name}_novel_wrong"] = len((P - others) - G)
         rows.append(row)
 
+        if args.pairs_out:
+            attrs = pair_attributes(G | M | N | R, test[rid].seq, G)
+            for pr in sorted(G | M | N | R):
+                a = attrs[pr]
+                pair_rows.append({
+                    "rna_id": rid, "cluster": clusters.get(rid, rid),
+                    "i": pr[0], "j": pr[1], "distance": a["distance"],
+                    "helix_length": a["helix_length"],
+                    "crossing": a["crossing"], "canonical": a["canonical"],
+                    "in_reference": pr in G, "found_by_model": pr in M,
+                    "found_by_transfer": pr in N, "found_by_fold": pr in R,
+                })
+
     outp = pathlib.Path(args.out)
     outp.parent.mkdir(parents=True, exist_ok=True)
     with outp.open("w", newline="") as fh:
@@ -145,6 +199,15 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
     print(f"wrote {outp} ({len(rows)} sequences)\n")
+    if args.pairs_out:
+        import gzip
+        pp = pathlib.Path(args.pairs_out)
+        pp.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(pp, "wt", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(pair_rows[0]), delimiter="\t")
+            w.writeheader()
+            w.writerows(pair_rows)
+        print(f"wrote {pp} ({len(pair_rows)} pairs)\n")
 
     cl = [r["cluster"] for r in rows]
     tot_ref = sum(r["n_ref"] for r in rows)

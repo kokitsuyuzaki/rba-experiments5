@@ -1,0 +1,27 @@
+variable	class	method	n_ref_pairs_in_class	n_missed_by_other_two	n_recovered_uniquely	unique_recovery	ci_low	ci_high
+distance	<=12 nt	MXfold2	33668	8311	1858	0.223559	0.196113	0.251794
+distance	<=12 nt	1-NN transfer	33668	6541	88	0.013454	0.008867	0.018479
+distance	<=12 nt	RNAfold	33668	9114	2661	0.291968	0.25576	0.33344
+distance	13-30 nt	MXfold2	48189	13139	3108	0.236548	0.211089	0.260526
+distance	13-30 nt	1-NN transfer	48189	10164	133	0.013085	0.008218	0.018453
+distance	13-30 nt	RNAfold	48189	13461	3430	0.25481	0.226942	0.285715
+distance	31-100 nt	MXfold2	39447	11720	2316	0.197611	0.174066	0.223234
+distance	31-100 nt	1-NN transfer	39447	9499	95	0.010001	0.005352	0.015712
+distance	31-100 nt	RNAfold	39447	12715	3311	0.260401	0.22789	0.297839
+distance	>100 nt	MXfold2	6721	2809	474	0.168743	0.121141	0.214258
+distance	>100 nt	1-NN transfer	6721	2340	5	0.002137	0.0	0.005909
+distance	>100 nt	RNAfold	6721	3056	721	0.235929	0.169196	0.36077
+helix_length	isolated	MXfold2	2767	2551	78	0.030576	0.022285	0.040621
+helix_length	isolated	1-NN transfer	2767	2493	20	0.008022	0.004027	0.011919
+helix_length	isolated	RNAfold	2767	2555	82	0.032094	0.01891	0.052905
+helix_length	2-3 pairs	MXfold2	19052	10714	1132	0.105656	0.091169	0.121179
+helix_length	2-3 pairs	1-NN transfer	19052	9649	67	0.006944	0.004292	0.010247
+helix_length	2-3 pairs	RNAfold	19052	11746	2164	0.184233	0.15018	0.225473
+helix_length	4-6 pairs	MXfold2	58084	18132	4517	0.249118	0.221196	0.280152
+helix_length	4-6 pairs	1-NN transfer	58084	13825	210	0.01519	0.009952	0.021579
+helix_length	4-6 pairs	RNAfold	58084	19067	5452	0.285939	0.249769	0.32932
+helix_length	>=7 pairs	MXfold2	48122	4582	2029	0.44282	0.403284	0.488686
+helix_length	>=7 pairs	1-NN transfer	48122	2577	24	0.009313	0.003684	0.016465
+helix_length	>=7 pairs	RNAfold	48122	4978	2425	0.487143	0.432477	0.553242
+crossing	not crossed		128025			not_computable_single_class		
+canonical	canonical		128025			not_computable_single_class		
