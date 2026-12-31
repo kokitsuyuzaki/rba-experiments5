@@ -168,3 +168,39 @@ EternaFold は監査した 2 報 (A01 MXfold2, A02 UFold) のどちらの比較�
 **将来の影響**: EternaFold を競合に含む表 (たとえば Szikszai et al. 2026 の比較) を
 監査対象に加える場合は、このビルドを捨てて著者の配布物から入れ直す必要がある。
 その時点で解決すべき問題として記録しておく。
+
+---
+
+## B-08 (2026-12-31) 表の triage で候補に挙がったが挿入できなかった論文
+
+`scripts/literature/triage_tables.py` が、取得済み全文 83 報の全表を
+ベンチマーク・アンカー・指標で分類した。
+第 1 位バケット (本研究のベンチマーク + 熱力学アンカー + F1) は 7 報 15 表。
+うち挿入できたのは 2 報 (BPfold, TrioFold)。
+残りを挿入しなかった具体的理由を記録する。
+
+| 論文 | PMCID | 表 | 理由コード | 具体的理由 |
+|---|---|---|---|---|
+| ERNIE-RNA | PMC12627772 | Table 1, 2 | `scoring_rule_differs` | RNAfold が TS0 で 0.492、bpRNA-new で 0.614。こちらは 0.508013 と 0.616633。採点規則か対象集合が違う。既に Tier D に記録済み |
+| NTFold | PMC12845834 | Table 4 (TS0) | `scoring_rule_differs` | RNAfold 0.536 対 こちら 0.508013 |
+| NTFold | PMC12845834 | Table 2, 3 | `baseline_pool_differs` | RNAStralign / ArchiveII。後述の BPfold と同じ理由 |
+| SPOT-RNA-2D | PMC9364379 | Table 1, 3 | `different_task` | 距離ベース contact map であり二次構造の塩基対ではない |
+| SPOT-RNA | PMC6881452 | Table 2–4 | `test_set_not_held` | TS1/TS2/TS3 (PDB 由来)。こちらはこの分割の参照構造も訓練集合も持っていない |
+| CNNfold | PMC8812003 | Table 2, 3 | `baseline_pool_differs` | RNAStralign の sequence-wise CV。CV の各 fold の訓練集合が復元できないため、同一条件のテンプレート集合を作れない |
+| DSRNAFold | PMC12203912 | Table 1 | `no_anchor` | TS0 列に RNAfold 行がない。CONTRAfold 0.541 / LinearFold 0.530 はあるが、こちらはこの 2 つを TS0 で採点していないので採点規則を照合できない |
+| 2dRNA-LD | PMC8838716 | Table 3 | `metric_not_F1` | STY / PPV / MCC のみ。長さ区間別で F1 がない |
+
+**BPfold の ArchiveII 列について。**
+アンカーは一致する (RNAfold 0.577 対 こちらの 0.5772、n=3966 も一致)。
+挿入しなかったのは採点規則の問題ではなく**テンプレート集合**の問題である。
+既存の ArchiveII ベースラインは RNAStrAlign を鋳型プールとしており、
+これは BPfold が使った訓練集合ではない。
+そのまま入れれば別の問いに答えることになる。
+TR0 を鋳型プールとした ArchiveII ベースラインを計算中であり、
+完了すれば同一条件で挿入できる。
+
+**水増ししないこと。**
+仕様の「10 報に届かなくても比較条件を緩めて水増ししない」に従い、
+アンカーが一致しない表・指標が違う表・訓練集合を復元できない表は
+挿入せず、ここに理由とともに残す。
+1 報の複数の表や 1 つのテスト集合の反復は独立した証拠として数えない。

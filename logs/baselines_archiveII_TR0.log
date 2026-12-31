@@ -1,4 +1,13 @@
-usage: run_baselines.py [-h] --test TEST --train TRAIN --neighbours NEIGHBOURS
-                        --out OUT --b3-threshold B3_THRESHOLD
-                        [--processes PROCESSES] [--control-seed CONTROL_SEED]
-run_baselines.py: error: the following arguments are required: --b3-threshold
+  200/3966 (21s)
+  400/3966 (23s)
+  600/3966 (25s)
+  800/3966 (28s)
+  1000/3966 (30s)
+  1200/3966 (32s)
+  1400/3966 (34s)
+  1600/3966 (41s)
+  1800/3966 (48s)
+  2000/3966 (60s)
+  2200/3966 (62s)
+  2400/3966 (66s)
+  2600/3966 (69s)
