@@ -7,10 +7,11 @@ carry the paper's arguments, so a stale value cannot survive an edit, and it
 checks the two manuscripts against each other so the English and Japanese
 versions cannot drift apart.
 
-A check names where the number lives, how to recompute it, and what the text
-should say.  A mismatch is printed with both values and exits non-zero; a
-number the text does not mention at all is also a failure, because that means
-a check has gone stale rather than that the paper is clean.
+A check names where the number lives and how to recompute it.  Three outcomes:
+the number is in both manuscripts; it is in one and not the other, which is how
+an edit applied to one file and skipped on the other shows up; or it is in
+neither, which means the text and the results have diverged or the check has
+gone stale.  Only the first passes.
 
 Usage:
     python scripts/audit/check_manuscript_numbers.py
@@ -57,8 +58,14 @@ def checks() -> list[tuple[str, str, list[str]]]:
     out.append(("the share of Rfam reference pairs the projection reproduces",
                 f"{float(pr['RFAM']['share_of_pairs_reproduced']) * 100:.1f}%",
                 ["results/plot_data/figure6_annotation_provenance.tsv"]))
+    # Checked as two numbers rather than one English phrase: the Japanese
+    # writes the same fact in the other order, and a check that only matches
+    # one language's word order reports drift where there is none.
     out.append(("the Rfam RNAs explained to 99% or better",
-                f"{int(pr['RFAM']['n_at_99pct']):,} of {int(pr['RFAM']['n_rnas']):,}",
+                f"{int(pr['RFAM']['n_at_99pct']):,}",
+                ["results/plot_data/figure6_annotation_provenance.tsv"]))
+    out.append(("the Rfam RNAs that is out of",
+                f"{int(pr['RFAM']['n_rnas']):,}",
                 ["results/plot_data/figure6_annotation_provenance.tsv"]))
     for db in ("CRW", "tmRNA", "RNP", "SRP"):
         out.append((f"the {db} share, which must not read as Rfam's",
@@ -109,6 +116,49 @@ def checks() -> list[tuple[str, str, list[str]]]:
                 f"{f4:.3f}", ["results/plot_data/family_vs_identity_TS0.tsv"]))
     out.append(("the number of within-family transfers it averages",
                 "135,492", ["results/plot_data/family_within_candidates_TS0.tsv.gz"]))
+
+    # --- figure 4, the nearest-selection benefit by candidate count -------
+    for r in tsv("results/plot_data/figure4_within_family.tsv"):
+        if r["band"] == "2-3":
+            out.append(("the smallest nearest-selection benefit",
+                        f"{float(r['benefit']):+.3f}",
+                        ["results/plot_data/figure4_within_family.tsv"]))
+        if r["band"] == "100+":
+            out.append(("the largest nearest-selection benefit",
+                        f"{float(r['benefit']):+.3f}",
+                        ["results/plot_data/figure4_within_family.tsv"]))
+
+    # --- Tier D, the tables that take the baseline -----------------------
+    td = tsv("results/tables/tier_d_audit.tsv")
+    for row in td:
+        if row["paper"] == "TrioFold":
+            out.append(("TrioFold's value, whose lead is retained",
+                        f"{float(row['proposed_value']):.3f}",
+                        ["results/tables/tier_d_audit.tsv"]))
+        if row["paper"] == "BPfold" and row["test_set"] == "archiveII":
+            out.append(("BPfold's ArchiveII value, retained by a hair",
+                        f"{float(row['proposed_value']):.3f}",
+                        ["results/tables/tier_d_audit.tsv"]))
+    ours = {(r["test_set"], r["method"]): float(r["value"])
+            for r in tsv("results/tables/tier_d_our_baselines.tsv")}
+    out.append(("the baseline on the cross-family set, which must not be hidden",
+                f"{ours[('bpRNA-new', 'B1f_transfer_filtered')]:.3f}",
+                ["results/tables/tier_d_our_baselines.tsv"]))
+    out.append(("the baseline on ArchiveII against the paper's own training set",
+                f"{ours[('archiveII', 'B1f_transfer_filtered')]:.3f}",
+                ["results/tables/tier_d_our_baselines.tsv"]))
+
+    # --- unique recovery by pair type ------------------------------------
+    for r in tsv("results/tables/unique_pairs_by_type_bpRNAnew.tsv"):
+        if r["variable"] == "helix_length" and r["method"] == "MXfold2":
+            if r["class"] == "isolated":
+                out.append(("what a model uniquely recovers for an isolated pair",
+                            f"{float(r['unique_recovery']):.3f}",
+                            ["results/tables/unique_pairs_by_type_bpRNAnew.tsv"]))
+            if r["class"] == ">=7 pairs":
+                out.append(("and inside a long helix",
+                            f"{float(r['unique_recovery']):.3f}",
+                            ["results/tables/unique_pairs_by_type_bpRNAnew.tsv"]))
     return out
 
 
@@ -117,24 +167,37 @@ def main() -> int:
     for name in ("paper.qmd", "paper_ja.qmd"):
         texts[name] = (ROOT / "manuscript" / name).read_text()
 
-    bad = 0
-    for desc, needle, sources in checks():
+    bad = only_one = 0
+    todo = checks()
+    for desc, needle, sources in todo:
         where = [n for n, t in texts.items() if needle in t]
-        # A number may legitimately appear in one language's phrasing only
-        # where the other spells it differently, so presence in either counts;
-        # absence from both is the failure.
-        if where:
-            print(f"  ok      {needle:>14}  {desc}  ({', '.join(where)})")
+        if len(where) == len(texts):
+            print(f"  ok      {needle:>14}  {desc}")
+        elif where:
+            # Drift between the two manuscripts is the failure this exists to
+            # catch, so one language carrying a number the other does not is
+            # reported, not passed.  An edit applied to one file and silently
+            # skipped on the other looks exactly like this.
+            only_one += 1
+            missing = [n for n in texts if n not in where]
+            print(f"  ONE ONLY{needle:>14}  {desc}")
+            print(f"          in {', '.join(where)}; absent from "
+                  f"{', '.join(missing)}")
         else:
             bad += 1
             print(f"  MISSING {needle:>14}  {desc}")
             print(f"          computed from {', '.join(sources)}")
 
-    print(f"\n{len(checks()) - bad}/{len(checks())} numbers found in the manuscripts")
+    ok = len(todo) - bad - only_one
+    print(f"\n{ok}/{len(todo)} numbers in both manuscripts; "
+          f"{only_one} in one only; {bad} in neither")
     if bad:
         print("A missing number means the text and the results have diverged, or "
               "this check has gone stale. Both need a human look.")
-    return 1 if bad else 0
+    if only_one:
+        print("A number in one manuscript and not the other usually means an "
+              "edit was applied to one file and skipped on the other.")
+    return 1 if (bad or only_one) else 0
 
 
 if __name__ == "__main__":

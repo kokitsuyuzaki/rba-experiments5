@@ -606,7 +606,7 @@ are the same number by construction, 0.828 --- averaging them in pulls F4
 towards F1 and understates what retrieval adds. On the 1,032 RNAs where a
 choice does exist, choosing the nearest member rather than a random one is
 worth +0.171 [+0.137, +0.202], winning on 847 and losing on 156. That is the
-honest value of the similarity search itself, once the family is known. The
+honest value of the similarity search itself, once the family is known. The gain is not constant: it runs from +0.058 [+0.031, +0.086] where the family offers two or three candidates to +0.279 [+0.221, +0.306] where it offers a hundred or more, because a larger family supplies a better nearest neighbour and a worse random draw at the same time. The
 median-ranked member, at 0.623, is slightly *worse* than a random one, so the
 benefit is concentrated in the top of the ranking rather than spread along it.
 
