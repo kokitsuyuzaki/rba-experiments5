@@ -43,6 +43,13 @@ Nature は `idp.nature.com` へ HTTP 303 を返し、PMC は 200 で reCAPTCHA �
 誤った書誌か、未公開か、題が異なる。
 **捏造しないため、この文献は競合行列に入れず、本文でも引用しない。**
 
+**2026-12-31 解消。** 候補プール 609 件を機械的にスクリーニングし直したところ
+(`scripts/literature/screen_candidates.py`、`docs/literature/screening.tsv`)、
+この論文が PMC12990807 / PMID 41513406 / doi:10.1261/rna.080846.125 として解決した。
+NCBI efetch で全文を取得し、競合行列に 9 行目として追加、
+`docs/novelty_assessment.md` §5 に影響を記録した。
+捏造を避けるために引用を控える必要はもうない。
+
 ## BL-04 `B-ACCESS` ERNIE-RNA の事前学習コーパスが 403
 
 figshare が 403 を返す。Phase 11 の「事前学習コーパスとの完全一致率」は、

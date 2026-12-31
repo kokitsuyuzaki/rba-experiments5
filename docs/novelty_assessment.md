@@ -123,3 +123,56 @@ CHANRG と Shifu はプレプリントであり全文を取得できていない
 査読版が出て、そこに最近傍構造転写ベースラインまたは主張単位の監査が
 含まれていた場合は、`docs/amendments.md` に記録したうえで、
 本研究の新規性の主張を §2.3–2.5 に限定する。
+
+
+---
+
+## 5. 2026-12-31 追記: Szikszai et al. 2026 を読んだ結果
+
+`docs/blockers.md` の BL-03 で「Europe PMC と Crossref で解決できない」としていた
+"Deep learning for RNA secondary structure determination: gauging generalizability
+and broadening the scope of traditional methods" は、
+候補プールを機械的にスクリーニングし直した結果 PMC12990807 として解決し、
+全文を取得した (Szikszai M, Wang T-Y, Krueger R, Mathews DH, Ward M, Aviran S,
+*RNA* 32(4):428–442, 2026, doi:10.1261/rna.080846.125)。
+これは 2022 年の論文と同じ第一著者による Perspective である。BL-03 は解消。
+
+**この論文がやっていること:**
+
+- Archive-NoFam という、公表された訓練集合の外にある新しいテスト集合を作る
+- 10 手法 (MXfold2, SPOT-RNA, SPOT-RNA2, RiNALMo, RNA-FM, REDfold, EternaFold,
+  RNAstructure, ViennaRNA 他) をその上でベンチマークする
+- **訓練・テストの重なりを測り、取り除き、低下を報告する。**
+  SPOT-RNA の事前学習集合と重なる 29 構造 (17 PDB ID) を除くと
+  F が 0.743 から 0.702 に下がり、RNA-FM の 0.710 を下回る
+- clan 単位の分割を使う
+
+**本研究の主張に与える影響:**
+
+「露出が公表値を押し上げる」ことを示すこと自体は、**先行研究である**。
+本研究の表 4 (ArchiveII を露出で層別する) は、この種の解析として新規ではない。
+`docs/amendments.md` A-05 で追加した解析だが、新規性は主張しない。
+本文 (@sec-strata) にその旨を明記した。
+
+層別が除外に対して足しているのは 2 点だけである。
+(1) 各層の中で**複製が何点取るか**を並べること。Szikszai らは除外するだけで、
+除外された項目の上で単純な手法が何を達成するかは測っていない。
+(2) 規模。SPOT-RNA の 29 構造に対し、こちらは 393 本中 170 本 (43%) である。
+
+**本研究の主張として残るもの:**
+
+この論文も**構造転写の比較対象を走らせていない**。
+ベンチマークしているのは学習手法と熱力学手法だけである。
+原著自身の表にベースラインを差し戻す監査もしていないし、
+除去に同数ランダム除去の対照を付けてもいない。
+
+加えて、この論文は**新しい共通データセットを作って順位を付ける研究**であり、
+`CLAUDE.md` が本研究に禁じている設計そのものである。
+したがって両者は重複ではなく補完関係にある。
+清潔なベンチマークは「手法に何ができるか」を述べ、
+監査した表は「公表された比較が何を立証したか」を述べる。
+
+競合行列 (`results/tables/competition_matrix.tsv`) に 9 行目として追加した。
+集計は transfer baseline が no 7 / unknown 2、
+random removal control が no 8 / unknown 1、
+claim-level audit が no 6 / partial 3 に変わった。

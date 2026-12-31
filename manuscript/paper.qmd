@@ -87,7 +87,7 @@ achieves on the same benchmark is the part of it that required no model.
 
 That number is not reported. We read eight works that have criticised
 generalization in this field and scored each against fourteen axes of what an
-audit might cover (@sec-novelty). Six of the eight demonstrably run no
+audit might cover (@sec-novelty). Seven of the nine demonstrably run no
 structure-transfer comparator; for two we could not obtain the full text and
 record the axis as undetermined rather than absent. The critical literature is
 substantial and we take it as given: Rivas and colleagues showed in 2012 that
@@ -95,7 +95,11 @@ a model's advantage can vanish on a test set chosen to be structurally
 unlike its training set [@rivas2012]; Szikszai and colleagues showed in 2022
 that deep models trained with family-fold cross-validation do not generalize
 across families [@szikszai2022]; Qiu quantified the relation between sequence
-identity and performance [@qiu2023]; recent benchmark efforts build splits
+identity and performance [@qiu2023]; Szikszai and colleagues returned in 2026
+with a new test set built to sit outside the published training sets, and
+showed there what removing the overlap costs --- SPOT-RNA falls from 0.743 to
+0.702, below RNA-FM, once 29 structures shared with its pretraining set are
+excluded [@szikszai2026]; recent benchmark efforts build splits
 that hold out whole clans. What that literature establishes is that models
 fail outside their training families. What it leaves unmeasured is how much
 of their success *inside* those families is retrieval.
@@ -320,6 +324,12 @@ subset split three ways by whether the test sequence occurs in the training
 split, and if so whether its reference structure is the same one.
 
 {{< include _table4.md >}}
+
+Removing overlapping test items and reporting the drop is not new: Szikszai
+and colleagues do exactly that for SPOT-RNA on their own benchmark
+[@szikszai2026]. What stratifying rather than excluding adds here is the
+comparison inside each stratum --- what a copy scores where the model scores
+what it does --- and the scale, 170 of 393 sequences rather than 29.
 
 Three things follow. First, on the 170 sequences present in training with an
 identical reference structure, 1-NN structure transfer scores exactly 1.000.
@@ -679,12 +689,31 @@ full list, with reason codes, is `docs/blockers.md`.
 We claim no novelty for the finding that deep models generalize poorly across
 families, nor for family-wise or clan-wise splits, nor for the monotone
 relation between identity and performance: these are established
-[@rivas2012; @szikszai2022; @qiu2023]. Across eight critical works and
-fourteen axes, what is absent is a nearest-neighbour structure-transfer
-comparator (6 no, 2 unknown), a matched random-removal control (7 no, 1
-unknown), and a claim-level audit of the original tables (6 no, 2 partial).
+[@rivas2012; @szikszai2022; @qiu2023]. We also claim none for the general
+observation that overlap inflates a published score, which Szikszai and
+colleagues demonstrate directly by excluding the overlapping items and
+reporting the fall [@szikszai2026]. Nor do we claim the design of a new
+common benchmark, which several recent works do well and which this work
+deliberately does not do.
+
+Across nine critical works and fourteen axes, what is absent is a
+nearest-neighbour structure-transfer comparator (7 no, 2 unknown), a matched
+random-removal control (8 no, 1 unknown), and a claim-level audit that
+reinserts baselines into the original papers' own tables (6 no, 3 partial).
 Those three, with the base-pair decomposition against a transfer baseline,
-are what we claim.
+are what we claim. The two unknowns are preprints whose full text we could
+not obtain; if their peer-reviewed versions turn out to run a transfer
+comparator, the first of those claims should be withdrawn, and
+`docs/novelty_assessment.md` says so.
+
+The distinction we would draw against @szikszai2026 in particular, the
+closest work, is one of question rather than of quality. They ask how the
+methods rank on a test set built to be clean. We ask what each published
+table would have said had a copy been in it, which keeps every paper's own
+split, competitors and scoring code, and which gives an answer per claim
+rather than per method. The two are complementary: a clean benchmark says
+what the methods can do, and an audited table says what the published
+comparison established.
 
 # Data and code availability
 
