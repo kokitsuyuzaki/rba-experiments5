@@ -1,0 +1,22 @@
+audit_id	comparison_id	test_set	train_set	method	kind	metric	published	reconstructed	reproduction_delta	source
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	UFold	proposed	F	0.91	0.9104	+0.0004	published+rerun
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	MXfold2	competitor	F	0.77			published
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	best traditional (range 0.55-0.84)	competitor	F	0.84			published
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	B1f_transfer_filtered	added_baseline	F		0.9255		this work
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	B1_transfer	added_baseline	F		0.9191		this work
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	B3_retrieval_or_fold	added_baseline	F		0.9349		this work
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	B2_knn3	added_baseline	F		0.8993		this work
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	B0_RNAfold	added_baseline	F		0.5931		this work
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	B5a_random_template	added_baseline	F		0.1427		this work
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	B5b_length_matched	added_baseline	F		0.3680		this work
+A02_UFold	A02-ArchiveII	archiveII393	RNAStrAlign600-train	B5c_shuffled_label	added_baseline	F		0.1661		this work
+A02_UFold	A02-TS0	TS0	TR0	UFold	proposed	F	0.654	0.6540	-0.0000	published+rerun
+A02_UFold	A02-TS0	TS0	TR0	SPOT-RNA	competitor	F	0.619			derived
+A02_UFold	A02-TS0	TS0	TR0	B1f_transfer_filtered	added_baseline	F		0.7345		this work
+A02_UFold	A02-TS0	TS0	TR0	B1_transfer	added_baseline	F		0.7031		this work
+A02_UFold	A02-TS0	TS0	TR0	B3_retrieval_or_fold	added_baseline	F		0.7654		this work
+A02_UFold	A02-TS0	TS0	TR0	B2_knn3	added_baseline	F		0.6854		this work
+A02_UFold	A02-TS0	TS0	TR0	B0_RNAfold	added_baseline	F		0.5080		this work
+A02_UFold	A02-TS0	TS0	TR0	B5a_random_template	added_baseline	F		0.0134		this work
+A02_UFold	A02-TS0	TS0	TR0	B5b_length_matched	added_baseline	F		0.0493		this work
+A02_UFold	A02-TS0	TS0	TR0	B5c_shuffled_label	added_baseline	F		0.0173		this work

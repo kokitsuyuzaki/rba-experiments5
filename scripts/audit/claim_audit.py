@@ -63,7 +63,15 @@ def read_rerun(spec: str) -> tuple[str, str, dict[str, float]]:
     vals: dict[str, float] = {}
     with open(path) as fh:
         for row in csv.DictReader(fh, fieldnames=cols):
-            rna_id = pathlib.Path(row["file"].strip()).stem
+            # Path.stem strips whatever follows the last dot, and ArchiveII
+            # names carry dots of their own ("srp_Caul.cres._AE005673" would
+            # become "srp_Caul.cres"), so only a known extension comes off.
+            name = pathlib.PurePosixPath(row["file"].strip()).name
+            for ext in (".bpseq", ".ct", ".dbn", ".fa"):
+                if name.endswith(ext):
+                    name = name[: -len(ext)]
+                    break
+            rna_id = name
             vals[rna_id] = float(row["F"])
     return method, test_set, vals
 

@@ -29,3 +29,15 @@ ArchiveII には曖昧塩基が 0 本なので、ArchiveII の結果はこの変
 直下の `paired` は `defaultdict(int)` で、知らない記号には 0 を返す。
 したがって全 0 の行を `'N'` に写すと、その位置の塩基対ポテンシャルが 0 になり、
 他の位置は何も変わらない。これが最小の変更である。
+
+## 3 箇所目: チェックポイントを環境変数で選べるようにする
+
+`ufold_test.py` は TS1/TS2/TS3 以外に対して `models/ufold_train.pt` を
+固定で読む。配布 drive には `ufold_train_alldata.pt` もあり、
+論文の「UFold is trained only once based on all the training data for the
+three testing experiments」がどちらを指すかは本文から確定できない。
+そこで環境変数 `RBA5_UFOLD_MODEL` で選べるようにし、両方を走らせる。
+既定値は配布時のままである。
+
+ArchiveII は `ufold_train.pt` で F1 = 0.9104 となり公表値 0.91 と一致するので、
+少なくとも ArchiveII についてはこれが該当するチェックポイントである。

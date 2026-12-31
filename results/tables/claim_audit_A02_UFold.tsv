@@ -1,0 +1,17 @@
+audit_id	claim_id	comparison_id	test_set	train_set	metric	baseline	is_primary_baseline	proposed_method	proposed_published	best_competitor	best_competitor_value	baseline_value	original_margin	audited_margin	margin_reduction	verdict	baseline_beats_best_competitor	paired_n	paired_n_cluster	paired_diff_proposed_minus_baseline	paired_ci_low	paired_ci_high	paired_wins	paired_losses
+A02_UFold	C01	A02-ArchiveII	archiveII393	RNAStrAlign600-train	F	B1f_transfer_filtered	True	UFold	0.91	best traditional (range 0.55-0.84)	0.84	0.9255	0.07	-0.0155	0.0855	numeric_flip_unsupported	True	393	9	-0.0151	-0.049	0.0163	81	185
+A02_UFold	C01	A02-ArchiveII	archiveII393	RNAStrAlign600-train	F	B1_transfer	False	UFold	0.91	best traditional (range 0.55-0.84)	0.84	0.9191	0.07	-0.0091	0.0791	numeric_flip_unsupported	True	393	9	-0.0087	-0.0391	0.0236	88	183
+A02_UFold	C01	A02-ArchiveII	archiveII393	RNAStrAlign600-train	F	B3_retrieval_or_fold	False	UFold	0.91	best traditional (range 0.55-0.84)	0.84	0.9349	0.07	-0.0249	0.0949	numeric_flip_unsupported	True	393	9	-0.0245	-0.0732	0.007	80	185
+A02_UFold	C01	A02-ArchiveII	archiveII393	RNAStrAlign600-train	F	B2_knn3	False	UFold	0.91	best traditional (range 0.55-0.84)	0.84	0.8993	0.07	0.0107	0.0593	lead_retained	True	393	9	0.0111	-0.005	0.0384	120	159
+A02_UFold	C01	A02-ArchiveII	archiveII393	RNAStrAlign600-train	F	B0_RNAfold	False	UFold	0.91	best traditional (range 0.55-0.84)	0.84	0.5931	0.07	0.07	0.0	lead_retained	False	393	9	0.3172	0.2375	0.3665	357	19
+A02_UFold	C01	A02-ArchiveII	archiveII393	RNAStrAlign600-train	F	B5a_random_template	False	UFold	0.91	best traditional (range 0.55-0.84)	0.84	0.1427	0.07	0.07	0.0	lead_retained	False	393	9	0.7677	0.7128	0.8372	387	1
+A02_UFold	C01	A02-ArchiveII	archiveII393	RNAStrAlign600-train	F	B5b_length_matched	False	UFold	0.91	best traditional (range 0.55-0.84)	0.84	0.368	0.07	0.07	0.0	lead_retained	False	393	9	0.5423	0.38	0.7726	375	5
+A02_UFold	C01	A02-ArchiveII	archiveII393	RNAStrAlign600-train	F	B5c_shuffled_label	False	UFold	0.91	best traditional (range 0.55-0.84)	0.84	0.1661	0.07	0.07	0.0	lead_retained	False	393	9	0.7443	0.6697	0.841	381	6
+A02_UFold	C05	A02-TS0	TS0	TR0	F	B1f_transfer_filtered	True	UFold	0.654	SPOT-RNA	0.619	0.7345	0.035	-0.0805	0.1155	supported_flip	True	1305	680	-0.0805	-0.1093	-0.0539	425	781
+A02_UFold	C05	A02-TS0	TS0	TR0	F	B1_transfer	False	UFold	0.654	SPOT-RNA	0.619	0.7031	0.035	-0.0491	0.0841	supported_flip	True	1305	680	-0.0491	-0.0763	-0.0244	506	711
+A02_UFold	C05	A02-TS0	TS0	TR0	F	B3_retrieval_or_fold	False	UFold	0.654	SPOT-RNA	0.619	0.7654	0.035	-0.1114	0.1464	supported_flip	True	1305	680	-0.1114	-0.1424	-0.082	395	812
+A02_UFold	C05	A02-TS0	TS0	TR0	F	B2_knn3	False	UFold	0.654	SPOT-RNA	0.619	0.6854	0.035	-0.0314	0.0664	supported_flip	True	1305	680	-0.0314	-0.0552	-0.0085	465	722
+A02_UFold	C05	A02-TS0	TS0	TR0	F	B0_RNAfold	False	UFold	0.654	SPOT-RNA	0.619	0.508	0.035	0.035	0.0	lead_retained	False	1305	680	0.146	0.1121	0.1799	906	292
+A02_UFold	C05	A02-TS0	TS0	TR0	F	B5a_random_template	False	UFold	0.654	SPOT-RNA	0.619	0.0134	0.035	0.035	0.0	lead_retained	False	1305	680	0.6406	0.5951	0.6935	1238	5
+A02_UFold	C05	A02-TS0	TS0	TR0	F	B5b_length_matched	False	UFold	0.654	SPOT-RNA	0.619	0.0493	0.035	0.035	0.0	lead_retained	False	1305	680	0.6047	0.5704	0.6409	1221	17
+A02_UFold	C05	A02-TS0	TS0	TR0	F	B5c_shuffled_label	False	UFold	0.654	SPOT-RNA	0.619	0.0173	0.035	0.035	0.0	lead_retained	False	1305	680	0.6366	0.5944	0.6843	1236	4

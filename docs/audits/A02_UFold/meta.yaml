@@ -120,3 +120,41 @@ pretraining: none
 augmentation: yes
 pseudo_labels: yes
 pseudo_label_generator: CONTRAfold
+
+# --- added after the rerun ---------------------------------------------------
+reproducibility_tier_revised: A for the evaluation, C for the overlap
+reproducibility_tier_revised_reason: >
+  With the released weights and test sets the published numbers reproduce
+  exactly: ArchiveII F1 0.9104 against a published 0.91, TS0 0.6540 against a
+  published 0.654.  That part is Tier A.  The overlap figures remain Tier C,
+  because UFold's own training split is not released and the RNAStralign
+  split distributed with MXfold2 stands in for it.
+
+claims_added:
+  - id: C05
+    type: A
+    scope: restricted
+    quote: >
+      "UFold achieves a mean F1 score of 0.654 on this dataset, corresponding
+      to a 5.7% improvement over SPOT-RNA, the state-of-the-art method on this
+      dataset, and 15% improvement over traditional methods."
+    location: "Results, Experimental results on within family datasets"
+    note: >
+      The SPOT-RNA value of 0.619 is derived from the paper's own stated 5.7%
+      improvement (0.654 / 1.057), not transcribed, and is marked `derived` in
+      published_values.tsv.  Supplementary Table S5 is not in the PMC record.
+
+rerun:
+  checkpoint: models/ufold_train.pt
+  checkpoint_note: >
+    The released ufold_test.py hard-codes this checkpoint for ArchiveII, TS0
+    and bpnew; the drive also ships ufold_train_alldata.pt and the paper does
+    not say which produced which table.  ufold_train.pt reproduces both
+    published values exactly, which settles it for those two rows.
+  archiveII_f1: 0.9104
+  ts0_f1: 0.6540
+  bpRNAnew_f1: 0.6079
+  bpRNAnew_note: >
+    No published bpRNA-new value appears in the main text; Supplementary Table
+    S8 is not in the PMC record, so this number is reported as our measurement
+    and not compared with a published one.

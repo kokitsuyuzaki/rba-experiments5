@@ -1,0 +1,6 @@
+audit_id	claim_id	comparison_id	table	test_set	train_set	method	role	metric	value	decimals	trained_on_train_set	per_seq_available	source
+A02_UFold	C01	A02-ArchiveII	Figure 2 / Supplementary Table S4	archiveII393	RNAStrAlign600-train	UFold	proposed	F	0.91	2	yes	yes	published+rerun
+A02_UFold	C01	A02-ArchiveII	Figure 2 / Supplementary Table S4	archiveII393	RNAStrAlign600-train	MXfold2	competitor	F	0.77	2	yes	no	published
+A02_UFold	C01	A02-ArchiveII	Figure 2 / Supplementary Table S4	archiveII393	RNAStrAlign600-train	best traditional (range 0.55-0.84)	competitor	F	0.84	2	no	no	published
+A02_UFold	C05	A02-TS0	Figure 3 / Supplementary Table S5	TS0	TR0	UFold	proposed	F	0.654	3	yes	yes	published+rerun
+A02_UFold	C05	A02-TS0	Figure 3 / Supplementary Table S5	TS0	TR0	SPOT-RNA	competitor	F	0.619	3	yes	no	derived

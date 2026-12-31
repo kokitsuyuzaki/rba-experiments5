@@ -1,0 +1,6 @@
+patched
+RBA5: wrote per-sequence scores to /data/rba5/rerun/ufold/bpnew_alldata.tsv
+Average testing F1 score with pure post-processing:  0.7309539
+RBA5: wrote per-sequence scores to /data/rba5/rerun/ufold/ArchiveII_alldata.tsv
+Average testing F1 score with pure post-processing:  0.9022526
+ALLDATADONE

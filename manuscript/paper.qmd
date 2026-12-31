@@ -217,37 +217,50 @@ by 0.029 [0.016, 0.042]. It also beats RNAfold by 0.0156 [0.0035, 0.0277] ---
 a supported margin on the comparison the paper itself presents as its
 cross-family evidence.
 
-**On the Rivas sets both leads hold**, though not equally. On TestSetB,
-designed to be structurally unlike TrainSetA, MXfold2 beats the baseline by
-0.101 [0.068, 0.134] and retrieval-or-fold by 0.041 [0.023, 0.059]. On
-TestSetA the margin over retrieval-or-fold is 0.0155 with an interval of
-[−0.0041, 0.0346] that contains zero: on that benchmark the two cannot be told
-apart.
+**On the Rivas sets both leads hold**, though less firmly than the point
+estimates suggest. On TestSetB, designed to be structurally unlike TrainSetA,
+MXfold2 is 0.101 ahead of the transfer baseline, but TestSetB resolves into
+only 44 Rfam clusters and the interval is [−0.014, 0.255]: the lead is not
+statistically supported against that baseline, though it is against
+retrieval-or-fold (0.041 [0.006, 0.070]). On TestSetA the margin over
+retrieval-or-fold is 0.015 [−0.020, 0.043]: the two cannot be told apart.
+Clustering by family rather than by sequence costs a good deal of precision
+on the small Rivas sets, and we report what that costs rather than the
+narrower per-sequence intervals.
 
 ## Running UFold itself {#sec-ufold}
 
-For ArchiveII we reran UFold with its released weights rather than
-transcribing its published value: F1 = 0.9104, matching the published 0.91.
-Scoring our baselines with UFold's own rule (`evaluate_exact_new`, exact
-matching, averaged per sequence) gives 1-NN structure transfer 0.9255 and
-retrieval-or-fold 0.9349.
+Rather than transcribe UFold's published values we reran it with its released
+weights. Both reproduce: F1 = 0.9104 on ArchiveII against a published 0.91,
+and 0.6540 on TS0 against a published 0.654. Its released evaluation script
+could not score TS0 or bpRNA-new as shipped --- it raises on any sequence
+containing an ambiguous nucleotide, of which TS0 has 17 and bpRNA-new 13 ---
+so two patches were needed, both recorded in the audit directory and neither
+touching the scoring formula.
 
-With the sequence as the unit, the paired differences are UFold minus
-transfer −0.0151 [−0.0313, +0.0012] and UFold minus retrieval-or-fold
-−0.0245 [−0.0385, −0.0101]. With ArchiveII's own nine family labels as the
-unit, both intervals contain zero (−0.0151 [−0.0490, +0.0163] and −0.0245
-[−0.0732, +0.0070]). Nine families make that second interval wide, and the
-honest reading of it is not "there is no difference" but "a family-clustered
-test on this benchmark has little power". Per family, transfer is ahead in
-six of nine and UFold in three (tRNA, group I introns, 23S); the last has two
-sequences, and there transfer collapses to 0.013, because the RNAStrAlign
+Scoring our baselines with UFold's own rule (`evaluate_exact_new`) gives, on
+its ArchiveII subset, 1-NN structure transfer 0.9255 and retrieval-or-fold
+0.9349. With the sequence as the unit the paired differences are UFold minus
+transfer −0.0151 [−0.0313, +0.0012] and UFold minus retrieval-or-fold −0.0245
+[−0.0385, −0.0101]. With ArchiveII's own nine family labels as the unit, both
+intervals contain zero (−0.015 [−0.049, +0.016] and −0.025 [−0.073, +0.007]),
+and that is the interval we report in Table 3. Nine families is few, and the
+honest reading is not "there is no difference" but "a family-clustered test
+on this benchmark has little power". Per family, transfer is ahead in six of
+nine and UFold in three --- tRNA, group I introns, and 23S rRNA, the last
+with two sequences, where transfer collapses to 0.013 because the RNAStrAlign
 training split is capped at 600 nt and a 2,900-nt 23S rRNA has nothing to
 copy from.
 
-The conclusion to draw is not that UFold loses to a copy. It is that on this
-benchmark the two cannot be told apart --- and that indistinguishability is
-itself the thing worth knowing about a test set half of which appears
-verbatim in training.
+On TS0 there is no such ambiguity. UFold's 0.654 trails the transfer baseline
+by 0.081 [0.109, 0.054] and retrieval-or-fold by 0.111 [0.142, 0.082] over
+680 Rfam clusters: supported reversals, on the dataset UFold shares with
+MXfold2 and SPOT-RNA.
+
+The conclusion on ArchiveII is not that UFold loses to a copy. It is that the
+two cannot be told apart --- and that indistinguishability is itself the
+thing worth knowing about a test set half of which appears verbatim in
+training.
 
 ## The margin tracks similarity {#sec-similarity}
 
@@ -334,11 +347,20 @@ reference structures never did. The honest reading is that UFold's
 cross-family result measures transduction over bpRNA-new rather than
 induction to families never seen in any form.
 
-The teacher is the test that follows. Run on bpRNA-new with released default
-parameters, CONTRAfold scores F = 0.639 under MXfold2's scoring code --- above
-MXfold2's published 0.632 on the same set. A student trained on CONTRAfold's
-labels over mutated copies of this very test set has, at best, a teacher
-already at the top of the table.
+The teacher is the test that follows, and here it can be run directly. On
+bpRNA-new, UFold scores 0.6079 with its released weights. CONTRAfold, the
+model that labelled its synthetic training data, scores 0.6388 on the same
+sequences with released default parameters. Over 593 Rfam clusters the
+student trails its teacher by 0.031 [0.019, 0.043], and trails plain RNAfold
+by 0.009 [0.007, 0.010]. It is ahead of 1-NN structure transfer by 0.573
+[0.535, 0.615] --- the cross-family set is where transfer has nothing to
+offer --- and ahead of retrieval-or-fold by 0.0045 [0.0002, 0.0090].
+
+Whether the augmentation improved UFold relative to its own unaugmented self
+is a question only an ablation can answer, and the released checkpoints do
+not include one. What can be said is that the resulting model does not reach
+the teacher that supplied its labels, does not reach RNAfold, and was trained
+on mutated copies of half the test set it is evaluated on.
 
 # Discussion
 

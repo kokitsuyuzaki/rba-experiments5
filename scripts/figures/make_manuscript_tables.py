@@ -90,12 +90,15 @@ def table2() -> str:
 
 
 def table3() -> str:
-    d = pd.read_csv(REPO / "results/tables/claim_audit_A01_MXfold2.tsv", sep="\t")
+    d = pd.concat([pd.read_csv(REPO / f"results/tables/claim_audit_{a}.tsv", sep="\t")
+                   for a in ("A01_MXfold2", "A02_UFold")], ignore_index=True)
     d = d[d.baseline.isin(["B1f_transfer_filtered", "B3_retrieval_or_fold"])]
-    name = {"A01-T2-seqwise": "T2 seq-wise, TS0",
-            "A01-T2-famwise": "T2 family-wise, bpRNA-new",
-            "A01-F3-TestSetA": "F3 TestSetA",
-            "A01-F3-TestSetB": "F3 TestSetB"}
+    name = {"A01-T2-seqwise": "MXfold2 T2 seq-wise, TS0",
+            "A01-T2-famwise": "MXfold2 T2 family-wise, bpRNA-new",
+            "A01-F3-TestSetA": "MXfold2 F3 TestSetA",
+            "A01-F3-TestSetB": "MXfold2 F3 TestSetB",
+            "A02-ArchiveII": "UFold F2 ArchiveII (393)",
+            "A02-TS0": "UFold F3 TS0"}
     short = {"B1f_transfer_filtered": "1-NN transfer", "B3_retrieval_or_fold": "retrieval or fold"}
     rows = []
     for _, r in d.iterrows():
@@ -108,17 +111,19 @@ def table3() -> str:
                      f"{r.best_competitor_value:.3f}",
                      f"{r.baseline_value:.3f}", f"{r.original_margin:+.3f}",
                      f"{r.audited_margin:+.3f}", f"{diff} {ci}",
+                     "" if pd.isna(r.paired_n_cluster) else f"{int(r.paired_n_cluster)}",
                      r.verdict.replace("_", " ")])
     header = ["comparison", "baseline", "proposed", "best comp.", "baseline",
-              "orig. margin", "audited margin", "paired difference, 95% CI", "verdict"]
-    align = "|:--|:--|--:|--:|--:|--:|--:|:--|:--|"
+              "orig. margin", "audited margin", "paired difference, 95% CI",
+              "clusters", "verdict"]
+    align = "|:--|:--|--:|--:|--:|--:|--:|:--|--:|:--|"
     return ("Table 3. MXfold2's own comparisons with the baselines inserted. The "
             "paired difference is proposed minus baseline over the sequences both "
             "scored, bootstrapped over Rfam family clusters. A lead that is lost "
             "does not make the original claim false where that claim named its "
             "competitors. The best competitor is named in @fig-audit.\n\n"
             + md_table(header, rows, align)
-            + "\n: {tbl-colwidths=\"[17,11,8,8,8,8,9,19,12]\"}\n")
+            + "\n: {tbl-colwidths=\"[18,10,7,7,7,7,8,18,6,12]\"}\n")
 
 
 # The Japanese manuscript carries the same tables with translated captions;
@@ -144,12 +149,13 @@ HEADER_JA = {
     "+ same structure": "構造も一致", "median identity": "同一性の中央値",
     "≥ 0.95": "≥ 0.95", "median transfer F": "転写 F の中央値",
     "comparison": "比較", "baseline": "ベースライン", "proposed": "提案手法",
+    "clusters": "クラスタ数",
     "best comp.": "最良競合", "orig. margin": "original margin",
     "audited margin": "audited margin",
     "paired difference, 95% CI": "対応のある差と 95% CI", "verdict": "判定",
 }
 VERDICT_JA = {"supported flip": "支持された逆転", "lead retained": "優位を保持",
-              "numeric flip": "数値上の逆転", "tie within rounding": "丸めの範囲で同点"}
+              "numeric flip unsupported": "数値上の逆転 (支持されず)", "numeric flip": "数値上の逆転", "tie within rounding": "丸めの範囲で同点"}
 
 
 def to_japanese(md: str) -> str:
