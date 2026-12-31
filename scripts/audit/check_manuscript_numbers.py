@@ -148,6 +148,19 @@ def checks() -> list[tuple[str, str, list[str]]]:
                 f"{ours[('archiveII', 'B1f_transfer_filtered')]:.3f}",
                 ["results/tables/tier_d_our_baselines.tsv"]))
 
+    # --- provenance, identity-matched ------------------------------------
+    for r in tsv("results/tables/provenance_identity_matched_TS0.tsv"):
+        if r["subset"] != "all pairs" or r["diff"] == "too_few_pairs":
+            continue
+        if r["window"] == "no window":
+            out.append(("the raw same-route advantage, before matching",
+                        f"{float(r['diff']):+.3f}",
+                        ["results/tables/provenance_identity_matched_TS0.tsv"]))
+        if r["window"] == "0.01":
+            out.append(("what survives the tightest identity window",
+                        f"{float(r['diff']):+.3f}",
+                        ["results/tables/provenance_identity_matched_TS0.tsv"]))
+
     # --- unique recovery by pair type ------------------------------------
     for r in tsv("results/tables/unique_pairs_by_type_bpRNAnew.tsv"):
         if r["variable"] == "helix_length" and r["method"] == "MXfold2":
