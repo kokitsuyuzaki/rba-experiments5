@@ -377,6 +377,114 @@ what is being asked.
 This stratification is the ArchiveII counterpart of @sec-similarity's
 identity analysis on TS0, and it points the same way.
 
+## Where the reference structures came from {#sec-provenance}
+
+bpRNA did not determine any of these structures itself. It collected them, and
+for the Rfam-derived records the structure of each member sequence was produced
+by projecting its family's consensus structure onto it through an alignment
+[@danaee2018]. That is the operation structure transfer performs. If a
+reference annotation and a transfer prediction were made the same way, a
+transfer baseline is being scored partly against its own method, and the
+comparison is not the independent test it appears to be.
+
+The first sign is that transfer's advantage is concentrated where that route
+was used. Splitting TS0 by what bpRNA took each record from, transfer leads
+MXfold2 by 0.179 on the 1,130 Rfam-derived sequences and by only 0.036 on the
+175 that came from elsewhere. Rfam-derived records are 86.6% of the test set,
+so the share of the total gap they account for, 96.9%, is close to their share
+of the data and proves nothing by itself; the per-sequence means, differing
+fivefold, are the part that is not a composition artefact.
+
+Crossing the template's database against the test RNA's gives a strong
+diagonal, but it is confounded twice: each database covers largely different
+RNA classes, so "same database" is mostly "same family", and the databases
+differ in size by two orders of magnitude, so Rfam's diagonal cell chooses from
+9,594 candidates and tmRNA's from 145. Capping every pool to 112 candidates
+collapses Rfam-to-Rfam from 0.726 to 0.165 while leaving tmRNA-to-tmRNA at
+0.675, which shows how much of Rfam's apparent strength is simply having more
+to choose from.
+
+Both confounds can be removed. Fourteen Rfam families were populated by bpRNA
+from more than one database, so within such a family the class is fixed and
+only the annotation route varies; capping each route's pool to a common size
+per family fixes the third variable. On the 158 test RNAs that have both their
+own route and the Rfam route available in their family, across 11 families, a
+template annotated by the test RNA's own route beats an Rfam-consensus template
+by **0.130 [0.062, 0.275]** in F1. The accompanying identity difference is
+0.037 [0.003, 0.056], far too small to account for a gap of that size.
+
+The effect is symmetric, which is what rules out one database simply being
+better annotated. In tRNA (RF00005), test RNAs from CRW score 0.919 from CRW
+templates and 0.843 from Rfam ones; test RNAs from Rfam score 0.939 from Rfam
+templates and 0.801 from CRW ones; test RNAs from SPR score 0.949 from SPR
+templates and 0.780 from Rfam ones. Each database's records are best served by
+its own, in both directions, at matched family and comparable identity.
+
+We are careful about what this does and does not establish. It shows that a
+reference structure and a template structure produced by the same route agree
+with each other more than equally similar sequences annotated by different
+routes --- which is enough to make the benchmark's transfer scores partly a
+measurement of annotation agreement. It does not isolate the consensus
+projection as the mechanism: databases also differ in convention, in which
+marginal helices they call and how they treat non-canonical pairs, and
+convention alone would produce the same symmetry. Distinguishing those would
+need the original Rfam 12.2 alignments bpRNA used, which we did not obtain
+(@sec-unfinished). Either way the consequence for a benchmark is the same, and
+it is not a consequence anyone can remove by choosing a better model.
+
+## Family membership, not retrieval {#sec-family}
+
+If transfer is so strong, it is worth asking what part of it does the work.
+Retrieval does two things at once: it finds a training RNA of the same family,
+and among those it finds the most similar one. We separated them by restricting
+the candidate pool and rerunning the same transfer, on the 1,119 TS0 RNAs whose
+Rfam family is present in TR0 (495 family clusters). Conditions that consume
+family labels are diagnostics, not methods: they are here to locate the
+information, and are never ranked against a predictor given only a sequence.
+
+| | candidate pool | mean F1 | mean identity | vs F0 |
+|---|---|---|---|---|
+| F0 | the whole training set | 0.792 | 0.699 | --- |
+| F1 | the test RNA's own family only | 0.795 | 0.698 | +0.003 [-0.000, +0.006] |
+| F2 | family excluded | 0.183 | 0.532 | -0.609 [-0.663, -0.547] |
+| F3 | family and clan excluded | 0.167 | 0.529 | -0.625 [-0.680, -0.561] |
+| F4 | a random same-family RNA | 0.635 | 0.579 | -0.157 [-0.191, -0.123] |
+| F5 | the most distant same-family RNA | 0.500 | 0.476 | -0.292 [-0.357, -0.228] |
+| | MXfold2, released weights | 0.582 | | |
+| | RNAfold | 0.508 | | |
+
+Searching outside the family buys nothing. F1 equals F0 to within an interval
+that contains zero, and unrestricted retrieval lands in the right family for
+97.9% of these RNAs anyway: the nearest neighbour by sequence is almost always
+a relative, so constraining the search to relatives changes neither the
+template nor the score.
+
+What the family is worth is then startling. Copying from a same-family training
+RNA picked at random --- no similarity search at all --- scores 0.635, which
+beats RNAfold by 0.127 [0.089, 0.172] and is statistically indistinguishable
+from MXfold2, +0.053 [-0.015, +0.121], winning on 597 of 1,119 sequences. Even
+the *most distant* member of the family, at 0.476 mean identity, reaches 0.500
+and ties RNAfold, -0.008 [-0.074, +0.063]. On the part of this benchmark where
+the family is represented in training, naming the family is worth about as much
+as a trained model.
+
+The other half of the result points the other way, and is equally clean. Strip
+the family out and transfer does not degrade gracefully, it collapses: 0.183
+with the family gone and 0.167 with the clan gone too, losing to MXfold2 by
+0.398 [0.358, 0.441] and to RNAfold by 0.324 [0.258, 0.385]. It still predicts
+pairs --- a dozen or two per sequence --- and almost none of them are right.
+The same split appears when the family is absent from training altogether
+rather than removed by us: there transfer reaches 0.113 against MXfold2's 0.601
+(@sec-provenance).
+
+So the two methods fail in different places, and neither dominates. Transfer is
+not a weak predictor of structure; it is not a predictor of structure at all.
+It is a family look-up that happens to be scored as one, and it is excellent
+exactly where a look-up suffices. MXfold2 is worse than a look-up where one is
+available and much better where none is, which is the behaviour of something
+that folds. The benchmark's aggregate score does not separate these, because
+86% of its test RNAs have a family in training.
+
 ## The margin tracks similarity {#sec-similarity}
 
 ![Accuracy against similarity to the training set on TS0. (a) F by identity

@@ -1,0 +1,56 @@
+2026-12-31T13:21:52+00:00 family_vs_identity finished, starting provenance sweep
+training databases: RFAM=9594, CRW=669, SRP=154, tmRNA=145, SPR=140, RNP=112
+size-controlled arm subsamples every pool to 112 candidates
+  100/1305
+  200/1305
+  300/1305
+  400/1305
+  500/1305
+  600/1305
+  700/1305
+  800/1305
+  900/1305
+  1000/1305
+  1100/1305
+  1200/1305
+  1300/1305
+wrote results/plot_data/provenance_transfer_TS0.tsv (7830 rows)
+
+test_db   train_db       n   mean F1   mean id   note
+CRW       CRW           99    0.8961    0.7207   
+CRW       RFAM          99    0.7099    0.6387   
+CRW       RNP           99    0.0138    0.2811   
+CRW       SPR           99    0.6337    0.5683   
+CRW       SRP           99    0.0262    0.4531   
+CRW       tmRNA         99    0.1013    0.3838   
+RFAM      CRW         1130    0.0558    0.4776   
+RFAM      RFAM        1130    0.7263    0.6835   
+RFAM      RNP         1130    0.0251    0.3271   
+RFAM      SPR         1130    0.0465    0.4154   
+RFAM      SRP         1130    0.0169    0.4498   
+RFAM      tmRNA       1130    0.0127    0.3764   
+RNP       CRW           17    0.0070    0.4427   support below 20: not estimated
+RNP       RFAM          17    0.6672    0.6033   support below 20: not estimated
+RNP       RNP           17    0.6583    0.6131   support below 20: not estimated
+RNP       SPR           17    0.0244    0.1986   support below 20: not estimated
+RNP       SRP           17    0.0191    0.4492   support below 20: not estimated
+RNP       tmRNA         17    0.0230    0.4463   support below 20: not estimated
+SPR       CRW           24    0.7776    0.6379   
+SPR       RFAM          24    0.7258    0.6572   
+SPR       RNP           24    0.0000    0.2472   
+SPR       SPR           24    0.8867    0.6876   
+SPR       SRP           24    0.0284    0.4515   
+SPR       tmRNA         24    0.2109    0.3955   
+SRP       CRW           12    0.0259    0.4571   support below 20: not estimated
+SRP       RFAM          12    0.2452    0.5291   support below 20: not estimated
+SRP       RNP           12    0.0208    0.3897   support below 20: not estimated
+SRP       SPR           12    0.0449    0.3040   support below 20: not estimated
+SRP       SRP           12    0.4744    0.5913   support below 20: not estimated
+SRP       tmRNA         12    0.0638    0.4189   support below 20: not estimated
+tmRNA     CRW           23    0.0177    0.4231   
+tmRNA     RFAM          23    0.5605    0.6054   
+tmRNA     RNP           23    0.0203    0.4371   
+tmRNA     SPR           23    0.1051    0.1792   
+tmRNA     SRP           23    0.0046    0.4162   
+tmRNA     tmRNA         23    0.6754    0.6158   
+PROVENANCE DONE 2026-12-31T13:25:04+00:00
