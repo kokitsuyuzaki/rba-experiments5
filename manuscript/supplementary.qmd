@@ -1,0 +1,140 @@
+---
+title: "Supplementary information"
+subtitle: "Beyond structure transfer: a retrospective audit of generalization claims in RNA secondary structure prediction"
+author:
+  - name: Koki Tsuyuzaki
+date: 2026-12-31
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    geometry:
+      - margin=2.5cm
+    number-sections: true
+    colorlinks: true
+    fig-pos: 'htbp'
+bibliography: references.bib
+---
+
+# What is here
+
+The main text carries the numbers an argument needs. This document carries
+the numbers a reader would need to check it: the full competition matrix,
+every baseline on every benchmark rather than the four columns Table 1 has
+room for, the per-family breakdown behind the ArchiveII comparison, and the
+screening ledger for the literature search. Every table here is written by a
+script from a file under `results/`, and the script is named beside it.
+
+# The competition matrix {#sec-matrix}
+
+Nine works that criticise generalization in this field, scored against
+fourteen axes of what an audit might cover. The cells are `yes`, `partial`,
+`no` or `unknown`; `unknown` means we could not obtain the full text, and is
+never read as `no`. The file is `results/tables/competition_matrix.tsv` and
+each row's `notes` field says what the judgement rests on.
+
+The three axes this work rests its novelty on tally as follows.
+
+| axis | yes | partial | no | unknown |
+|:--|--:|--:|--:|--:|
+| nearest-neighbour structure-transfer comparator | 0 | 0 | 7 | 2 |
+| matched random-removal control | 0 | 0 | 8 | 1 |
+| claim-level audit of the original tables | 0 | 3 | 6 | 0 |
+
+: Where the nine works stand on the axes this work claims. {tbl-colwidths="[52,12,12,12,12]"}
+
+The two unknowns are preprints (CHANRG and Shifu) whose full text could not
+be retrieved; `docs/blockers.md` records the attempts. A third unknown was
+resolved on 2026-12-31 when mechanical screening turned up the DOI that
+Europe PMC would not: it is @szikszai2026, now read in full and scored.
+
+# Every baseline on every benchmark {#sec-baselines}
+
+Table 1 of the main text shows four methods. The full set, including the
+k-nearest-neighbour variants and all three negative controls, is in
+`results/predictions/*.tsv.gz`, summarised by
+`scripts/figures/make_manuscript_tables.py`. The pattern worth noting is that
+B2, which votes over the three, five or ten nearest neighbours, is *worse*
+than B1f on every benchmark: averaging several templates dilutes a good one
+more often than it rescues a bad one. That is why the audit carries the
+single-neighbour baseline and not the vote.
+
+# Per-family results on ArchiveII {#sec-families}
+
+The nine family labels ArchiveII carries are the resampling unit for the
+A02 comparison, and with nine of them the interval is wide. The per-family
+values are the honest way to read that comparison, and they are not uniform:
+transfer leads in six families and UFold in three. The two 23S sequences are
+the extreme case, and the reason is given in the main text --- the retrieval
+pool has no 23S family at all.
+
+Family sizes within UFold's 393-sequence subset: 5S 140, SRP 74, tRNA 59,
+tmRNA 47, RNase P 45, group I intron 13, 16S 9, telomerase 4, 23S 2.
+
+# The literature screen {#sec-screen}
+
+`scripts/literature/screen_candidates.py` applies the inclusion criteria of
+`docs/analysis_plan.md` to the 609 unique candidates the searches returned,
+and writes a decision and a reason code for each to
+`docs/literature/screening.tsv`. 162 were included as in scope for RNA
+secondary structure prediction or its benchmarking; 447 were excluded, 331
+of them off topic, 49 language-model papers whose titles promise no
+structure evaluation, and the rest 3D structure, design, interaction,
+other prediction tasks or reviews.
+
+Included does not mean read. Thirteen papers were read in full, and the two
+audited quantitatively are the ones whose weights, data and evaluation code
+were all obtainable. The gap between 162 and 13 is the honest measure of how
+much of this field remains unaudited by the method described here.
+
+# Reproducibility tiers {#sec-tiers}
+
+| tier | meaning |
+|:--|:--|
+| A | the authors' weights and evaluation code reproduce the published numbers |
+| B | the numbers reproduce after retraining with the authors' released configuration |
+| C | part of the setup had to be substituted, and the substitution is named |
+| D | only the published numbers are available; no rerun was possible |
+| E | the setup is insufficiently described to attempt a rerun |
+
+: The scale used throughout. {tbl-colwidths="[10,90]"}
+
+Tier D comparisons are excluded from paired statistical tests and Tier E
+from quantitative rank comparisons, as fixed before the analysis.
+
+MXfold2 is Tier A. UFold is Tier A for its evaluation --- both published rows
+reproduce from the released weights --- and Tier C for its overlap figures,
+because its training split is not released and the RNAStrAlign distribution
+shipped with MXfold2 stands in for it.
+
+# Overlap categories {#sec-categories}
+
+The plan fixes six categories before any measurement, so that "there is
+homology" is never written as "there is leakage".
+
+| code | category |
+|:--|:--|
+| X1 | direct label exposure: the test sequence and its reference structure are both in training |
+| X2 | test-input exposure: the sequence is in training, the reference structure is not |
+| X3 | train-test homology: a relative is in training |
+| X4 | evaluated-versus-claimed mismatch: the experiment does not test the claim made of it |
+| X5 | test information in model selection |
+| X6 | undecidable from what is released |
+
+: The categories, applied per paper rather than per dataset. {tbl-colwidths="[10,90]"}
+
+UFold's ArchiveII evaluation is X1 for 170 of 393 sequences and X2 for a
+further 33. Its augmentation is X2 combined with pseudo-label transfer, not
+X1: the test sequences' nucleotides entered training and their reference
+structures did not. No audited paper is X5.
+
+# Data and code
+
+Everything above is generated from `results/` by the scripts named. The
+pipeline is in `Snakefile`, the environments in `envs/`, and the tool and
+data versions in `config/versions.yaml`, written by
+`scripts/record_versions.py` rather than by hand. Large data lives under
+`$RBA5_DATA_ROOT` and is not redistributed; `docs/data_dictionary.md` gives
+every source, version, retrieval date and checksum.
+
+# References {.unnumbered}
