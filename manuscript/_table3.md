@@ -1,4 +1,4 @@
-Table 3. MXfold2's own comparisons with the baselines inserted. The paired difference is proposed minus baseline over the sequences both scored, bootstrapped over Rfam family clusters. A lead that is lost does not make the original claim false where that claim named its competitors. The best competitor is named in @fig-audit.
+Table 3. Each audited paper's own comparisons with the baselines inserted. The paired difference is proposed minus baseline over the sequences both scored, bootstrapped over Rfam family clusters. A lead that is lost does not make the original claim false where that claim named its competitors. The best competitor is named in @fig-audit. Cluster counts are Rfam families plus unassigned singletons, except on ArchiveII, where they are that benchmark's own nine family labels. UFold's TS0 best competitor, SPOT-RNA at 0.619, is derived from the 5.7% improvement the paper states rather than transcribed, the paper printing no absolute value for it.
 
 | comparison | baseline | proposed | best comp. | baseline | orig. margin | audited margin | paired difference, 95% CI | clusters | verdict |
 |:--|:--|--:|--:|--:|--:|--:|:--|--:|:--|

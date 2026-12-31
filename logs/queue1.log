@@ -56,3 +56,6 @@
 wrote results/tables/neighbours/TR0_vs_TS0.tsv.gz in 136s
 done TR0 vs TS0
 cmscan: 10814 sequences of TR0 against Rfam.cm
+TR0: 10016/10814 assigned a family at the gathering threshold
+wrote results/tables/rfam/rfam_TR0.tsv
+done rfam TR0

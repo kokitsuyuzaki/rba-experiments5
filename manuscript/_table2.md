@@ -1,4 +1,4 @@
-Table 2. What each test set shares with the training set it is evaluated against. Sharing a sequence is a property of the benchmark, not a verdict on any method; only the third column, where the reference structure is present too, is direct label exposure.
+Table 2. What each test set shares with the training set it is evaluated against. Sharing a sequence is a property of the benchmark, not a verdict on any method; only the third column, where the reference structure is present too, is direct label exposure. The last column is a median of exact-match F1 over sequences with at least one reference pair, which is not the averaging rule of Table 1.
 
 | test set and training set | n | verbatim | + same structure | median identity | ≥ 0.95 | median transfer F |
 |:--|--:|--:|--:|--:|--:|--:|

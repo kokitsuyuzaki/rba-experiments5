@@ -1,0 +1,807 @@
++ source /data/conda/miniforge3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/data/conda/miniforge3/bin/conda
+++ CONDA_EXE=/data/conda/miniforge3/bin/conda
+++ export _CONDA_EXE=/data/conda/miniforge3/bin/conda
+++ _CONDA_EXE=/data/conda/miniforge3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/data/conda/miniforge3/bin/python
+++ CONDA_PYTHON_EXE=/data/conda/miniforge3/bin/python
+++ export _CONDA_ROOT=/data/conda/miniforge3
+++ _CONDA_ROOT=/data/conda/miniforge3
+++ '[' -z x ']'
++ cd /home/ubuntu/rba-experiments5
++ export RBA5_DATA_ROOT=/data/rba5
++ RBA5_DATA_ROOT=/data/rba5
+++ seq 1 240
++ for i in $(seq 1 240)
++ '[' -s results/tables/rfam/rfam_TR0.tsv ']'
++ sleep 60
++ for i in $(seq 1 240)
++ '[' -s results/tables/rfam/rfam_TR0.tsv ']'
++ sleep 60
++ for i in $(seq 1 240)
++ '[' -s results/tables/rfam/rfam_TR0.tsv ']'
++ sleep 60
++ for i in $(seq 1 240)
++ '[' -s results/tables/rfam/rfam_TR0.tsv ']'
++ sleep 60
++ for i in $(seq 1 240)
++ '[' -s results/tables/rfam/rfam_TR0.tsv ']'
++ break
++ '[' -s results/tables/rfam/rfam_TR0.tsv ']'
++ conda activate rba5-py
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate rba5-py
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate rba5-py
+++ '[' -n '' ']'
+++ /data/conda/miniforge3/bin/conda shell.posix activate rba5-py
++ ask_conda=$'export _CE_M=\'\'\nexport _CE_CONDA=\'\'\nPS1=\'(rba5-py) \'\nexport PATH=\'/data/conda/envs/rba5-py/bin:/home/ubuntu/.claude/rm-guard/ce4fda4853034472c713fc88ba561a14:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/data/conda/miniforge3/condabin:/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin\'\nexport CONDA_PREFIX=\'/data/conda/envs/rba5-py\'\nexport CONDA_SHLVL=\'1\'\nexport CONDA_DEFAULT_ENV=\'rba5-py\'\nexport CONDA_PROMPT_MODIFIER=\'(rba5-py) \'\nexport CONDA_EXE=\'/data/conda/miniforge3/bin/conda\'\nexport _CONDA_EXE=\'/data/conda/miniforge3/bin/conda\'\nexport CONDA_PYTHON_EXE=\'/data/conda/miniforge3/bin/python\'\nexport _CONDA_ROOT=\'/data/conda/miniforge3\'\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/activate-binutils_linux-64.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/activate-gcc_linux-64.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/activate-gxx_linux-64.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/eternafold_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/libarrow_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/libfabric_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/libglib_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/libxml2-split_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/openmpi_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/ucx-activate.sh"'
++ eval $'export _CE_M=\'\'\nexport _CE_CONDA=\'\'\nPS1=\'(rba5-py) \'\nexport PATH=\'/data/conda/envs/rba5-py/bin:/home/ubuntu/.claude/rm-guard/ce4fda4853034472c713fc88ba561a14:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/data/conda/miniforge3/condabin:/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin\'\nexport CONDA_PREFIX=\'/data/conda/envs/rba5-py\'\nexport CONDA_SHLVL=\'1\'\nexport CONDA_DEFAULT_ENV=\'rba5-py\'\nexport CONDA_PROMPT_MODIFIER=\'(rba5-py) \'\nexport CONDA_EXE=\'/data/conda/miniforge3/bin/conda\'\nexport _CONDA_EXE=\'/data/conda/miniforge3/bin/conda\'\nexport CONDA_PYTHON_EXE=\'/data/conda/miniforge3/bin/python\'\nexport _CONDA_ROOT=\'/data/conda/miniforge3\'\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/activate-binutils_linux-64.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/activate-gcc_linux-64.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/activate-gxx_linux-64.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/eternafold_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/libarrow_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/libfabric_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/libglib_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/libxml2-split_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/openmpi_activate.sh"\n. "/data/conda/envs/rba5-py/etc/conda/activate.d/ucx-activate.sh"'
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(rba5-py) '
+++ export PATH=/data/conda/envs/rba5-py/bin:/home/ubuntu/.claude/rm-guard/ce4fda4853034472c713fc88ba561a14:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/data/conda/miniforge3/condabin:/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/data/conda/envs/rba5-py/bin:/home/ubuntu/.claude/rm-guard/ce4fda4853034472c713fc88ba561a14:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/data/conda/miniforge3/condabin:/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export CONDA_PREFIX=/data/conda/envs/rba5-py
+++ CONDA_PREFIX=/data/conda/envs/rba5-py
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=rba5-py
+++ CONDA_DEFAULT_ENV=rba5-py
+++ export 'CONDA_PROMPT_MODIFIER=(rba5-py) '
+++ CONDA_PROMPT_MODIFIER='(rba5-py) '
+++ export CONDA_EXE=/data/conda/miniforge3/bin/conda
+++ CONDA_EXE=/data/conda/miniforge3/bin/conda
+++ export _CONDA_EXE=/data/conda/miniforge3/bin/conda
+++ _CONDA_EXE=/data/conda/miniforge3/bin/conda
+++ export CONDA_PYTHON_EXE=/data/conda/miniforge3/bin/python
+++ CONDA_PYTHON_EXE=/data/conda/miniforge3/bin/python
+++ export _CONDA_ROOT=/data/conda/miniforge3
+++ _CONDA_ROOT=/data/conda/miniforge3
+++ . /data/conda/envs/rba5-py/etc/conda/activate.d/activate-binutils_linux-64.sh
++++ '[' 0 = 1 ']'
++++ '[' 0 = 1 ']'
++++ _tc_activation ADDR2LINE,x86_64-conda-linux-gnu-addr2line AR,x86_64-conda-linux-gnu-ar CXXFILT,x86_64-conda-linux-gnu-c++filt ELFEDIT,x86_64-conda-linux-gnu-elfedit NM,x86_64-conda-linux-gnu-nm OBJCOPY,x86_64-conda-linux-gnu-objcopy OBJDUMP,x86_64-conda-linux-gnu-objdump RANLIB,x86_64-conda-linux-gnu-ranlib READELF,x86_64-conda-linux-gnu-readelf SIZE,x86_64-conda-linux-gnu-size STRINGS,x86_64-conda-linux-gnu-strings STRIP,x86_64-conda-linux-gnu-strip AS,x86_64-conda-linux-gnu-as GPROF,x86_64-conda-linux-gnu-gprof LD,x86_64-conda-linux-gnu-ld
++++ local thing
++++ local newval
++++ local from
++++ local to
++++ from=
++++ to=CONDA_BACKUP_
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-addr2line
++++ thing=ADDR2LINE
++++ eval 'oldval=${ADDR2LINE:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_ADDR2LINE
++++ eval export ''\''ADDR2LINE=x86_64-conda-linux-gnu-addr2line'\'''
+++++ export ADDR2LINE=x86_64-conda-linux-gnu-addr2line
+++++ ADDR2LINE=x86_64-conda-linux-gnu-addr2line
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-ar
++++ thing=AR
++++ eval 'oldval=${AR:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_AR
++++ eval export ''\''AR=x86_64-conda-linux-gnu-ar'\'''
+++++ export AR=x86_64-conda-linux-gnu-ar
+++++ AR=x86_64-conda-linux-gnu-ar
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-c++filt
++++ thing=CXXFILT
++++ eval 'oldval=${CXXFILT:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CXXFILT
++++ eval export ''\''CXXFILT=x86_64-conda-linux-gnu-c++filt'\'''
+++++ export CXXFILT=x86_64-conda-linux-gnu-c++filt
+++++ CXXFILT=x86_64-conda-linux-gnu-c++filt
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-elfedit
++++ thing=ELFEDIT
++++ eval 'oldval=${ELFEDIT:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_ELFEDIT
++++ eval export ''\''ELFEDIT=x86_64-conda-linux-gnu-elfedit'\'''
+++++ export ELFEDIT=x86_64-conda-linux-gnu-elfedit
+++++ ELFEDIT=x86_64-conda-linux-gnu-elfedit
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-nm
++++ thing=NM
++++ eval 'oldval=${NM:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_NM
++++ eval export ''\''NM=x86_64-conda-linux-gnu-nm'\'''
+++++ export NM=x86_64-conda-linux-gnu-nm
+++++ NM=x86_64-conda-linux-gnu-nm
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-objcopy
++++ thing=OBJCOPY
++++ eval 'oldval=${OBJCOPY:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_OBJCOPY
++++ eval export ''\''OBJCOPY=x86_64-conda-linux-gnu-objcopy'\'''
+++++ export OBJCOPY=x86_64-conda-linux-gnu-objcopy
+++++ OBJCOPY=x86_64-conda-linux-gnu-objcopy
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-objdump
++++ thing=OBJDUMP
++++ eval 'oldval=${OBJDUMP:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_OBJDUMP
++++ eval export ''\''OBJDUMP=x86_64-conda-linux-gnu-objdump'\'''
+++++ export OBJDUMP=x86_64-conda-linux-gnu-objdump
+++++ OBJDUMP=x86_64-conda-linux-gnu-objdump
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-ranlib
++++ thing=RANLIB
++++ eval 'oldval=${RANLIB:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_RANLIB
++++ eval export ''\''RANLIB=x86_64-conda-linux-gnu-ranlib'\'''
+++++ export RANLIB=x86_64-conda-linux-gnu-ranlib
+++++ RANLIB=x86_64-conda-linux-gnu-ranlib
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-readelf
++++ thing=READELF
++++ eval 'oldval=${READELF:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_READELF
++++ eval export ''\''READELF=x86_64-conda-linux-gnu-readelf'\'''
+++++ export READELF=x86_64-conda-linux-gnu-readelf
+++++ READELF=x86_64-conda-linux-gnu-readelf
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-size
++++ thing=SIZE
++++ eval 'oldval=${SIZE:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_SIZE
++++ eval export ''\''SIZE=x86_64-conda-linux-gnu-size'\'''
+++++ export SIZE=x86_64-conda-linux-gnu-size
+++++ SIZE=x86_64-conda-linux-gnu-size
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-strings
++++ thing=STRINGS
++++ eval 'oldval=${STRINGS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_STRINGS
++++ eval export ''\''STRINGS=x86_64-conda-linux-gnu-strings'\'''
+++++ export STRINGS=x86_64-conda-linux-gnu-strings
+++++ STRINGS=x86_64-conda-linux-gnu-strings
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-strip
++++ thing=STRIP
++++ eval 'oldval=${STRIP:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_STRIP
++++ eval export ''\''STRIP=x86_64-conda-linux-gnu-strip'\'''
+++++ export STRIP=x86_64-conda-linux-gnu-strip
+++++ STRIP=x86_64-conda-linux-gnu-strip
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-as
++++ thing=AS
++++ eval 'oldval=${AS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_AS
++++ eval export ''\''AS=x86_64-conda-linux-gnu-as'\'''
+++++ export AS=x86_64-conda-linux-gnu-as
+++++ AS=x86_64-conda-linux-gnu-as
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-gprof
++++ thing=GPROF
++++ eval 'oldval=${GPROF:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_GPROF
++++ eval export ''\''GPROF=x86_64-conda-linux-gnu-gprof'\'''
+++++ export GPROF=x86_64-conda-linux-gnu-gprof
+++++ GPROF=x86_64-conda-linux-gnu-gprof
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-ld
++++ thing=LD
++++ eval 'oldval=${LD:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_LD
++++ eval export ''\''LD=x86_64-conda-linux-gnu-ld'\'''
+++++ export LD=x86_64-conda-linux-gnu-ld
+++++ LD=x86_64-conda-linux-gnu-ld
++++ return 0
++++ '[' 0 -ne 0 ']'
++++ '[' 0 = 1 ']'
++++ '[' 0 = 1 ']'
+++ . /data/conda/envs/rba5-py/etc/conda/activate.d/activate-gcc_linux-64.sh
++++ '[' 0 = 1 ']'
++++ '[' 0 = 1 ']'
++++ CFLAGS_USED='-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ DEBUG_CFLAGS_USED='-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ CPPFLAGS_USED='-DNDEBUG -D_FORTIFY_SOURCE=2 -O2 -isystem /data/conda/envs/rba5-py/include'
++++ DEBUG_CPPFLAGS_USED='-D_DEBUG -D_FORTIFY_SOURCE=2 -Og -isystem /data/conda/envs/rba5-py/include'
++++ '[' Linux = Linux ']'
++++ LDFLAGS_USED='-Wl,-O2 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,--disable-new-dtags -Wl,--gc-sections -Wl,--allow-shlib-undefined -Wl,-rpath,/data/conda/envs/rba5-py/lib -Wl,-rpath-link,/data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib'
++++ LDFLAGS_LD_USED='-O2 --sort-common --as-needed -z relro -z now --disable-new-dtags --gc-sections --allow-shlib-undefined -rpath /data/conda/envs/rba5-py/lib -rpath-link /data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib'
++++ '[' Linux = Darwin ']'
++++ CMAKE_PREFIX_PATH_USED=/data/conda/envs/rba5-py:/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot/usr
++++ '[' 0 = 1 ']'
++++ _CMAKE_ARGS='-DCMAKE_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar'
++++ _CMAKE_ARGS='-DCMAKE_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ranlib -DCMAKE_CXX_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_C_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib'
++++ _CMAKE_ARGS='-DCMAKE_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ranlib -DCMAKE_CXX_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_C_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_LINKER=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ld -DCMAKE_STRIP=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-strip'
++++ '[' Linux = Darwin ']'
++++ _CMAKE_ARGS='-DCMAKE_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ranlib -DCMAKE_CXX_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_C_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_LINKER=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ld -DCMAKE_STRIP=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-strip -DCMAKE_BUILD_TYPE=Release'
++++ _MESON_ARGS=-Dbuildtype=release
++++ '[' 0 = 1 ']'
++++ '[' '' = 1 ']'
++++ _tc_activation HOST,x86_64-conda-linux-gnu BUILD,x86_64-conda-linux-gnu CONDA_TOOLCHAIN_HOST,x86_64-conda-linux-gnu CONDA_TOOLCHAIN_BUILD,x86_64-conda-linux-gnu CC,x86_64-conda-linux-gnu-cc CPP,x86_64-conda-linux-gnu-cpp CC_FOR_BUILD,x86_64-conda-linux-gnu-cc CPP_FOR_BUILD,x86_64-conda-linux-gnu-cpp GCC,x86_64-conda-linux-gnu-gcc GCC_AR,x86_64-conda-linux-gnu-gcc-ar GCC_NM,x86_64-conda-linux-gnu-gcc-nm GCC_RANLIB,x86_64-conda-linux-gnu-gcc-ranlib 'CPPFLAGS,-DNDEBUG -D_FORTIFY_SOURCE=2 -O2 -isystem /data/conda/envs/rba5-py/include' 'CFLAGS,-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include' 'LDFLAGS,-Wl,-O2 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,--disable-new-dtags -Wl,--gc-sections -Wl,--allow-shlib-undefined -Wl,-rpath,/data/conda/envs/rba5-py/lib -Wl,-rpath-link,/data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib' 'LDFLAGS_LD,-O2 --sort-common --as-needed -z relro -z now --disable-new-dtags --gc-sections --allow-shlib-undefined -rpath /data/conda/envs/rba5-py/lib -rpath-link /data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib' 'DEBUG_CPPFLAGS,-D_DEBUG -D_FORTIFY_SOURCE=2 -Og -isystem /data/conda/envs/rba5-py/include' 'DEBUG_CFLAGS,-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include' CMAKE_PREFIX_PATH,/data/conda/envs/rba5-py:/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot/usr CONDA_BUILD_CROSS_COMPILATION, build_alias,x86_64-conda-linux-gnu host_alias,x86_64-conda-linux-gnu MESON_ARGS,-Dbuildtype=release 'CMAKE_ARGS,-DCMAKE_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ranlib -DCMAKE_CXX_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_C_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_LINKER=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ld -DCMAKE_STRIP=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-strip -DCMAKE_BUILD_TYPE=Release'
++++ local thing
++++ local newval
++++ local from
++++ local to
++++ from=
++++ to=CONDA_BACKUP_
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu
++++ thing=HOST
++++ eval 'oldval=${HOST:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_HOST
++++ eval export ''\''HOST=x86_64-conda-linux-gnu'\'''
+++++ export HOST=x86_64-conda-linux-gnu
+++++ HOST=x86_64-conda-linux-gnu
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu
++++ thing=BUILD
++++ eval 'oldval=${BUILD:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_BUILD
++++ eval export ''\''BUILD=x86_64-conda-linux-gnu'\'''
+++++ export BUILD=x86_64-conda-linux-gnu
+++++ BUILD=x86_64-conda-linux-gnu
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu
++++ thing=CONDA_TOOLCHAIN_HOST
++++ eval 'oldval=${CONDA_TOOLCHAIN_HOST:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CONDA_TOOLCHAIN_HOST
++++ eval export ''\''CONDA_TOOLCHAIN_HOST=x86_64-conda-linux-gnu'\'''
+++++ export CONDA_TOOLCHAIN_HOST=x86_64-conda-linux-gnu
+++++ CONDA_TOOLCHAIN_HOST=x86_64-conda-linux-gnu
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu
++++ thing=CONDA_TOOLCHAIN_BUILD
++++ eval 'oldval=${CONDA_TOOLCHAIN_BUILD:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CONDA_TOOLCHAIN_BUILD
++++ eval export ''\''CONDA_TOOLCHAIN_BUILD=x86_64-conda-linux-gnu'\'''
+++++ export CONDA_TOOLCHAIN_BUILD=x86_64-conda-linux-gnu
+++++ CONDA_TOOLCHAIN_BUILD=x86_64-conda-linux-gnu
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-cc
++++ thing=CC
++++ eval 'oldval=${CC:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CC
++++ eval export ''\''CC=x86_64-conda-linux-gnu-cc'\'''
+++++ export CC=x86_64-conda-linux-gnu-cc
+++++ CC=x86_64-conda-linux-gnu-cc
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-cpp
++++ thing=CPP
++++ eval 'oldval=${CPP:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CPP
++++ eval export ''\''CPP=x86_64-conda-linux-gnu-cpp'\'''
+++++ export CPP=x86_64-conda-linux-gnu-cpp
+++++ CPP=x86_64-conda-linux-gnu-cpp
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-cc
++++ thing=CC_FOR_BUILD
++++ eval 'oldval=${CC_FOR_BUILD:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CC_FOR_BUILD
++++ eval export ''\''CC_FOR_BUILD=x86_64-conda-linux-gnu-cc'\'''
+++++ export CC_FOR_BUILD=x86_64-conda-linux-gnu-cc
+++++ CC_FOR_BUILD=x86_64-conda-linux-gnu-cc
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-cpp
++++ thing=CPP_FOR_BUILD
++++ eval 'oldval=${CPP_FOR_BUILD:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CPP_FOR_BUILD
++++ eval export ''\''CPP_FOR_BUILD=x86_64-conda-linux-gnu-cpp'\'''
+++++ export CPP_FOR_BUILD=x86_64-conda-linux-gnu-cpp
+++++ CPP_FOR_BUILD=x86_64-conda-linux-gnu-cpp
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-gcc
++++ thing=GCC
++++ eval 'oldval=${GCC:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_GCC
++++ eval export ''\''GCC=x86_64-conda-linux-gnu-gcc'\'''
+++++ export GCC=x86_64-conda-linux-gnu-gcc
+++++ GCC=x86_64-conda-linux-gnu-gcc
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-gcc-ar
++++ thing=GCC_AR
++++ eval 'oldval=${GCC_AR:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_GCC_AR
++++ eval export ''\''GCC_AR=x86_64-conda-linux-gnu-gcc-ar'\'''
+++++ export GCC_AR=x86_64-conda-linux-gnu-gcc-ar
+++++ GCC_AR=x86_64-conda-linux-gnu-gcc-ar
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-gcc-nm
++++ thing=GCC_NM
++++ eval 'oldval=${GCC_NM:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_GCC_NM
++++ eval export ''\''GCC_NM=x86_64-conda-linux-gnu-gcc-nm'\'''
+++++ export GCC_NM=x86_64-conda-linux-gnu-gcc-nm
+++++ GCC_NM=x86_64-conda-linux-gnu-gcc-nm
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-gcc-ranlib
++++ thing=GCC_RANLIB
++++ eval 'oldval=${GCC_RANLIB:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_GCC_RANLIB
++++ eval export ''\''GCC_RANLIB=x86_64-conda-linux-gnu-gcc-ranlib'\'''
+++++ export GCC_RANLIB=x86_64-conda-linux-gnu-gcc-ranlib
+++++ GCC_RANLIB=x86_64-conda-linux-gnu-gcc-ranlib
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval='-DNDEBUG -D_FORTIFY_SOURCE=2 -O2 -isystem /data/conda/envs/rba5-py/include'
++++ thing=CPPFLAGS
++++ eval 'oldval=${CPPFLAGS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CPPFLAGS
++++ eval export ''\''CPPFLAGS=-DNDEBUG -D_FORTIFY_SOURCE=2 -O2 -isystem /data/conda/envs/rba5-py/include'\'''
+++++ export 'CPPFLAGS=-DNDEBUG -D_FORTIFY_SOURCE=2 -O2 -isystem /data/conda/envs/rba5-py/include'
+++++ CPPFLAGS='-DNDEBUG -D_FORTIFY_SOURCE=2 -O2 -isystem /data/conda/envs/rba5-py/include'
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval='-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ thing=CFLAGS
++++ eval 'oldval=${CFLAGS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CFLAGS
++++ eval export ''\''CFLAGS=-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'\'''
+++++ export 'CFLAGS=-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
+++++ CFLAGS='-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval='-Wl,-O2 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,--disable-new-dtags -Wl,--gc-sections -Wl,--allow-shlib-undefined -Wl,-rpath,/data/conda/envs/rba5-py/lib -Wl,-rpath-link,/data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib'
++++ thing=LDFLAGS
++++ eval 'oldval=${LDFLAGS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_LDFLAGS
++++ eval export ''\''LDFLAGS=-Wl,-O2 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,--disable-new-dtags -Wl,--gc-sections -Wl,--allow-shlib-undefined -Wl,-rpath,/data/conda/envs/rba5-py/lib -Wl,-rpath-link,/data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib'\'''
+++++ export 'LDFLAGS=-Wl,-O2 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,--disable-new-dtags -Wl,--gc-sections -Wl,--allow-shlib-undefined -Wl,-rpath,/data/conda/envs/rba5-py/lib -Wl,-rpath-link,/data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib'
+++++ LDFLAGS='-Wl,-O2 -Wl,--sort-common -Wl,--as-needed -Wl,-z,relro -Wl,-z,now -Wl,--disable-new-dtags -Wl,--gc-sections -Wl,--allow-shlib-undefined -Wl,-rpath,/data/conda/envs/rba5-py/lib -Wl,-rpath-link,/data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib'
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval='-O2 --sort-common --as-needed -z relro -z now --disable-new-dtags --gc-sections --allow-shlib-undefined -rpath /data/conda/envs/rba5-py/lib -rpath-link /data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib'
++++ thing=LDFLAGS_LD
++++ eval 'oldval=${LDFLAGS_LD:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_LDFLAGS_LD
++++ eval export ''\''LDFLAGS_LD=-O2 --sort-common --as-needed -z relro -z now --disable-new-dtags --gc-sections --allow-shlib-undefined -rpath /data/conda/envs/rba5-py/lib -rpath-link /data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib'\'''
+++++ export 'LDFLAGS_LD=-O2 --sort-common --as-needed -z relro -z now --disable-new-dtags --gc-sections --allow-shlib-undefined -rpath /data/conda/envs/rba5-py/lib -rpath-link /data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib'
+++++ LDFLAGS_LD='-O2 --sort-common --as-needed -z relro -z now --disable-new-dtags --gc-sections --allow-shlib-undefined -rpath /data/conda/envs/rba5-py/lib -rpath-link /data/conda/envs/rba5-py/lib -L/data/conda/envs/rba5-py/lib'
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval='-D_DEBUG -D_FORTIFY_SOURCE=2 -Og -isystem /data/conda/envs/rba5-py/include'
++++ thing=DEBUG_CPPFLAGS
++++ eval 'oldval=${DEBUG_CPPFLAGS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_DEBUG_CPPFLAGS
++++ eval export ''\''DEBUG_CPPFLAGS=-D_DEBUG -D_FORTIFY_SOURCE=2 -Og -isystem /data/conda/envs/rba5-py/include'\'''
+++++ export 'DEBUG_CPPFLAGS=-D_DEBUG -D_FORTIFY_SOURCE=2 -Og -isystem /data/conda/envs/rba5-py/include'
+++++ DEBUG_CPPFLAGS='-D_DEBUG -D_FORTIFY_SOURCE=2 -Og -isystem /data/conda/envs/rba5-py/include'
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval='-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ thing=DEBUG_CFLAGS
++++ eval 'oldval=${DEBUG_CFLAGS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_DEBUG_CFLAGS
++++ eval export ''\''DEBUG_CFLAGS=-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'\'''
+++++ export 'DEBUG_CFLAGS=-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
+++++ DEBUG_CFLAGS='-march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=/data/conda/envs/rba5-py:/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot/usr
++++ thing=CMAKE_PREFIX_PATH
++++ eval 'oldval=${CMAKE_PREFIX_PATH:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CMAKE_PREFIX_PATH
++++ eval export ''\''CMAKE_PREFIX_PATH=/data/conda/envs/rba5-py:/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot/usr'\'''
+++++ export CMAKE_PREFIX_PATH=/data/conda/envs/rba5-py:/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot/usr
+++++ CMAKE_PREFIX_PATH=/data/conda/envs/rba5-py:/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot/usr
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=
++++ thing=CONDA_BUILD_CROSS_COMPILATION
++++ eval 'oldval=${CONDA_BUILD_CROSS_COMPILATION:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CONDA_BUILD_CROSS_COMPILATION
++++ eval export ''\''CONDA_BUILD_CROSS_COMPILATION='\'''
+++++ export CONDA_BUILD_CROSS_COMPILATION=
+++++ CONDA_BUILD_CROSS_COMPILATION=
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu
++++ thing=build_alias
++++ eval 'oldval=${build_alias:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_build_alias
++++ eval export ''\''build_alias=x86_64-conda-linux-gnu'\'''
+++++ export build_alias=x86_64-conda-linux-gnu
+++++ build_alias=x86_64-conda-linux-gnu
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu
++++ thing=host_alias
++++ eval 'oldval=${host_alias:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_host_alias
++++ eval export ''\''host_alias=x86_64-conda-linux-gnu'\'''
+++++ export host_alias=x86_64-conda-linux-gnu
+++++ host_alias=x86_64-conda-linux-gnu
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=-Dbuildtype=release
++++ thing=MESON_ARGS
++++ eval 'oldval=${MESON_ARGS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_MESON_ARGS
++++ eval export ''\''MESON_ARGS=-Dbuildtype=release'\'''
+++++ export MESON_ARGS=-Dbuildtype=release
+++++ MESON_ARGS=-Dbuildtype=release
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval='-DCMAKE_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ranlib -DCMAKE_CXX_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_C_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_LINKER=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ld -DCMAKE_STRIP=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-strip -DCMAKE_BUILD_TYPE=Release'
++++ thing=CMAKE_ARGS
++++ eval 'oldval=${CMAKE_ARGS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CMAKE_ARGS
++++ eval export ''\''CMAKE_ARGS=-DCMAKE_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ranlib -DCMAKE_CXX_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_C_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_LINKER=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ld -DCMAKE_STRIP=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-strip -DCMAKE_BUILD_TYPE=Release'\'''
+++++ export 'CMAKE_ARGS=-DCMAKE_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ranlib -DCMAKE_CXX_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_C_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_LINKER=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ld -DCMAKE_STRIP=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-strip -DCMAKE_BUILD_TYPE=Release'
+++++ CMAKE_ARGS='-DCMAKE_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ar -DCMAKE_CXX_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_C_COMPILER_AR=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ar -DCMAKE_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ranlib -DCMAKE_CXX_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_C_COMPILER_RANLIB=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-gcc-ranlib -DCMAKE_LINKER=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-ld -DCMAKE_STRIP=/data/conda/envs/rba5-py/bin/x86_64-conda-linux-gnu-strip -DCMAKE_BUILD_TYPE=Release'
++++ return 0
++++ unset _CMAKE_ARGS
++++ unset _MESON_ARGS
++++ '[' '' = 1 ']'
++++ '[' Linux '!=' Darwin ']'
++++ _tc_activation CONDA_BUILD_SYSROOT,/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot
++++ local thing
++++ local newval
++++ local from
++++ local to
++++ from=
++++ to=CONDA_BACKUP_
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot
++++ thing=CONDA_BUILD_SYSROOT
++++ eval 'oldval=${CONDA_BUILD_SYSROOT:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CONDA_BUILD_SYSROOT
++++ eval export ''\''CONDA_BUILD_SYSROOT=/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot'\'''
+++++ export CONDA_BUILD_SYSROOT=/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot
+++++ CONDA_BUILD_SYSROOT=/data/conda/envs/rba5-py/x86_64-conda-linux-gnu/sysroot
++++ return 0
++++ '[' 0 -ne 0 ']'
++++ '[' 0 = 1 ']'
++++ '[' -n '' ']'
++++ '[' 0 = 1 ']'
+++ . /data/conda/envs/rba5-py/etc/conda/activate.d/activate-gxx_linux-64.sh
++++ '[' 0 = 1 ']'
++++ '[' 0 = 1 ']'
++++ CXXFLAGS_USED='-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ DEBUG_CXXFLAGS_USED='-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ '[' 0 = 1 ']'
++++ _tc_activation CXX,x86_64-conda-linux-gnu-c++ CXX_FOR_BUILD,x86_64-conda-linux-gnu-c++ GXX,x86_64-conda-linux-gnu-g++ 'CXXFLAGS,-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include' 'DEBUG_CXXFLAGS,-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ local thing
++++ local newval
++++ local from
++++ local to
++++ from=
++++ to=CONDA_BACKUP_
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-c++
++++ thing=CXX
++++ eval 'oldval=${CXX:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CXX
++++ eval export ''\''CXX=x86_64-conda-linux-gnu-c++'\'''
+++++ export CXX=x86_64-conda-linux-gnu-c++
+++++ CXX=x86_64-conda-linux-gnu-c++
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-c++
++++ thing=CXX_FOR_BUILD
++++ eval 'oldval=${CXX_FOR_BUILD:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CXX_FOR_BUILD
++++ eval export ''\''CXX_FOR_BUILD=x86_64-conda-linux-gnu-c++'\'''
+++++ export CXX_FOR_BUILD=x86_64-conda-linux-gnu-c++
+++++ CXX_FOR_BUILD=x86_64-conda-linux-gnu-c++
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval=x86_64-conda-linux-gnu-g++
++++ thing=GXX
++++ eval 'oldval=${GXX:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_GXX
++++ eval export ''\''GXX=x86_64-conda-linux-gnu-g++'\'''
+++++ export GXX=x86_64-conda-linux-gnu-g++
+++++ GXX=x86_64-conda-linux-gnu-g++
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval='-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ thing=CXXFLAGS
++++ eval 'oldval=${CXXFLAGS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_CXXFLAGS
++++ eval export ''\''CXXFLAGS=-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'\'''
+++++ export 'CXXFLAGS=-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
+++++ CXXFLAGS='-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ for thing in "$@"
++++ case "${thing}" in
++++ newval='-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ thing=DEBUG_CXXFLAGS
++++ eval 'oldval=${DEBUG_CXXFLAGS:-}'
+++++ oldval=
++++ '[' -n '' ']'
++++ eval unset '${to}${thing}'
+++++ unset CONDA_BACKUP_DEBUG_CXXFLAGS
++++ eval export ''\''DEBUG_CXXFLAGS=-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'\'''
+++++ export 'DEBUG_CXXFLAGS=-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
+++++ DEBUG_CXXFLAGS='-fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-all -fno-plt -Og -g -Wall -Wextra -fvar-tracking-assignments -ffunction-sections -pipe -isystem /data/conda/envs/rba5-py/include'
++++ return 0
++++ '[' 0 -ne 0 ']'
++++ '[' 0 = 1 ']'
++++ '[' 0 = 1 ']'
+++ . /data/conda/envs/rba5-py/etc/conda/activate.d/eternafold_activate.sh
++++ export ETERNAFOLD_PATH=/data/conda/envs/rba5-py/bin/eternafold
++++ ETERNAFOLD_PATH=/data/conda/envs/rba5-py/bin/eternafold
++++ export ETERNAFOLD_PARAMETERS=/data/conda/envs/rba5-py/lib/eternafold-lib/parameters/EternaFoldParams.v1
++++ ETERNAFOLD_PARAMETERS=/data/conda/envs/rba5-py/lib/eternafold-lib/parameters/EternaFoldParams.v1
+++ . /data/conda/envs/rba5-py/etc/conda/activate.d/libarrow_activate.sh
++++ '[' -n '' ']'
++++ _la_log 'Beginning libarrow activation.'
++++ '[' '' = 1 ']'
++++ _la_gdb_prefix=/data/conda/envs/rba5-py/share/gdb/auto-load
++++ '[' '!' -w /data/conda/envs/rba5-py/share/gdb/auto-load ']'
++++ _la_placeholder=replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX
++++ _la_symlink_dir=/data/conda/envs/rba5-py/share/gdb/auto-load//data/conda/envs/rba5-py/lib
++++ _la_orig_install_dir=/data/conda/envs/rba5-py/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib
++++ _la_log '          _la_gdb_prefix: /data/conda/envs/rba5-py/share/gdb/auto-load'
++++ '[' '' = 1 ']'
++++ _la_log '         _la_placeholder: replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX'
++++ '[' '' = 1 ']'
++++ _la_log '         _la_symlink_dir: /data/conda/envs/rba5-py/share/gdb/auto-load//data/conda/envs/rba5-py/lib'
++++ '[' '' = 1 ']'
++++ _la_log '    _la_orig_install_dir: /data/conda/envs/rba5-py/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib'
++++ '[' '' = 1 ']'
++++ _la_log '  content of that folder:'
++++ '[' '' = 1 ']'
+++++ ls -al /data/conda/envs/rba5-py/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib
+++++ sed 's/^/      /'
++++ _la_log $'      total 12\n      drwxrwxr-x 2 ubuntu ubuntu 4096 Dec 31 04:05 .\n      drwxrwxr-x 3 ubuntu ubuntu 4096 Dec 31 04:05 ..\n      -rw-rw-r-- 1 ubuntu ubuntu  967 Dec 31 04:05 libarrow.so.2600.1.0-gdb.py'
++++ '[' '' = 1 ']'
++++ for _la_target in "$_la_orig_install_dir/"*.py
++++ '[' '!' -e /data/conda/envs/rba5-py/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib/libarrow.so.2600.1.0-gdb.py ']'
+++++ basename /data/conda/envs/rba5-py/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib/libarrow.so.2600.1.0-gdb.py
++++ _la_symlink=/data/conda/envs/rba5-py/share/gdb/auto-load//data/conda/envs/rba5-py/lib/libarrow.so.2600.1.0-gdb.py
++++ _la_log '   _la_target: /data/conda/envs/rba5-py/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib/libarrow.so.2600.1.0-gdb.py'
++++ '[' '' = 1 ']'
++++ _la_log '  _la_symlink: /data/conda/envs/rba5-py/share/gdb/auto-load//data/conda/envs/rba5-py/lib/libarrow.so.2600.1.0-gdb.py'
++++ '[' '' = 1 ']'
++++ '[' -L /data/conda/envs/rba5-py/share/gdb/auto-load//data/conda/envs/rba5-py/lib/libarrow.so.2600.1.0-gdb.py ']'
+++++ readlink /data/conda/envs/rba5-py/share/gdb/auto-load//data/conda/envs/rba5-py/lib/libarrow.so.2600.1.0-gdb.py
++++ '[' /data/conda/envs/rba5-py/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib/libarrow.so.2600.1.0-gdb.py = /data/conda/envs/rba5-py/share/gdb/auto-load/replace_this_section_with_absolute_slashed_path_to_CONDA_PREFIX/lib/libarrow.so.2600.1.0-gdb.py ']'
++++ _la_log 'symlink $_la_symlink already exists and points to $_la_target, skipping.'
++++ '[' '' = 1 ']'
++++ continue
++++ _la_log 'Libarrow activation complete.'
++++ '[' '' = 1 ']'
++++ unset _la_gdb_prefix
++++ unset _la_log
++++ unset _la_orig_install_dir
++++ unset _la_placeholder
++++ unset _la_symlink
++++ unset _la_symlink_dir
++++ unset _la_target
+++ . /data/conda/envs/rba5-py/etc/conda/activate.d/libfabric_activate.sh
++++ '[' '' = 1 ']'
++++ '[' -n '' ']'
+++ . /data/conda/envs/rba5-py/etc/conda/activate.d/libglib_activate.sh
++++ export XDG_DATA_DIRS_CONDA_BACKUP=/usr/local/share:/usr/share:/var/lib/snapd/desktop
++++ XDG_DATA_DIRS_CONDA_BACKUP=/usr/local/share:/usr/share:/var/lib/snapd/desktop
++++ export XDG_DATA_DIRS=/data/conda/envs/rba5-py/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
++++ XDG_DATA_DIRS=/data/conda/envs/rba5-py/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
+++ . /data/conda/envs/rba5-py/etc/conda/activate.d/libxml2-split_activate.sh
++++ test -n ''
++++ xml_catalog_files_libxml2=
++++ XML_CATALOG_FILES=
++++ conda_catalog_files=
++++ ifs_libxml2=$' \t\n'
++++ IFS=' '
++++ rem=/data/conda/envs/rba5-py
++++ for pre in ${rem}
++++ test '' = /data/conda/envs/rba5-py
++++ conda_catalog_files=/data/conda/envs/rba5-py
++++ rem=
++++ IFS=$' \t\n'
++++ conda_catalog_files='file:///data/conda/envs/rba5-py/etc/xml/catalog file:///etc/xml/catalog'
++++ export 'XML_CATALOG_FILES=file:///data/conda/envs/rba5-py/etc/xml/catalog file:///etc/xml/catalog'
++++ XML_CATALOG_FILES='file:///data/conda/envs/rba5-py/etc/xml/catalog file:///etc/xml/catalog'
++++ unset conda_catalog_files ifs_libxml2 rem
+++ . /data/conda/envs/rba5-py/etc/conda/activate.d/openmpi_activate.sh
++++ '[' '' = 1 ']'
++++ '[' -n '' ']'
+++ . /data/conda/envs/rba5-py/etc/conda/activate.d/ucx-activate.sh
++++ '[' '' = 1 ']'
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python scripts/ablation/build_training_variants.py --train TR0 --test TS0 --neighbours results/tables/neighbours/TR0_vs_TS0.tsv.gz --train-rfam results/tables/rfam/rfam_TR0.tsv --test-rfam results/tables/rfam/rfam_TS0.tsv --outdir /data/rba5/ablation/TR0_TS0 --seeds 1 2 3 --min-remaining 500
+wrote /data/rba5/ablation/TR0_TS0/variants.tsv
+  E0_full      A  removed      0  remaining  10814  families  1845  
+  E1_exact     B  removed      0  remaining  10814  families  1845  
+  E2_id90      B  removed      0  remaining  10814  families  1845  
+  E3_id80      B  removed      6  remaining  10808  families  1843  
+  E4_id70      B  removed   1399  remaining   9415  families  1778  
+  E5_id60      B  removed   4669  remaining   6145  families  1592  
+  E6_family    B  removed   6776  remaining   4038  families  1350  
+  E7_clan      B  removed   4215  remaining   6599  families  1602  
++ echo '=== variants built ==='
+=== variants built ===
++ cat /data/rba5/ablation/TR0_TS0/variants.tsv
+condition	arm	seed	n_removed	n_remaining	removal_fraction	n_families_remaining	n_unassigned_remaining	built	reason
+E0_full	A		0	10814	0.0	1845	798	True	
+E1_exact	B		0	10814	0.0	1845	798	True	
+E2_id90	B		0	10814	0.0	1845	798	True	
+E3_id80	B		6	10808	0.0006	1843	798	True	
+E3_id80	C	1	6	10808	0.0006	1843	798	True	
+E3_id80	C	2	6	10808	0.0006	1843	798	True	
+E3_id80	C	3	6	10808	0.0006	1843	798	True	
+E4_id70	B		1399	9415	0.1294	1778	726	True	
+E4_id70	C	1	1399	9415	0.1294	1778	726	True	
+E4_id70	C	2	1399	9415	0.1294	1778	726	True	
+E4_id70	C	3	1399	9415	0.1294	1778	726	True	
+E5_id60	B		4669	6145	0.4318	1592	556	True	
+E5_id60	C	1	4669	6145	0.4318	1592	556	True	
+E5_id60	C	2	4669	6145	0.4318	1592	556	True	
+E5_id60	C	3	4669	6145	0.4318	1592	556	True	
+E6_family	B		6776	4038	0.6266	1350	798	True	
+E6_family	C	1	6776	4038	0.6266	1350	798	True	
+E6_family	C	2	6776	4038	0.6266	1350	798	True	
+E6_family	C	3	6776	4038	0.6266	1350	798	True	
+E7_clan	B		4215	6599	0.3898	1602	798	True	
+E7_clan	C	1	4215	6599	0.3898	1602	798	True	
+E7_clan	C	2	4215	6599	0.3898	1602	798	True	
+E7_clan	C	3	4215	6599	0.3898	1602	798	True	

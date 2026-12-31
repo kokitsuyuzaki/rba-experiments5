@@ -55,7 +55,10 @@ def table1() -> str:
     align = "|:--|:--|--:|" + "--:|" * len(SHOW)
     return ("Table 1. What a copy of one training RNA achieves, scored with each "
             "benchmark's own code. 1-NN transfer is the pre-declared primary "
-            "baseline; random template is a negative control.\n\n"
+            "baseline; random template is a negative control. F here is each paper's "
+            "own averaging rule, under which an empty prediction scores 0; "
+            "Table 2's median transfer F uses exact-match F1 with undefined "
+            "values dropped, so the two are not comparable cell for cell.\n\n"
             + md_table(header, rows, align)
             + "\n: {tbl-colwidths=\"[26,14,8,13,13,13,13]\"}\n")
 
@@ -84,7 +87,9 @@ def table2() -> str:
     return ("Table 2. What each test set shares with the training set it is "
             "evaluated against. Sharing a sequence is a property of the benchmark, "
             "not a verdict on any method; only the third column, where the "
-            "reference structure is present too, is direct label exposure.\n\n"
+            "reference structure is present too, is direct label exposure. The last "
+            "column is a median of exact-match F1 over sequences with at least "
+            "one reference pair, which is not the averaging rule of Table 1.\n\n"
             + md_table(header, rows, align)
             + "\n: {tbl-colwidths=\"[30,8,13,14,12,8,15]\"}\n")
 
@@ -117,11 +122,16 @@ def table3() -> str:
               "orig. margin", "audited margin", "paired difference, 95% CI",
               "clusters", "verdict"]
     align = "|:--|:--|--:|--:|--:|--:|--:|:--|--:|:--|"
-    return ("Table 3. MXfold2's own comparisons with the baselines inserted. The "
+    return ("Table 3. Each audited paper's own comparisons with the baselines inserted. The "
             "paired difference is proposed minus baseline over the sequences both "
             "scored, bootstrapped over Rfam family clusters. A lead that is lost "
             "does not make the original claim false where that claim named its "
-            "competitors. The best competitor is named in @fig-audit.\n\n"
+            "competitors. The best competitor is named in @fig-audit. Cluster counts are "
+            "Rfam families plus unassigned singletons, except on ArchiveII, where "
+            "they are that benchmark's own nine family labels. UFold's TS0 best "
+            "competitor, SPOT-RNA at 0.619, is derived from the 5.7% improvement "
+            "the paper states rather than transcribed, the paper printing no "
+            "absolute value for it.\n\n"
             + md_table(header, rows, align)
             + "\n: {tbl-colwidths=\"[18,10,7,7,7,7,8,18,6,12]\"}\n")
 
@@ -162,15 +172,24 @@ def table4() -> str:
 CAPTION_JA = {
     1: ("表 1. 訓練 RNA 1 本の複製が到達する水準。各ベンチマーク自身の採点コードで"
         "採点した。1-NN transfer があらかじめ宣言した主要ベースライン、"
-        "random template は陰性対照である。"),
+        "random template は陰性対照である。ここでの F は各論文自身の平均規則で、"
+        "空の予測は 0 と数える。表 2 の転写 F の中央値は未定義を除いた完全一致 F1 で、"
+        "両者はセル単位で比較できない。"),
     2: ("表 2. 各テスト集合が、評価に使われる訓練集合と何を共有しているか。"
         "配列を共有していること自体はベンチマークの性質であって手法への判定ではない。"
-        "参照構造まで一致する 3 列目だけが direct label exposure である。"),
-    3: ("表 3. MXfold2 自身の比較にベースラインを挿入したもの。"
+        "参照構造まで一致する 3 列目だけが direct label exposure である。"
+        "最後の列は参照対を 1 つ以上持つ配列についての完全一致 F1 の中央値であり、"
+        "表 1 の平均規則とは異なる。"),
+    3: ("表 3. 監査した各論文自身の比較にベースラインを挿入したもの。"
         "対応のある差は両者が採点した配列上での proposed − baseline で、"
         "Rfam 族クラスタでブートストラップした。"
         "優位が失われても、その主張が競合手法を名指ししていた場合、"
-        "原著の主張が偽になるわけではない。最良の競合は @fig-audit に示す。"),
+        "原著の主張が偽になるわけではない。最良の競合は @fig-audit に示す。"
+        "クラスタ数は Rfam 族に未割り当ての singleton を加えたものだが、"
+        "ArchiveII だけはそのベンチマーク自身の 9 つの族ラベルである。"
+        "UFold の TS0 における最良競合 SPOT-RNA の 0.619 は、"
+        "論文が絶対値を載せていないため、論文の述べる 5.7% の改善から導出した値であり、"
+        "転記した値ではない。"),
     4: ("表 4. UFold の ArchiveII 部分集合を、テスト配列が訓練分割に現れるか"
         "どうかで分けたもの。採点は UFold 自身の規則による。"
         "区間は ArchiveII 自身の族ラベルでブートストラップしており、"

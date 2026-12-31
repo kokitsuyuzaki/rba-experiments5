@@ -1,4 +1,4 @@
-Table 1. What a copy of one training RNA achieves, scored with each benchmark's own code. 1-NN transfer is the pre-declared primary baseline; random template is a negative control.
+Table 1. What a copy of one training RNA achieves, scored with each benchmark's own code. 1-NN transfer is the pre-declared primary baseline; random template is a negative control. F here is each paper's own averaging rule, under which an empty prediction scores 0; Table 2's median transfer F uses exact-match F1 with undefined values dropped, so the two are not comparable cell for cell.
 
 | test set | training set | n | 1-NN transfer | retrieval or fold | RNAfold | random template |
 |:--|:--|--:|--:|--:|--:|--:|

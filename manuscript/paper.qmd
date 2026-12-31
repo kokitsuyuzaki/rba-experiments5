@@ -141,8 +141,11 @@ SPOT-RNA at 0.597 and MXfold2 itself at 0.575.
 Adding a single rule --- use the retrieved structure when the best identity
 exceeds a threshold, otherwise fold with RNAfold --- raises this further
 wherever retrieval is sometimes right and sometimes not. The threshold is
-fitted on the validation set only, never per test RNA; on VL0 it comes out at
-0.57. This baseline, B3, reaches 0.765 on TS0 and 0.935 on UFold's ArchiveII.
+fitted on held-out data from the training side only, never per test RNA, and
+it is refitted for each training set because the identity distributions
+differ: 0.57 on bpRNA-1m's VL0, 0.67 on an internal split of TrainSetA, and
+0.60 on an internal split of the RNAStrAlign training distribution. No test
+sequence enters any of these fits. This baseline, B3, reaches 0.765 on TS0 and 0.935 on UFold's ArchiveII.
 It is not uniformly safe: on bpRNA-new it scores 0.603 against plain
 RNAfold's 0.617. A threshold of 0.57 fitted on VL0 is slightly too permissive
 for a set whose identities sit at the floor, so B3 sometimes prefers a
@@ -182,8 +185,10 @@ test set and left the overlap with training untouched --- indeed the released
 subset is slightly *more* exposed than the full set.
 
 That ArchiveII and RNAStrAlign share families was known: Szikszai and
-colleagues wrote that the ArchiveII evaluation "explicitly only contained
-families that overlap with the RNAStralign dataset" [@szikszai2022]. What has
+colleagues wrote of their second training set, built from ArchiveII, that it
+"explicitly only contained families that overlap with the RNAStralign
+dataset" [@szikszai2022]; the overlap they describe is the same one, seen
+from the training side. What has
 not been reported is the count of exact duplicates in the evaluated subset,
 or what a copy scores on it.
 
@@ -195,9 +200,10 @@ difference between these benchmarks and the ArchiveII pairing is not a matter
 of degree.
 
 It is worth knowing what an identity of 0.522 means, since gapped alignment
-of two unrelated RNAs is not free. We replaced each training set with a
-dinucleotide-shuffled version of itself, preserving composition and
-dinucleotide frequency while destroying homology, and repeated the search.
+of two unrelated RNAs is not free. We replaced each training set with a dinucleotide-shuffled version of itself,
+preserving composition and dinucleotide frequency while destroying homology,
+and repeated the search for a random sample of 200 test sequences, the
+exhaustive search being too costly to repeat in full.
 For TS0 the real mean maximum identity is 0.685 against a shuffled null of
 0.514, and 94.5% of test sequences beat their own null. For bpRNA-new the
 same calibration gives a real mean of 0.5213 against a null of 0.5210, and
@@ -270,22 +276,31 @@ weights. Both reproduce: F1 = 0.9104 on ArchiveII against a published 0.91,
 and 0.6540 on TS0 against a published 0.654. Its released evaluation script
 could not score TS0 or bpRNA-new as shipped --- it raises on any sequence
 containing an ambiguous nucleotide, of which TS0 has 17 and bpRNA-new 13 ---
-so two patches were needed, both recorded in the audit directory and neither
-touching the scoring formula.
+so a one-line patch was needed to encode an ambiguous nucleotide as N rather
+than raise. Two further changes let us dump per-sequence scores and select a
+checkpoint; all three are recorded in the audit directory and none touches
+the scoring formula.
 
-Scoring our baselines with UFold's own rule (`evaluate_exact_new`) gives, on
-its ArchiveII subset, 1-NN structure transfer 0.9255 and retrieval-or-fold
-0.9349. With the sequence as the unit the paired differences are UFold minus
+Our baselines on its ArchiveII subset score 0.9255 (1-NN structure transfer)
+and 0.9349 (retrieval-or-fold). These are computed with the MXfold2 scoring
+replica, which we checked is numerically identical to UFold's own
+`evaluate_exact_new` on this set: the two rules differ only for a sequence
+with neither reference nor predicted pairs, where UFold's epsilon form
+returns 1 and MXfold2's returns 0, and the 393 contain no such sequence. With the sequence as the unit the paired differences are UFold minus
 transfer −0.0151 [−0.0313, +0.0012] and UFold minus retrieval-or-fold −0.0245
 [−0.0385, −0.0101]. With ArchiveII's own nine family labels as the unit, both
 intervals contain zero (−0.015 [−0.049, +0.016] and −0.025 [−0.073, +0.007]),
 and that is the interval we report in Table 3. Nine families is few, and the
 honest reading is not "there is no difference" but "a family-clustered test
 on this benchmark has little power". Per family, transfer is ahead in six of
-nine and UFold in three --- tRNA, group I introns, and 23S rRNA, the last
-with two sequences, where transfer collapses to 0.013 because the RNAStrAlign
-training split is capped at 600 nt and a 2,900-nt 23S rRNA has nothing to
-copy from.
+nine and UFold in three --- tRNA, group I introns, and 23S rRNA, the last with two
+sequences, where transfer collapses to 0.013. The reason is not length: both
+are domains of 380 and 347 nt. It is that the RNAStrAlign distribution
+contains no 23S family at all --- it holds 16S, 5S, tRNA, group I introns,
+SRP, RNase P, telomerase and tmRNA --- so for those two sequences the
+retrieval pool has no relative of any kind. This is the cross-family case of
+@sec-baseline appearing inside a benchmark that is otherwise within-family,
+and it is where the model's advantage is largest.
 
 On TS0 there is no such ambiguity. UFold's 0.654 trails the transfer baseline
 by 0.081 [0.054, 0.109] and retrieval-or-fold by 0.111 [0.082, 0.142] over
@@ -341,10 +356,11 @@ means.](../results/figures/figure4_similarity.pdf){#fig-similarity width=100%}
 @fig-similarity puts the two together. Stratifying TS0 by each test RNA's
 maximum identity to TR0, the model's advantage over structure transfer is
 −0.244 [−0.567, −0.037] in the 80–90% stratum (n = 6, which we report for
-completeness and would not interpret), −0.252 [−0.315, −0.194] in 70–80%
-(n = 663), −0.193 [−0.231, −0.157] in 60–70% (n = 433), and turns positive
-below: +0.204 [+0.127, +0.284] at 50–60% (n = 178) and +0.285 [+0.166,
-+0.433] below 50% (n = 25). No test RNA in TS0 exceeds 90% identity to
+completeness and would not interpret), −0.252 [−0.315, −0.196] in 70–80%
+(n = 663), −0.193 [−0.232, −0.157] in 60–70% (n = 433), and turns positive
+below: +0.204 [+0.127, +0.289] at 50–60% (n = 178) and +0.285 [+0.127,
++0.419] below 50% (n = 25). The clusters behind these intervals number 6,
+365, 276, 150 and 24. No test RNA in TS0 exceeds 90% identity to
 training, so the two highest strata of the plan's scheme are empty and are
 marked as such in @fig-similarity.
 
@@ -374,7 +390,9 @@ bpRNA-new the same quantities are 0.694 [0.652, 0.740] and 0.839 [0.803,
 0.869]. Both numbers matter: the model contributes real pairs that no
 neighbour supplies, and it also loses a quarter of the pairs a copy would
 have got right. Among the pairs the model predicts that transfer does not,
-0.238 are correct on TS0 and 0.582 on bpRNA-new.
+0.213 [0.190, 0.237] are correct on TS0 and 0.545 [0.495, 0.600] on
+bpRNA-new, pooled over base pairs with the ratio-of-sums estimator the rest
+of this section uses.
 
 These are set operations on exact base-pair coordinates, and agreement
 between two predictions is not evidence that a model retrieves internally;
@@ -397,16 +415,17 @@ each synthetic sequence's parent in its FASTA header, so the parentage can be
 read rather than inferred. It contains 9,617 records with 2,721 distinct
 parents, and **every one of those 2,721 parents is a bpRNA-new test
 sequence** --- 50.4% of that 5,401-sequence test set. Measured by global
-alignment, a child differs from its parent at a median of 7.4% of positions
-(identity range 0.877–0.950).
+alignment, every child has exactly its parent's length, so the comparison is
+position by position: a child differs from its parent at a median of 9.1% of
+positions, with a range of 5.0% to 10.0% (identity 0.900 to 0.950).
 
 Two details of the released file do not match the Methods. The text says
 "we randomly choose 20–30% present of single nucleotides to perform random
-mutation", which would leave identities near 0.80 or below; the file's
-children sit at 0.877–0.950. The text says "CD-HIT 80 to remove any sequences
-that have similarity over 80% to real sequences", yet these children, at
-88–95% identity to real bpRNA-new sequences, survived --- so the filter cannot
-have been applied against bpRNA-new. And the text describes a synthetic pool
+mutation", which would leave identities near 0.70--0.80; the file's children
+sit at 0.900--0.950. The text says "CD-HIT 80 to remove any sequences that
+have similarity over 80% to real sequences", yet these children, at 90--95%
+identity to real bpRNA-new sequences, survived --- so the filter cannot have
+been applied against bpRNA-new. And the text describes a synthetic pool
 "with size 2000" where the released file holds 9,617 records. We report these
 as discrepancies between the released artifact and its description, not as
 claims about what was run.
@@ -419,20 +438,29 @@ reference structures never did. The honest reading is that UFold's
 cross-family result measures transduction over bpRNA-new rather than
 induction to families never seen in any form.
 
-The teacher is the test that follows, and here it can be run directly. On
-bpRNA-new, UFold scores 0.6079 with its released weights. CONTRAfold, the
-model that labelled its synthetic training data, scores 0.6388 on the same
-sequences with released default parameters. Over 593 Rfam clusters the
-student trails its teacher by 0.031 [0.019, 0.043], and trails plain RNAfold
-by 0.009 [0.007, 0.010]. It is ahead of 1-NN structure transfer by 0.573
-[0.535, 0.615] --- the cross-family set is where transfer has nothing to
-offer --- and ahead of retrieval-or-fold by 0.0045 [0.0002, 0.0090].
+A natural follow-up is whether the student reaches its teacher, and here the
+answer depends on a choice the released repository does not settle. UFold
+ships two checkpoints. With `ufold_train.pt`, which reproduces both published
+rows exactly (ArchiveII 0.9104 against 0.91, TS0 0.6540 against 0.654), UFold
+scores 0.6079 on bpRNA-new --- below CONTRAfold's 0.6388 by 0.031
+[0.019, 0.043] and below plain RNAfold's 0.6166 by 0.009 [0.007, 0.010].
+With `ufold_train_alldata.pt` it scores 0.7310, comfortably above both,
+though that checkpoint gives 0.9023 on ArchiveII rather than the published
+0.91. The paper states that the model "is trained only once based on all the
+training data for the three testing experiments", which argues for the second
+checkpoint; the reproduction of the published ArchiveII and TS0 rows argues
+for the first. There is no published bpRNA-new value to adjudicate between
+them.
 
-Whether the augmentation improved UFold relative to its own unaugmented self
-is a question only an ablation can answer, and the released checkpoints do
-not include one. What can be said is that the resulting model does not reach
-the teacher that supplied its labels, does not reach RNAfold, and was trained
-on mutated copies of half the test set it is evaluated on.
+We therefore report both and claim neither. The comparison with CONTRAfold is
+not robust to the checkpoint choice, and we withdraw it as a finding. What
+does not depend on the checkpoint is the parentage: whichever weights are
+used, the model was trained on mutated copies of half the test set it is
+evaluated on, and the cross-family claim is a claim about transduction over
+bpRNA-new. Under both checkpoints UFold is far ahead of 1-NN structure
+transfer here (by 0.573 [0.535, 0.615] with the first), which is the
+baseline this paper is about: on a genuinely cross-family set, copying has
+nothing to offer and the model does.
 
 # Discussion
 
@@ -468,8 +496,8 @@ First, UFold's own training split is not released, so its overlap figures use
 the RNAStrAlign split distributed with MXfold2 as a stand-in; both derive from
 the same database, but the exact held-out sets differ, and we grade that
 audit Tier C accordingly. The direction of the substitution's effect is not
-obvious: our stand-in is capped at 600 nt, which removes long templates and
-costs the baseline its 23S rRNA score, while it may also contain sequences
+obvious: our stand-in contains no 23S family, which costs the baseline its two 23S
+sequences outright, while it may also contain sequences
 UFold held out, which would help it. The exposure stratification of
 @sec-strata is what makes this bound rather than merely acknowledged, since
 the 170 verbatim-and-identical sequences are exposed under any plausible
@@ -513,7 +541,10 @@ nucleotides never count as identical, which we enforce by mapping query and
 template ambiguity to distinct symbols over the alphabet `ACGUXZ`, since the
 aligner compares alphabet indices rather than characters. Retrieval is
 exhaustive, not approximate. Ties are broken deterministically by identity,
-then alignment score, then identifier.
+then alignment score, then the smaller absolute length difference, then
+identifier. Ten of UFold's 393 ArchiveII sequences are exact duplicates of
+another member of the same 393, leaving 383 distinct sequences; we score all
+393, as the paper does.
 
 ## Baselines
 

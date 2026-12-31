@@ -35,6 +35,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 DATA_ROOT = pathlib.Path(os.environ.get("RBA5_DATA_ROOT", "/data/rba5"))
+# the variant lists and the test list both hold paths relative to this root
+DATA_CWD = DATA_ROOT / "extract" / "bpRNA"
 MX_ENV = "/data/conda/envs/rba5-mxfold2/bin"
 
 # The architecture of the authors' TR0-canonicals.conf, spelled out so that the
@@ -56,7 +58,8 @@ ARCH = (
 
 def run(cmd: str, log: pathlib.Path) -> int:
     with log.open("w") as fh:
-        return subprocess.run(shlex.split(cmd), stdout=fh, stderr=subprocess.STDOUT).returncode
+        return subprocess.run(shlex.split(cmd), stdout=fh,
+                              stderr=subprocess.STDOUT, cwd=DATA_CWD).returncode
 
 
 def one_condition(args, variant: pathlib.Path, seed: int, outdir: pathlib.Path) -> dict:
@@ -119,7 +122,9 @@ def main() -> None:
     built = {r["condition"]: r for r in csv.DictReader((vdir / "variants.tsv").open(), delimiter="\t")}
     variants = sorted(p for p in vdir.glob("*.lst"))
     if args.only:
-        variants = [p for p in variants if p.stem in set(args.only)]
+        variants = [p for p in variants
+                    if any(p.stem == o or p.stem.startswith(o + "_")
+                           for o in args.only)]
     if not variants:
         raise SystemExit(f"no variant lists in {vdir}")
 
