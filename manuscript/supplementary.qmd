@@ -74,38 +74,56 @@ tmRNA 47, RNase P 45, group I intron 13, 16S 9, telomerase 4, 23S 2.
 # The literature screen {#sec-screen}
 
 `scripts/literature/screen_candidates.py` applies the inclusion criteria of
-`docs/analysis_plan.md` to the 609 unique candidates the searches returned,
+`docs/analysis_plan.md` to the 610 unique candidates the searches returned,
 and writes a decision and a reason code for each to
-`docs/literature/screening.tsv`. 162 were included as in scope for RNA
-secondary structure prediction or its benchmarking; 447 were excluded, 331
-of them off topic, 49 language-model papers whose titles promise no
-structure evaluation, and the rest 3D structure, design, interaction,
-other prediction tasks or reviews.
+`docs/literature/screening.tsv`: 136 included as in scope for RNA secondary
+structure prediction or its benchmarking, 376 excluded, and 34 that a title
+and abstract cannot settle and that are held for the full text rather than
+excluded on them.
 
-Included does not mean read. Thirteen papers were read in full, and the two
-audited quantitatively are the ones whose weights, data and evaluation code
-were all obtainable. The gap between 162 and 13 is the honest measure of how
-much of this field remains unaudited by the method described here.
+Included does not mean read, and read does not mean auditable. Full text was
+obtained for 83. `scripts/literature/triage_tables.py` then read every table
+in all 83 and classified it by the benchmark it scores, whether a
+thermodynamic method appears as a row, and which metric it reports; 15 tables
+in 7 papers carry one of our benchmarks, an anchor and F1. Of those, the
+baseline could be inserted under the original conditions in 5 papers over 10
+evaluation tables. `docs/blockers.md` gives a reason for every table that
+could not be entered --- an anchor that disagrees, a metric that is not F1, a
+test set whose references we do not hold, a cross-validation whose per-fold
+training sets cannot be reconstructed.
+
+The gap between 136 and 5 is the honest measure of how much of this field
+remains unaudited by the method described here. It was not narrowed by
+relaxing what counts as the same conditions.
 
 # Reproducibility tiers {#sec-tiers}
 
-| tier | meaning |
-|:--|:--|
-| A | the authors' weights and evaluation code reproduce the published numbers |
-| B | the numbers reproduce after retraining with the authors' released configuration |
-| C | part of the setup had to be substituted, and the substitution is named |
-| D | only the published numbers are available; no rerun was possible |
-| E | the setup is insufficiently described to attempt a rerun |
+The tier records *how far into the original setup we could get*, not how well
+the paper did. A higher tier is a stronger comparison because less of the
+original had to be taken on trust.
 
-: The scale used throughout. {tbl-colwidths="[10,90]"}
+| tier | what we were able to do | papers |
+|:--|:--|:--|
+| A | retrain under the original conditions | --- |
+| B | re-run inference from the released weights | MXfold2, UFold |
+| C | rescore the authors' own released per-sequence predictions | sincFold |
+| D | compare against published aggregate values only | BPfold, TrioFold, ERNIE-RNA, RNAret |
+| E | literature audit alone; no numbers of ours enter | the competition matrix |
 
-Tier D comparisons are excluded from paired statistical tests and Tier E
-from quantitative rank comparisons, as fixed before the analysis.
+: The scale used throughout. {tbl-colwidths="[8,62,30]"}
 
-MXfold2 is Tier A. UFold is Tier A for its evaluation --- both published rows
-reproduce from the released weights --- and Tier C for its overlap figures,
-because its training split is not released and the RNAStrAlign distribution
-shipped with MXfold2 stands in for it.
+Tier D comparisons are excluded from paired statistical tests and Tier E from
+quantitative rank comparisons, as fixed before the analysis. Tier D is not
+excluded from descriptive reporting: a published table can be read carefully
+without a paired interval attached to it, and three of the six Tier D tables
+take our baseline because their published thermodynamic value matches ours.
+
+A paper sits at the highest tier its released material allows, and only once.
+sincFold was at Tier D in an earlier round; when its released per-sequence
+predictions were found it moved to Tier C and its Tier D row was marked
+superseded, so that one table is not counted twice. UFold's *overlap* figures
+are weaker than its evaluation: its training split is not released, and the
+RNAStrAlign distribution shipped with MXfold2 stands in for it.
 
 # Overlap categories {#sec-categories}
 
