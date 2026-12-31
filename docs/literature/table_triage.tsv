@@ -1,0 +1,208 @@
+pmcid	table	benchmark	anchor	metrics	n_numbers	caption
+PMC10044938	Table 1	RNAStralign?	contrafold;rnafold;rnastructure;vienna		0	List of RNA structure prediction algorithms that were considered in this work for performance comparison
+PMC10044938	Table 2	RNAStralign	contrafold;rnafold;rnastructure	PPV	36	Performance evaluation results based on the RNAStralign benchmark
+PMC10044938	Table 3	RNAStralign	contrafold;rnafold;rnastructure	PPV	36	Performance evaluation results based on the RNAStralign benchmark with the redundant sequences removed
+PMC10044938	Table 4	RNAStralign?	contrafold;rnafold;rnastructure	PPV	36	Performance evaluation results based on the ncRNA benchmark
+PMC10044938	Table 5	RNAStralign?	contrafold;rnafold;rnastructure	PPV	36	Performance evaluation results for the RNAs with pseudoknots based on the ncRNA benchmark
+PMC10044938	Table 6	RNAStralign?	contrafold;rnafold;rnastructure	PPV	36	Performance evaluation results for the RNAs outside the ncRNA benchmark
+PMC10138783	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC10159002	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC10783488	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC10918467	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC10924946	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC11163250	Table 1	TS0	linearpartition;rnafold		30	Performance for methods on bpRNA. The TR0 partition is used for training and the TS0 partition for testing
+PMC11163250	Table 2	ArchiveII	linearpartition;rnafold		30	Inter-family performance comparison in ArchiveII, between sincFold and classical, hybrid and DL methods
+PMC11163250	Table 3	ArchiveII			36	Inter-family performance detail of the \documentclass[12pt]{minimal} \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usepa
+PMC11267465	Table 1.		rnastructure		0	Sample Structure Prediction Times. These calculations use the GUI to perform free energy minimization, the partition function calculation, maximum expected accu
+PMC11267465	Table 2.		rnastructure		0	Sample OligoWalk Calculation Times for the “Break Local Structure” mode. These calculations were performed using the RNAstructure graphical interface on Microso
+PMC11289965	Table 1		rnafold		0	We tabulate the results of the comparison between RNAFold and SparseRNAFolD-Standard when given only sequences with length \documentclass[12pt]{minimal} \usepac
+PMC11289965	Table 2		linearfold;rnafold		0	We tabulate the results of the comparison between LinearFold and SparseRNAFolD V2.0 when given the SARS-COV-2 sequence of length 29,903 as input and using the “
+PMC11586127	Table 1	TS0		F1;PPV;sensitivity	15	F1 scores of RNADiffFold compared with other learning-based methods on the TS0 dataset of long-range base pairing
+PMC11729747	Table 1.	TS0?;ArchiveII?			0	The composition of RNA functional types within each similarity-based cluster identified by the OPTICS algorithm, demonstrating high levels of congruence between
+PMC11982019	Table 1	TS0?;bpRNA-new?;ArchiveII?;TS1/TS2/TS3?			0	RNA LLMs included in this study
+PMC12008525	Table 1	ArchiveII?;RNAStralign?			0	Summary of the RNA8F dataset. Each entry is the sample number of the corresponding RNA family in the train, valid, and test set.
+PMC12008525	Table 2	ArchiveII?;RNAStralign?	contrafold;linearfold;rnastructure	F1	132	Main results: the F1 score and the INF score of each method. The largest score in each column is highlighted in bold. The score with an underline is the second 
+PMC12008525	Table 3	ArchiveII?;RNAStralign?	contrafold;linearfold;rnastructure		132	The P and R of each method. The largest score in each column is highlighted in bold. The score with an underline is the second largest one in each column. The n
+PMC12016570	Table 1		ipknot	F1;MCC;PPV;sensitivity	36	Performance of the RNA secondary structure prediction programs on native ribozyme sequences
+PMC12016570	Table 2		ipknot	F1;PPV;sensitivity	24	Detection of pseudoknots by at least one base pair
+PMC12016570	Table 3		ipknot	F1;PPV;sensitivity	24	Detection of base pairs in pseudoknots
+PMC12026937	Table 1	bpRNA-new?;ArchiveII?;RNAStralign?	ipknot	PPV;sensitivity	13	Pseudoknot prediction performance.
+PMC12026937	Table 2	bpRNA-new?;ArchiveII?;RNAStralign?	ipknot	PPV;sensitivity	13	Secondary structure prediction performance including pseudoknots.
+PMC12026937	Table 3	bpRNA-new?;ArchiveII?;RNAStralign?	ipknot		1	Results for pseudoknot prediction on the 16S ribosomal RNA.
+PMC12026937	Table 4	bpRNA-new?;ArchiveII?;RNAStralign?	ipknot	PPV;sensitivity	16	Results for secondary structure prediction including pseudoknots on the 16S ribosomal RNA.
+PMC12026937	Table 5	bpRNA-new?;ArchiveII?;RNAStralign?	ipknot		16	Mean F-score comparison for pseudoknot prediction between the Test and bpRNA-NF-15.0 datasets.
+PMC12026937	Table 6	bpRNA-new?;ArchiveII?;RNAStralign?	ipknot		16	Mean F-score comparison for secondary structure prediction including pseudoknots between the Test and bpRNA-NF-15.0 datasets.
+PMC12203912	Table 1.	TS0;ArchiveII;RNAStralign	centroidfold;contrafold;linearfold;linearpartition;rnafold	PPV;sensitivity	84	Comparison of DSRNAFold with existing methods
+PMC12203912	Table 2.	TS0?;ArchiveII?;RNAStralign?	ipknot;rnafold	PPV;sensitivity	35	Prediction results for a secondary structure with pseudoknots
+PMC12216785	Table 1	TS0;ArchiveII	contrafold;linearfold;mfold;rnafold;rnastructure	F1;PPV;sensitivity	80	Sequence-wise evaluation of three DL methods (BPfold, SPOT-RNA, and MXfold2), three shallow learning methods (ContextFold, CONTRAfold, and EternaFold), and non-
+PMC12216785	Table 2	TS0?;bpRNA-new?;ArchiveII?;RNAStralign?;TS1/TS2/TS3?	contrafold;linearfold;mfold;rnafold;rnastructure	F1;PPV;sensitivity	80	Family-wise evaluation of three DL methods (BPfold, SPOT-RNA, and MXfold2), three shallow learning methods (ContextFold, CONTRAfold, and EternaFold) and non-lea
+PMC12219582	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC12388828	Table 1	bpRNA-new	contrafold;linearfold;mfold;rnafold	F1;PPV;sensitivity	47	Performance on the bpRNA-new dataset. TrioFold/TrioFold-lite’s margin of F1 score over the remaining algorithms is listed. The highest values for each metric ar
+PMC12388828	Table 2	TS0?;bpRNA-new?;ArchiveII?;TS1/TS2/TS3?	contrafold;linearfold;mfold;rnafold	F1;PPV;sensitivity	52	Performance on the PDB dataset. TrioFold/TrioFold-lite’s margin of F1 score over the remining algorithms is listed. The highest values for each metric are highl
+PMC12388828	Table 3	TS0?;bpRNA-new?;ArchiveII?;TS1/TS2/TS3?	contrafold;linearfold;mfold;rnafold	F1;PPV;sensitivity	48	Performance on the TS-inter dataset. TrioFold/TrioFold-lite’s margin of F1 score over the remaining algorithms is listed. The highest values for each metric are
+PMC12604409	Table 1	TS0		F1;PPV;sensitivity	27	Performance of HydrRNA on RNA secondary structure prediction using TS0 dataset
+PMC12627772	Table 1	TS0	contrafold;linearfold;mfold;rnafold;rnastructure	F1;PPV;sensitivity	117	RNA secondary structure prediction performance on bpRNA-1m dataset
+PMC12627772	Table 2	bpRNA-new	contrafold;linearfold;mfold;rnafold;rnastructure	F1;PPV;sensitivity	114	RNA secondary structure prediction performance on cross-family generalization datasets
+PMC12640237	Table 1.		rnafold;rnastructure	PPV;sensitivity	27	TVAE compares F 1 score, precision, and recall across nine methods.
+PMC12720313	Table 1				0	The scoring method of global similarity and distance (Indel = insertion–deletion).
+PMC12720313	Table 2				0	Classification rules for modified RNA secondary structures.
+PMC12720313	Table 3		rnastructure;vienna		0	RNA m 6 A modification statistics across in m 6 A-Atlas V2.0.
+PMC12720313	Table 4		vienna		0	Other two modification statistics across in RMBase, predicted by ViennaRNA only.
+PMC12845834	Table 3	ArchiveII	contrafold;linearfold;mfold;rnafold;rnastructure	F1;PPV;sensitivity	48	Results on ArchiveII dataset. The best results are highlighted in bold, and the second-best results are underlined.
+PMC12845834	Table 1	RNAStralign			0	Analysis on RNAStralign training set.
+PMC12845834	Table 2	RNAStralign	contrafold;linearfold;mfold;rnafold;rnastructure	F1;PPV;sensitivity	27	Results on RNAStralign test set. The best results are highlighted in bold, and the second-best results are underlined.
+PMC12845834	Table 4	TS0	contrafold;linearfold;mfold;rnafold;rnastructure	F1;PPV;sensitivity	42	Results on bpRNA-TS0 set. The best results are highlighted in bold, and the second-best results are underlined.
+PMC12845834	Table 5	RNAStralign	rnastructure	F1;PPV;sensitivity	15	Pseudoknot prediction results on RNAStralign dataset. The best results are highlighted in bold, and the second-best results are underlined.
+PMC12845834	Table 6	TS0;ArchiveII;RNAStralign		F1;PPV;sensitivity	27	Ablation experiment results of RNAStralign, ArchiveII, and bpRNA-TS0 datasets. The best results are highlighted in bold. The w/o denotes the variant without the
+PMC12845834	Table 7	RNAStralign	contrafold;linearfold;linearpartition;rnafold		18	Inference time on RNAStralign test set.
+PMC12990807	TABLE 1.	ArchiveII			0	Mapping from ArchiveII families to Rfam 15.0 clans and families
+PMC12990807	TABLE 2.	ArchiveII?			0	Mapping from bpRNA-1m sources to Rfam families
+PMC13111708	Table 1	TS0?;ArchiveII?;RNAStralign?		F1;PPV;sensitivity	75	Performance of RNAret on miRNA–mRNA interaction prediction task
+PMC13111708	Table 2	TS0;ArchiveII		F1;PPV;sensitivity	48	Performance of RNAret on RNA secondary structure prediction task
+PMC13111708	Table 3	TS0?;ArchiveII?;RNAStralign?		F1;PPV;sensitivity	90	Performance of RNAret on mRNA/lncRNA classification task
+PMC13513144	Table 1	ArchiveII?;RNAStralign?			0	Confusion matrix of the classification results.
+PMC13513144	Table 2	ArchiveII?;RNAStralign?			0	True- or false-positive and true- or false-negative values for each analyzed family.
+PMC13513144	Table 3	ArchiveII?;RNAStralign?		PPV;sensitivity	13	Performance results for each analyzed family.
+PMC13513144	Table 4	ArchiveII?;RNAStralign?		PPV;sensitivity	9	Algorithm performance based on average effects.
+PMC13513144	Table 5	RNAStralign			0	Summary of RNA structural families in the RNAStralign dataset.
+PMC13513144	Table 6	ArchiveII?;RNAStralign?			0	Influence of different thresholds on the number of clusters.
+PMC13569499	Table 1.	ArchiveII?;RNAStralign?	contrafold;linearfold;mfold;rnafold;rnastructure		45	Component-wise HRPS evaluation on the BGSU1800 dataset, bold values indicate the highest score in each column
+PMC13569499	Table 2.	RNAStralign	contrafold;linearfold		2	Average inference time of different methods on the RNAstralign-1800 dataset, bold values indicate the highest score in each column
+PMC13674262	TABLE 1.	bpRNA-new?;ArchiveII?;RNAStralign?	rnafold	F1;MCC	8	Model performance on the RNASSTR test set
+PMC13831886	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC1383574.metadata-only	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC2241926	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC2582601	Table 1.			MCC;PPV;sensitivity	15	Performance on data set
+PMC2648794	Table 1				0	Resource usage on different FPGA platforms
+PMC2648794	Table 2				5	Execution time(s) and speedup with different input on different platforms
+PMC2687982	Table 1.				0	Summary of dataset used in our experiments
+PMC2687982	Table 2.		contrafold		3	Total calculation time in seconds (predicting secondary structures for 17 γ values of 850 RNA sequences) of the estimator appro3-1 for each δ and each combinati
+PMC2687982	Table 3.		mfold;rnafold		0	Total calculation time in seconds for each dataset and each prediction method
+PMC2703931	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC2743040.metadata-only	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC2941096.metadata-only	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC2984261	Table 1				0	Single Sequence Methods.
+PMC2984261	Table 2				0	Multiple Sequence Methods.
+PMC3125741	Table 1.		contrafold;mfold	PPV;sensitivity	4	Adjustable parameters in the Web application, each parameter can be altered in the ‘Advanced options’ control
+PMC3125741	Table 2.		mfold		0	Total computational time in seconds
+PMC3264907.metadata-only	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC3627593	Table 1.		centroidfold;contrafold;ipknot;mfold;rnafold;rnastructure;unafold;vienna		0	List of 28 single-sequence methods analyzed in the CompaRNA benchmarks
+PMC3627593	Table 2.		centroidfold		0	A list of 13 comparative methods used in the CompaRNA benchmarks
+PMC3627593	Table 3.				0	Summary of the number of different base pair types in the PDB and RNAstrand data sets used for benchmarking RNA 2D prediction methods
+PMC3627593	Table 4.				0	Data sets used for benchmarking methods predicting RNA secondary structure
+PMC3627593	Table 5.		centroidfold		0	Best methods according to rankings on the PDB data set
+PMC3627593	Table 6.		contrafold;ipknot;mfold		0	Best methods according to rankings on the RNAstrand data set
+PMC3692136	Table 1.		rnastructure	PPV;sensitivity	0	List of individual programs provided by the RNAstructure web server
+PMC3692136	Table 2.		rnastructure		0	List of RNAstructure web servers organized around a problem
+PMC4024639	TABLE 1.				0	RNA secondary structure modeling accuracies with 1M7 and differential SHAPE information
+PMC4162592	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC4267632	Table 1.				0	Average wall time required for common secondary structure prediction for 5S rRNA, tRNA, RNase P and SRP RNA homologous RNA sequence pairs
+PMC4267632	Table 2.				0	Average memory required for common secondary structure prediction for 5S rRNA, tRNA, RNase P and SRP homologous RNA sequence pairs
+PMC4330374	Table 1.				0	The size of riboSNitch sets and non-riboSNitch sets in each category
+PMC4330374	Table 2.		rnafold		84	ROC results a for specialized algorithms designed to predict riboSNitches
+PMC4330374	Table 3.		centroidfold;contrafold;rnafold;rnastructure;unafold		252	ROC results a for general RNA folding algorithms
+PMC4551937	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC4902161	Table 1		contrafold;mfold;vienna		0	Computational models for RNA structure predictions.
+PMC4902161	Table 2				0	Entropy parameters for loops L 1 and L 2 . In the table, an entropy parameter ΔS loop is given in the form of −ΔS loop /k B , where k B is the Boltzmann constan
+PMC4987914	Table 1.				0	The structure-probing data used in the RNAex web server
+PMC5529333.metadata-only	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC5641303	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC5688744	Table 1				0	Tree edit distance and the number of overlaps when using k-th most similar structure as a template
+PMC5690697	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC5714223	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC5758915	Table 1.				0	List of benchmark sequences known to fold to multiple conformations
+PMC5758915	Table 2.				0	Accuracy of stochastic sampling without SHAPE data (No SHAPE), our prior method (Pseudo ΔG) ( 21 ), and Rsample ( 36 ) for predicting the structures of sequence
+PMC5972556	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC6009582	Table 1.				0	The number of RNAs from each source is listed for both bpRNA-1m and bpRNA-1m(90)
+PMC6009582	Table 2.				0	The number of each structures type for all RNA structures in bpRNA-1m and bpRNA-1m(90)
+PMC6009582	Table 3.				0	The number of common RNA types is listed for bpRNA-1m and bpRNA-1m(90)
+PMC6009582	Table 4.				0	Number of canonical and non-canonical base pairs in bpRNA-1m and bpRNA-1m(90)
+PMC6042338	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC6191713	TABLE 1.				0	Counts for helices from known structure database and for all possible helices
+PMC6191713	TABLE 2.				0	Parameters used to evaluate performance of two design modes
+PMC6191713	TABLE 3.				0	Structures used for testing parameter dependence
+PMC6191713	TABLE 4.				0	Performance comparison between two modes for natural sequences
+PMC6191713	TABLE 5.				0	Performance comparison between two modes for random sequences
+PMC6191713	TABLE 6.				0	NED inclusion threshold
+PMC6191713	TABLE 7.				0	Normalized EPP cutoffs
+PMC6191713	TABLE 8.				0	Minimum number of helices allowed as a function of helix length
+PMC6409321	Table 1				0	The rules of transformation between bases and One-Hot vectors (Details can be found in Supplementary Materials ).
+PMC6409321	Table 2				0	The rules of transformation between dot-brackets and One-Hot vectors (Details can be found in Supplementary Materials ).
+PMC6409321	Table 3		ipknot;mfold;rnafold	PPV	36	The comparison between DMfold and other methods on 5sRNA and tRNA.
+PMC6409321	Table 4		ipknot;mfold;rnafold	PPV	36	The comparison between DMfold and other methods on tmRNA and RnaseP.
+PMC6540740	Table 1				0	Distribution of RNA types and their number in each dataset.
+PMC6540740	Table 2		mfold;rnafold	sensitivity	15	Comparison of algorithms in 5sRna.
+PMC6540740	Table 3				0	The number of RNAs in each data set before and after the pseudo-knot was removed.
+PMC6540740	Table 4		mfold;rnafold		9	Comparison of three types of RNA based on their prediction accuracy.
+PMC6681470	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC6881452	Table 1	TS0;TS1/TS2/TS3		F1;MCC;PPV;sensitivity	36	Performance of SPOT-RNA on validation and test set after initial training, transfer learning, and direct training.
+PMC6881452	Table 2	TS1/TS2/TS3	centroidfold;contrafold;ipknot;rnafold;rnastructure	F1;MCC;PPV;sensitivity	169	Performance of all the predictors according to base-pair types on the test set TS1.
+PMC6881452	Table 3	TS1/TS2/TS3	centroidfold;contrafold;ipknot;rnafold;rnastructure	F1;MCC;PPV;sensitivity	130	Performance of all the predictors on 40 pseudoknot RNAs in the test set TS1.
+PMC6881452	Table 4	TS1/TS2/TS3	centroidfold;contrafold;ipknot;rnafold;rnastructure	F1;PPV;sensitivity	195	Performance of all the predictors on secondary-structure motifs on the test set TS1.
+PMC7121939.metadata-only	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC7355276	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC7770172	Table 1	ArchiveII?;RNAStralign?			0	The rules of transformation between bases and One-Hot vectors.
+PMC7770172	Table 2	RNAStralign			0	RNAStralign dataset statistics.
+PMC7770172	Table 3	ArchiveII?;RNAStralign?			0	The specific representation of each parameter in the performance metrics.
+PMC7770172	Table 4	ArchiveII?;RNAStralign?	mfold;rnafold;rnastructure	F1;PPV	30	Compare ATTfold and four traditional algorithms on tRNA and 5S_rRNA by using a two-dimensional matrix.
+PMC7770172	Table 5	ArchiveII?;RNAStralign?	mfold;rnafold;rnastructure	F1;PPV	24	Performance of four traditional algorithms in one-dimensional matrix.
+PMC7770172	Table 6	ArchiveII?;RNAStralign?	mfold;rnafold;rnastructure	F1;PPV	30	Compare ATTfold and four traditional algorithms on Telomerase and tmRNA by using a two-dimensional matrix.
+PMC7878809	Table 1	TS0?;bpRNA-new?;ArchiveII?;RNAStralign?		PPV	24	Comparison of the accuracy of the secondary structure prediction between the base model and the use of the thermodynamic-related techniques.
+PMC7878809	Table 2	TS0;bpRNA-new	rnafold	PPV	30	Comparison of the accuracy of secondary structure prediction among MXfold2, SPOT-RNA, TORNADO, ContextFold, and RNAfold.
+PMC7878809	Table 3	TS0?;bpRNA-new?;ArchiveII?;RNAStralign?	contrafold;rnafold	PPV	16	Comparison of the correlation between predicted folding score and the reference free energy.
+PMC8011163	Table 1				20	The generalization ability test of RPRes
+PMC8011163	Table 2				20	The generalization ability test of CROSS
+PMC8011163	Table 3				2	The improvement of RPRes compared with CROSS in the generalization test
+PMC8011163	Table 4				0	Bases and one-hot coding conversion rules
+PMC8190129	Table 1				0	The RNA 2D structure template library (* manually curated templates developed specifically for this project).
+PMC8190129	Table 2				0	Analysing the similarity between the R2DT diagrams and the templates.
+PMC8347524	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC8769711	Table 1				0	Datasets used in our experiments. Each element of the table shows the number of sequences
+PMC8769711	Table 2		contrafold;ipknot;linearpartition;rnafold;vienna		81	A comparison of prediction accuracies ( \documentclass[12pt]{minimal} \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usep
+PMC8769711	Table 3		ipknot;linearpartition		27	A comparison of prediction accuracies ( \documentclass[12pt]{minimal} \usepackage{amsmath} \usepackage{wasysym} \usepackage{amsfonts} \usepackage{amssymb} \usep
+PMC8812003	Table 1	RNAStralign		F1	10	Results for our model trained on different parts of the RNAStrAlign training set (trained on RSA-tr and tested on RSA-vl)
+PMC8812003	Table 2	RNAStralign	contrafold;linearfold;mfold;rnafold;rnastructure	F1;PPV;sensitivity	77	Results on the RNAStrAlign dataset (sequence-wise CV)
+PMC8812003	Table 3	ArchiveII	contrafold;linearfold;mfold;rnafold;rnastructure	F1;PPV;sensitivity	27	Performance on the ArchiveII dataset (sequence-wise CV)
+PMC8812003	Table 4	TS0		F1;PPV;sensitivity	9	Performance on the bpRNA dataset (sequence-wise CV)
+PMC8812003	Table 5	ArchiveII;RNAStralign		F1	20	F1-scores obtained with CNNFold-mix for different RNA families
+PMC8838716	Table 1	TS0		MCC;PPV	54	The performance of 2dRNA on the validation set VL0 and testing set TS0.
+PMC8838716	Table 2	TS0		MCC;PPV	36	Performances of 2dRNA on TS0 (pairing cutoff = 0.5).
+PMC8838716	Table 3	TS0	ipknot;rnafold	MCC;PPV	60	Performances of different methods on TS0 (divided by length interval, pairing cutoff = 0.5).
+PMC8838716	Table 4	TS0?;ArchiveII?;RNAStralign?;TS1/TS2/TS3?		MCC;PPV	22	Prediction of pseudoknot base pairs.
+PMC8838716	Table 5	TS0?;ArchiveII?;RNAStralign?;TS1/TS2/TS3?		MCC;PPV	18	Performance of 2dRNA including non-canonical base pairs.
+PMC8838716	Table 6	TS0		MCC;PPV	30	The performance of the top 5 models on VL0 and TS0.
+PMC8838716	Table 7	TS0?;ArchiveII?;RNAStralign?;TS1/TS2/TS3?			5	The hyperparameters of the top 5 models.
+PMC8838716	Table 8	TS0?;ArchiveII?;RNAStralign?;TS1/TS2/TS3?		MCC;PPV	43	Performance of 2dRNA after transfer learning on the testing set TS1_neat.
+PMC8860580	Table 1.	RNAStralign	rnastructure	PPV;sensitivity	0	Evaluation results of RNA structures with pseudoknots on the RNAStralign test dataset
+PMC8860580	Table 2.	RNAStralign	contrafold;linearfold;mfold;rnafold;rnastructure		7	Inference time on the RNAStralign test set
+PMC8860580	Table 3.	TS0?;bpRNA-new?;ArchiveII?;RNAStralign?;TS1/TS2/TS3?	contrafold;linearfold;rnafold		0	Functionality comparison of different RNA structure prediction web servers
+PMC8917230	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC9364374	Table 1.	ArchiveII			0	Breakdown of RNA families in ArchiveII after filtering
+PMC9364374	Table 2.	bpRNA-new?;ArchiveII?;RNAStralign?	mfold		0	Recent papers that used machine learning for RNA secondary structure prediction
+PMC9364374	Table 3.	bpRNA-new?;ArchiveII?;RNAStralign?	rnastructure		50	Performance of the demonstrative model separated by RNA family
+PMC9364374	Table 4.	bpRNA-new?;ArchiveII?;RNAStralign?	rnastructure		30	Performance of family-fold cross-validation on MXfold2 and UFold
+PMC9364379	Table 1.	TS1/TS2/TS3	rnafold	F1;MCC;PPV;sensitivity	112	Performance of the individual models according to Matthews Correlation Coefficient (MCC), F1-score, precision and sensitivity on the validation set VL1, and two
+PMC9364379	Table 2.	TS1/TS2/TS3		F1;PPV;sensitivity	162	Performance comparison among different predictors on full test sets TS1 (63 RNAs), TS2 (30 RNAs), TS3 (54 RNAs), RNA-Puzzles (12 RNAs), TS80 (10 RNAs) and TS-rf
+PMC9364379	Table 3.	TS1/TS2/TS3	linearpartition;rnafold	F1	90	Performance comparison in terms of mean F1-score for base pairs and non-local [ ( i − j ) ≥ 6 ] non-base pairs with DCA predictors (PLMC, mfDCA, plmDCA and GREM
+PMC9396797	Table 1	RNAStralign?			0	Implementation of constraint rules
+PMC9396797	Table 2	RNAStralign?			0	Sequence length tables for different databases
+PMC9396797	Table 3	RNAStralign?			0	Numeric coding of different bases
+PMC9396797	Table 4	RNAStralign?			0	The composition of the entire data set
+PMC9396797	Table 5	RNAStralign?			0	Classification confusion matrix for dichotomy problems
+PMC9396797	Table 6	RNAStralign?		F1;PPV;sensitivity	21	Comparison of effects of models using different pre-training loss
+PMC9396797	Table 7	RNAStralign?		F1	0	Comparison of confusion matrix value between pre-trained and trained model
+PMC9396797	Table 8	RNAStralign?	contrafold;linearfold;rnafold	F1;PPV;sensitivity	180	Contrast experiments with other models
+PMC9396797	Table 9	RNAStralign?		F1;PPV;sensitivity	58	Table of comparative results to examine transfer learning
+PMC9396797	Table 10	RNAStralign?		F1;PPV;sensitivity	18	Comparative test results of predicting sequence with pseudoknot
+PMC9580944	TABLE 1	bpRNA-new?		F1;MCC	36	Performance of the paired/unpaired prediction: The performances on the validation set of 20,000 sequences of length 70 for all models trained on 80,000 sequence
+PMC9580944	TABLE 2	bpRNA-new?			20	The performances of all combinations of training and validation data sets for the four distributions shown in Figure 2 . The diagonal in red shows the performan
+PMC9580944	TABLE 3	bpRNA-new?	rnafold		59	Predicted structural features for RNAfold (VRNA) and Model 3 (NN) trained on sequences of length 70. The test sets consisted of 2000 sequences each of lengths 7
+PMC9756865	none				0	no table-wrap in the JATS (figures only, or tables supplied as images)
+PMC9839360	Table 1.	ArchiveII?	contrafold;rnastructure;vienna		131	Ranking by Z-score over 24 Chemical Mapping datasets (n=12,711 constructs), 12 Riboswitch datasets (n=7,228 constructs), and averaged over both dataset types.
+PMC9839360	Table 2.	ArchiveII?	contrafold;rnafold;rnastructure;vienna		60	Average Z-score for each external RNA class.
+PMC9938198	Table 1	ArchiveII?;RNAStralign?			0	Data and datasets.
+PMC9938198	Table 2	ArchiveII?;RNAStralign?		F1;MCC;PPV;sensitivity	0	Metrics formulas.
+PMC9938198	Table 3	ArchiveII?;RNAStralign?		MCC;PPV;sensitivity	32	Performance of RNA-par trained with different modes on TS dataset. The best performance was highlighted in bold.
+PMC9938198	Table 4	ArchiveII?;RNAStralign?		MCC	8	Performance of RNA-par on TS’ (see Table 1 ).
+PMC9938198	Table 5	ArchiveII?;RNAStralign?	contrafold;linearfold;mfold;rnafold	F1;MCC	75	Performance comparison among different methods on dataset TS’ (see Table 1 ).
+PMC9938198	Table 6	ArchiveII?;RNAStralign?		MCC	16	The performance of RNA-par models under different length of subsequences on TS dataset. The best performance was highlighted in bold.

@@ -1,0 +1,4 @@
+usage: run_baselines.py [-h] --test TEST --train TRAIN --neighbours NEIGHBOURS
+                        --out OUT --b3-threshold B3_THRESHOLD
+                        [--processes PROCESSES] [--control-seed CONTROL_SEED]
+run_baselines.py: error: the following arguments are required: --b3-threshold

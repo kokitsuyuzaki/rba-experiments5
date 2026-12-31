@@ -30,3 +30,24 @@ D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	RNAErnie	competitor	F1	0.6084	non
 D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	RNA-FM	competitor	F1	0.5874	none		no_anchor	
 D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	RNA-MSM	competitor	F1	0.5305	none		no_anchor	
 D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	RNABERT	competitor	F1	0.5139	none		no_anchor	
+D05_BPfold	BPfold	PMC12216785	Table 1	TS0	1305	BPfold	proposed	F1	0.658	RNAfold	0.508	yes	BPfold Table 1, sequence-wise, bpRNA-TS0 n=1305. The published RNAfold F1 of 0.508 equals our own 0.508013 on the same 1,305 RNAs, so the scoring rule is the exact one and the baseline can be read against this column. Per-sequence values are not published, so the comparison is a difference of means with no paired interval. The ArchiveII half of the same table is not entered: our ArchiveII transfer baseline is built from RNAStrAlign, which is not the training set this paper used, so a baseline inserted there would answer a different question.
+D05_BPfold	BPfold	PMC12216785	Table 1	TS0	1305	SPOT-RNA	competitor	F1	0.625	RNAfold	0.508	yes	
+D05_BPfold	BPfold	PMC12216785	Table 1	TS0	1305	MXfold2	competitor	F1	0.575	RNAfold	0.508	yes	
+D05_BPfold	BPfold	PMC12216785	Table 1	TS0	1305	ContextFold	competitor	F1	0.516	RNAfold	0.508	yes	
+D05_BPfold	BPfold	PMC12216785	Table 1	TS0	1305	CONTRAfold	competitor	F1	0.547	RNAfold	0.508	yes	
+D05_BPfold	BPfold	PMC12216785	Table 1	TS0	1305	EternaFold	competitor	F1	0.539	RNAfold	0.508	yes	
+D05_BPfold	BPfold	PMC12216785	Table 1	TS0	1305	LinearFold	competitor	F1	0.53	RNAfold	0.508	yes	
+D05_BPfold	BPfold	PMC12216785	Table 1	TS0	1305	RNAfold	competitor	F1	0.508	RNAfold	0.508	yes	
+D05_BPfold	BPfold	PMC12216785	Table 1	TS0	1305	SimFold	competitor	F1	0.507	RNAfold	0.508	yes	
+D05_BPfold	BPfold	PMC12216785	Table 1	TS0	1305	RNAstructure	competitor	F1	0.507	RNAfold	0.508	yes	
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	TrioFold	proposed	F1	0.659	RNAfold	0.617	yes	TrioFold Table 1, bpRNA-new. The published RNAfold F1 of 0.617 agrees with our 0.616633 on the same 5,401 RNAs to the three decimals printed, so the rule is the exact one. Per-sequence values are not published, so no paired interval. This is the cross-family benchmark, where structure transfer has no relative to copy from: the baseline reaches 0.0345 and every method in the table, thermodynamic ones included, is far above it. TrioFold's lead is retained in full.
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	TrioFold-lite	competitor	F1	0.655	RNAfold	0.617	yes	
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	CONTRAfold	competitor	F1	0.639	RNAfold	0.617	yes	
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	MXfold2	competitor	F1	0.633	RNAfold	0.617	yes	
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	EternaFold	competitor	F1	0.633	RNAfold	0.617	yes	
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	RNAfold	competitor	F1	0.617	RNAfold	0.617	yes	
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	LinearFold	competitor	F1	0.617	RNAfold	0.617	yes	
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	UFold	competitor	F1	0.608	RNAfold	0.617	yes	
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	SPOT-RNA	competitor	F1	0.603	RNAfold	0.617	yes	
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	Mfold	competitor	F1	0.601	RNAfold	0.617	yes	
+D06_TrioFold	TrioFold	PMC12388828	Table 1	bpRNA-new	5401	ContextFold	competitor	F1	0.58	RNAfold	0.617	yes	
