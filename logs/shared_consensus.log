@@ -1,0 +1,20 @@
+1305 test RNAs with a retrieved template
+  50/485 families
+  100/485 families
+  150/485 families
+  200/485 families
+  250/485 families
+  300/485 families
+  350/485 families
+  400/485 families
+  450/485 families
+
+1305 test RNAs, 1094 with both sides traceable
+correctly transferred pairs: 23,968
+  of which same consensus column pair on both sides: 5,639
+  share of ALL correct transferred pairs:        0.2353
+  share of TRACEABLE correct transferred pairs: 0.2527  (denominator 22,311)
+  cluster bootstrap on all correct pairs: 0.2353 [0.1773, 0.2970]
+
+This is an upper bound: a pair projected on both sides is consistent with a shared origin, not proof of one, because a genuinely conserved pair projects on both sides too.
+wrote results/tables/shared_consensus_pairs_TS0.tsv
