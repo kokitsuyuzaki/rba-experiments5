@@ -1,0 +1,17 @@
+audit_id	claim_id	comparison_id	test_set	train_set	metric	baseline	is_primary_baseline	proposed_method	proposed_published	best_competitor	best_competitor_value	baseline_value	original_margin	audited_margin	margin_reduction	verdict	baseline_beats_best_competitor	paired_n	paired_n_cluster	paired_diff_proposed_minus_baseline	paired_ci_low	paired_ci_high	paired_wins	paired_losses
+A01_MXfold2	C01	A01-T2-seqwise	TS0	TR0	F	B1f_transfer_filtered	True	MXfold2	0.575	SPOT-RNA	0.597	0.7345	-0.022	-0.1595	0.1375	supported_flip	True	1305	680	-0.1597	-0.193	-0.1289	341	908
+A01_MXfold2	C01	A01-T2-seqwise	TS0	TR0	F	B1_transfer	False	MXfold2	0.575	SPOT-RNA	0.597	0.7031	-0.022	-0.1281	0.1061	supported_flip	True	1305	680	-0.1283	-0.1599	-0.0996	392	862
+A01_MXfold2	C01	A01-T2-seqwise	TS0	TR0	F	B3_retrieval_or_fold	False	MXfold2	0.575	SPOT-RNA	0.597	0.7654	-0.022	-0.1904	0.1684	supported_flip	True	1305	680	-0.1906	-0.2244	-0.1582	316	930
+A01_MXfold2	C01	A01-T2-seqwise	TS0	TR0	F	B2_knn3	False	MXfold2	0.575	SPOT-RNA	0.597	0.6854	-0.022	-0.1104	0.0884	supported_flip	True	1305	680	-0.1106	-0.1407	-0.0822	373	859
+A01_MXfold2	C01	A01-T2-seqwise	TS0	TR0	F	B0_RNAfold	False	MXfold2	0.575	SPOT-RNA	0.597	0.508	-0.022	-0.022	0.0	lead_retained	False	1305	680	0.0668	0.0392	0.1003	824	344
+A01_MXfold2	C01	A01-T2-seqwise	TS0	TR0	F	B5a_random_template	False	MXfold2	0.575	SPOT-RNA	0.597	0.0134	-0.022	-0.022	0.0	lead_retained	False	1305	680	0.5614	0.513	0.6168	1173	9
+A01_MXfold2	C01	A01-T2-seqwise	TS0	TR0	F	B5b_length_matched	False	MXfold2	0.575	SPOT-RNA	0.597	0.0493	-0.022	-0.022	0.0	lead_retained	False	1305	680	0.5256	0.4869	0.5652	1149	32
+A01_MXfold2	C01	A01-T2-seqwise	TS0	TR0	F	B5c_shuffled_label	False	MXfold2	0.575	SPOT-RNA	0.597	0.0173	-0.022	-0.022	0.0	lead_retained	False	1305	680	0.5575	0.5122	0.6076	1172	5
+A01_MXfold2	C02	A01-T2-famwise	bpRNAnew	TR0	F	B1f_transfer_filtered	True	MXfold2	0.632	TORNADO	0.62	0.0345	0.012	0.012	0.0	lead_retained	False	5401	5368	0.5977	0.5901	0.6054	5058	53
+A01_MXfold2	C02	A01-T2-famwise	bpRNAnew	TR0	F	B1_transfer	False	MXfold2	0.632	TORNADO	0.62	0.0288	0.012	0.012	0.0	lead_retained	False	5401	5368	0.6034	0.5958	0.6109	5070	41
+A01_MXfold2	C02	A01-T2-famwise	bpRNAnew	TR0	F	B3_retrieval_or_fold	False	MXfold2	0.632	TORNADO	0.62	0.6034	0.012	0.012	0.0	lead_retained	False	5401	5368	0.0288	0.0229	0.0348	2800	2237
+A01_MXfold2	C02	A01-T2-famwise	bpRNAnew	TR0	F	B2_knn3	False	MXfold2	0.632	TORNADO	0.62	0.011	0.012	0.012	0.0	lead_retained	False	5401	5368	0.6212	0.6137	0.6287	5071	19
+A01_MXfold2	C02	A01-T2-famwise	bpRNAnew	TR0	F	B0_RNAfold	False	MXfold2	0.632	TORNADO	0.62	0.6166	0.012	0.012	0.0	lead_retained	False	5401	5368	0.0156	0.0102	0.021	2751	2279
+A01_MXfold2	C02	A01-T2-famwise	bpRNAnew	TR0	F	B5a_random_template	False	MXfold2	0.632	TORNADO	0.62	0.0129	0.012	0.012	0.0	lead_retained	False	5401	5368	0.6194	0.6117	0.6268	5074	23
+A01_MXfold2	C02	A01-T2-famwise	bpRNAnew	TR0	F	B5b_length_matched	False	MXfold2	0.632	TORNADO	0.62	0.0154	0.012	0.012	0.0	lead_retained	False	5401	5368	0.6168	0.6093	0.6242	5069	26
+A01_MXfold2	C02	A01-T2-famwise	bpRNAnew	TR0	F	B5c_shuffled_label	False	MXfold2	0.632	TORNADO	0.62	0.0147	0.012	0.012	0.0	lead_retained	False	5401	5368	0.6175	0.6099	0.6249	5063	32

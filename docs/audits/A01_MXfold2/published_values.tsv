@@ -1,0 +1,11 @@
+audit_id	claim_id	comparison_id	table	test_set	train_set	method	role	metric	value	decimals	trained_on_train_set	per_seq_available	source
+A01_MXfold2	C01	A01-T2-seqwise	Table 2	TS0	TR0	MXfold2	proposed	F	0.575	3	yes	yes	published+rerun
+A01_MXfold2	C01	A01-T2-seqwise	Table 2	TS0	TR0	SPOT-RNA	competitor	F	0.597	3	transfer_learning	no	published
+A01_MXfold2	C01	A01-T2-seqwise	Table 2	TS0	TR0	TORNADO	competitor	F	0.561	3	yes	no	published
+A01_MXfold2	C01	A01-T2-seqwise	Table 2	TS0	TR0	ContextFold	competitor	F	0.575	3	yes	no	published
+A01_MXfold2	C01	A01-T2-seqwise	Table 2	TS0	TR0	RNAfold	competitor	F	0.508	3	no	yes	published+rerun
+A01_MXfold2	C02	A01-T2-famwise	Table 2	bpRNAnew	TR0	MXfold2	proposed	F	0.632	3	yes	yes	published+rerun
+A01_MXfold2	C02	A01-T2-famwise	Table 2	bpRNAnew	TR0	SPOT-RNA	competitor	F	0.596	3	transfer_learning	no	published
+A01_MXfold2	C02	A01-T2-famwise	Table 2	bpRNAnew	TR0	TORNADO	competitor	F	0.620	3	yes	no	published
+A01_MXfold2	C02	A01-T2-famwise	Table 2	bpRNAnew	TR0	ContextFold	competitor	F	0.554	3	yes	no	published
+A01_MXfold2	C02	A01-T2-famwise	Table 2	bpRNAnew	TR0	RNAfold	competitor	F	0.617	3	no	yes	published+rerun

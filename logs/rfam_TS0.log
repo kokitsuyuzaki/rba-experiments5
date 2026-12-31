@@ -1,0 +1,3 @@
+cmscan: 1305 sequences of TS0 against Rfam.cm
+TS0: 1210/1305 assigned a family at the gathering threshold
+wrote results/tables/rfam/rfam_TS0.tsv

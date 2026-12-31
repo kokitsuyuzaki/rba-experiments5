@@ -1,0 +1,27 @@
+audit_id	comparison_id	test_set	train_set	method	kind	metric	published	reconstructed	reproduction_delta	source
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	MXfold2	proposed	F	0.575	0.5748	-0.0002	published+rerun
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	SPOT-RNA	competitor	F	0.597			published
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	TORNADO	competitor	F	0.561			published
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	ContextFold	competitor	F	0.575			published
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	RNAfold	competitor	F	0.508	0.5080	+0.0000	published+rerun
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	B1f_transfer_filtered	added_baseline	F		0.7345		this work
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	B1_transfer	added_baseline	F		0.7031		this work
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	B3_retrieval_or_fold	added_baseline	F		0.7654		this work
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	B2_knn3	added_baseline	F		0.6854		this work
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	B0_RNAfold	added_baseline	F		0.5080		this work
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	B5a_random_template	added_baseline	F		0.0134		this work
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	B5b_length_matched	added_baseline	F		0.0493		this work
+A01_MXfold2	A01-T2-seqwise	TS0	TR0	B5c_shuffled_label	added_baseline	F		0.0173		this work
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	MXfold2	proposed	F	0.632	0.6323	+0.0003	published+rerun
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	SPOT-RNA	competitor	F	0.596			published
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	TORNADO	competitor	F	0.620			published
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	ContextFold	competitor	F	0.554			published
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	RNAfold	competitor	F	0.617	0.6166	-0.0004	published+rerun
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B1f_transfer_filtered	added_baseline	F		0.0345		this work
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B1_transfer	added_baseline	F		0.0288		this work
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B3_retrieval_or_fold	added_baseline	F		0.6034		this work
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B2_knn3	added_baseline	F		0.0110		this work
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B0_RNAfold	added_baseline	F		0.6166		this work
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B5a_random_template	added_baseline	F		0.0129		this work
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B5b_length_matched	added_baseline	F		0.0154		this work
+A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B5c_shuffled_label	added_baseline	F		0.0147		this work

@@ -1,0 +1,2 @@
+bpRNAnew: 5401 sequences -> 5368 clusters at identity >= 0.8 (largest 4, singletons 5338)
+wrote results/tables/clusters_bpRNAnew.tsv

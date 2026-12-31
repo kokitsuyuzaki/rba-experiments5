@@ -1,0 +1,138 @@
+audit_id: A01_MXfold2
+paper:
+  title: "RNA secondary structure prediction using deep learning with thermodynamic integration"
+  authors: "Sato K, Akiyama M, Sakakibara Y"
+  year: 2021
+  journal: "Nature Communications"
+  doi: "10.1038/s41467-021-21194-4"
+  pmcid: PMC7878809
+  fulltext: "$RBA5_DATA_ROOT/literature/fulltext/PMC7878809.xml"
+proposed_method: MXfold2
+version_audited: "0.1.1 (release of 2021-01-10)"
+
+availability:
+  code: "https://github.com/mxfold/mxfold2/"
+  data: "10.5281/zenodo.4430150 and the v0.1.1 GitHub release assets"
+  weights: "models-0.1.1.tar.gz of the v0.1.1 release: TR0-canonicals.pth, TrainSetA.pth, RNAStrAlign600-train.pth"
+  weights_note: >
+    The weights used here are the evaluation weights shipped with v0.1.1, the
+    release that accompanies the paper, not the default weights of the current
+    pip package. Reproduction is reported against those weights only.
+reproducibility_tier: A
+tier_evidence: >
+  Training data, validation data, test data, the released evaluation weights
+  and the authors' own scoring script are all public, and inference with the
+  v0.1.1 weights reproduces Table 2 to three decimals, so the audited rows are
+  re-derived rather than copied.
+
+scoring:
+  rule: exact
+  aggregation: macro
+  undefined_handling: "zero (the authors' accuracy() returns 0 when a denominator is 0)"
+  source: "mxfold2/compbpseq.py and mxfold2/utils/avg-res.py of release v0.1.1"
+  replica: "src/rba5/compat.py, cross-checked in tests/test_compat.py"
+  discrepancy: >
+    The Methods section prints SEN = TP/(TP+TN); the released code computes
+    TP/(TP+FN). The code is what produced the tables, so the code is followed.
+  pseudoknots: >
+    Excluded upstream: the authors removed pseudoknotted structures from the
+    Rivas sub-datasets, and the bpRNA sets are the "canonicals" variants.
+
+datasets:
+  - id: D01
+    name: TR0
+    role: training
+    n: 10814
+    note: "bpRNA-1m (Rfam 12.2) subset, sequence-wise split of Singh et al. (SPOT-RNA)"
+  - id: D02
+    name: VL0
+    role: validation
+    n: 1300
+  - id: D03
+    name: TS0
+    role: test
+    n: 1305
+    note: "sequence-wise split: same families as TR0"
+  - id: D04
+    name: bpRNAnew
+    role: test
+    n: 5401
+    note: >
+      families added to Rfam between 12.2 and 14.2, CD-HIT-EST at 80%,
+      sequences longer than 500 nt discarded; family-wise by construction
+
+claims:
+  - id: C01
+    table: "Table 2, sequence-wise CV column"
+    type: A
+    scope: restricted
+    quote: >
+      "We observe that MXfold2 performs slightly worse in sequence-wise
+      cross-validation relative to SPOT-RNA, but the difference is not
+      significant (p = 0.31, one-sided Wilcoxon signed-rank test)."
+    reading: >
+      No superiority is claimed on TS0. The claim is one of parity with
+      SPOT-RNA. Any comparator that beats both by a wide margin does not
+      falsify this sentence, but it does bear on what the benchmark measures.
+  - id: C02
+    table: "Table 2, family-wise CV column"
+    type: C
+    scope: restricted
+    quote: >
+      "On the other hand, in terms of family-wise cross-validation, MXfold2 is
+      significantly more accurate than SPOT-RNA (p < 0.001)."
+    reading: >
+      Superiority on bpRNA-new is claimed against SPOT-RNA specifically, not
+      against RNAfold, whose published F of 0.617 sits 0.015 below MXfold2's
+      0.632 without any significance statement.
+  - id: C03
+    table: "Figure 3 / Supplementary Tables 2-4, TestSetB"
+    type: E
+    scope: restricted
+    quote: >
+      "In contrast, we do not observe heavy overfitting, as occurred with
+      ContextFold, with MXfold2 (F = 0.601), which is also significantly more
+      accurate than the other methods, including MXfold (F = 0.581),
+      CONTRAfold (F = 0.573 at gamma = 4.0), and TORNADO (F = 0.552 at
+      gamma = 4.0) (p < 0.001)."
+    reading: "Robustness claim on a structurally dissimilar test set."
+  - id: C04
+    table: "Supplementary Table 5"
+    type: C
+    scope: restricted
+    quote: >
+      "We observe that E2Efold almost completely failed to predict secondary
+      structures for unseen families (F = 0.0361), whereas MXfold2 accurately
+      predicted their secondary structures (F = 0.628)."
+    reading: "Superiority over E2Efold on unseen families."
+
+published_table_2:
+  columns: [PPV, SEN, F]
+  rounding: 3
+  sequence_wise_TS0:
+    MXfold2: [0.520, 0.682, 0.575]
+    SPOT-RNA: [0.652, 0.578, 0.597]
+    TORNADO: [0.554, 0.609, 0.561]
+    ContextFold: [0.583, 0.595, 0.575]
+    RNAfold: [0.446, 0.631, 0.508]
+  family_wise_bpRNAnew:
+    MXfold2: [0.585, 0.710, 0.632]
+    SPOT-RNA: [0.599, 0.619, 0.596]
+    TORNADO: [0.636, 0.638, 0.620]
+    ContextFold: [0.595, 0.539, 0.554]
+    RNAfold: [0.552, 0.720, 0.617]
+  footnotes:
+    - "a: sequence-wise cross-validation (CV) with the TS0 dataset."
+    - "b: family-wise CV with the bpRNA-new dataset."
+    - "c: all trainable methods were trained with the TR0 dataset."
+    - >
+      SPOT-RNA is marked c but the text states it "used the pre-trained model
+      trained on the TR0 dataset and an additional dataset for transfer
+      learning", so its row is not trained on TR0 alone.
+
+information_overlap_declared:
+  training_to_test_sequence: "L2/L3 measured; see results/tables/neighbours/"
+  pretraining: "none (MXfold2 is trained from scratch on TR0)"
+  augmentation: "none"
+  pseudo_labels: "none"
+  transfer_learning: "SPOT-RNA's row only, via PDB-based sets (noted, not audited here)"
