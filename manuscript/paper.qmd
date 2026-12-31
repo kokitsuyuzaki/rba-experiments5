@@ -999,7 +999,21 @@ so the runs in hand do not separate removing relatives from removing data at
 this threshold. What can be said is bounded differently and is still worth
 saying: at 70% identity the drop is dominated by the loss of data, and any
 relative-specific component is small enough that three control runs cannot see
-it. Removing whole families does something larger and something instructive. There
+it.
+
+![**What removing the relatives costs, and where that question stops being
+answerable.** (a) Each condition's relative-removal arm against its matched
+random control, with the full training set as the dashed line. At the family
+level the control lands *below* the arm it controls for, which is not a result
+about removal but the design failing: the control removes 67.7% of the same
+relatives. (b) The drop split into the cost of having less data and the cost
+of losing the relatives, where that split exists. The family condition removes
+63% of the training set, so no same-sized control can isolate the second term,
+and its total drop is shown undivided rather than split into a difference
+between two arms that barely
+differ.](../results/figures/figure5_removal.pdf){#fig-removal width=100%}
+
+Removing whole families does something larger and something instructive. There
 6,776 of 10,814 training RNAs go and the total drop is 0.064, five times the
 drop at 70% identity. But the contrast that would attribute it cannot be
 computed, and the reason is arithmetic rather than noise. When the removal set
@@ -1010,7 +1024,7 @@ The control arm is removing nearly the same relatives as the arm it is meant
 to control for, so the difference between them is not the cost of losing
 relatives, and no number of seeds would make it so.
 
-The runs show the symptom as well as the arithmetic predicts it: the two
+@fig-removal shows both. The runs show the symptom as well as the arithmetic predicts it: the two
 controls, which remove the same count and neither of which targets relatives,
 land 0.055 apart --- against a total drop of 0.064. Controls that are not
 interchangeable are not controls. We therefore report the total drop at the

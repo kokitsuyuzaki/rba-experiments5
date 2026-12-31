@@ -33,7 +33,7 @@ import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "src"))
 
-from rba5.viz import SERIES, INK, INK_SECONDARY, panel_letter, use_style  # noqa: E402
+from rba5.viz import GRID, SERIES, INK, INK_SECONDARY, panel_letter, use_style  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location(
     "train_mxfold2_variants",
@@ -122,6 +122,15 @@ def main() -> None:
     if not rows:
         sys.exit("no condition has both arms")
     t = pd.DataFrame(rows)
+    # A condition whose removal set is most of the training data cannot have
+    # its drop decomposed: a same-sized control removes most of the relatives
+    # too, so the "cost of losing relatives" bar would be the difference
+    # between two arms that barely differ.  At E6 that difference comes out
+    # negative, which drawn as a bar reads as "losing relatives helped".  Such
+    # conditions show their total drop and say why there is nothing else.
+    N_TRAIN = 10814
+    t["identified"] = t.n_removed / N_TRAIN < 0.50
+
     out = pathlib.Path(args.plot_data)
     out.parent.mkdir(parents=True, exist_ok=True)
     t.to_csv(out, sep="\t", index=False)
@@ -148,10 +157,26 @@ def main() -> None:
     panel_letter(ax1, "a")
 
     w = 0.38
-    ax2.bar([i - w / 2 for i in x], t.cost_of_less_data, w,
+    ident = t.identified.values
+    ax2.bar([i - w / 2 for i, k in zip(x, ident) if k],
+            t.cost_of_less_data[ident], w,
             color=SERIES["blue"], label="cost of having less data")
-    ax2.bar([i + w / 2 for i in x], t.cost_of_losing_relatives, w,
+    ax2.bar([i + w / 2 for i, k in zip(x, ident) if k],
+            t.cost_of_losing_relatives[ident], w,
             color=SERIES["orange"], label="cost of losing the relatives")
+    # Unidentified conditions: the total drop, undivided, in neutral grey.
+    for i, k in zip(x, ident):
+        if k:
+            continue
+        ax2.bar([i], [t.total_drop.values[i]], w * 2, color=GRID,
+                edgecolor=INK_SECONDARY, lw=0.9, zorder=2,
+                label="total drop; not separable" if i == list(x)[-1] or
+                not any(ident[i + 1:]) else None)
+        ax2.annotate("the control removes\nmost of the relatives too,\nso this "
+                     "cannot be split",
+                     (i, t.total_drop.values[i]), xytext=(0, -46),
+                     textcoords="offset points", ha="center", va="top",
+                     fontsize=7, color=INK_SECONDARY)
     ax2.axhline(0, color=INK, lw=0.8)
     ax2.set_xticks(list(x))
     ax2.set_xticklabels(t.label, rotation=18, ha="right")
