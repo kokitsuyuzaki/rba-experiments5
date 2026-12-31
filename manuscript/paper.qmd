@@ -554,6 +554,54 @@ These are set operations on exact base-pair coordinates, and agreement
 between two predictions is not evidence that a model retrieves internally;
 we draw no such conclusion.
 
+## What no baseline found {#sec-unique}
+
+Asking which pairs a model contributes over structure transfer is too kind,
+because some of what transfer misses a thermodynamic fold would have found
+anyway. The demanding question removes both baselines at once: of the reference
+pairs that neither 1-NN structure transfer nor RNAfold produced, how many does
+the model recover? We asked it of all three methods symmetrically, so that none
+is privileged by the arithmetic, and counted the pairs each one uniquely
+introduced that were wrong alongside the ones it uniquely got right.
+
+| test set | method | unique recovery | unique precision | share of all reference pairs |
+|---|---|---|---|---|
+| TS0 | MXfold2 | 0.162 [0.134, 0.186] | 0.095 [0.077, 0.112] | 0.023 [0.019, 0.028] |
+| | 1-NN transfer | 0.554 [0.510, 0.595] | 0.562 [0.520, 0.600] | 0.150 [0.133, 0.168] |
+| | RNAfold | 0.121 [0.099, 0.145] | 0.041 [0.032, 0.052] | 0.017 [0.013, 0.021] |
+| bpRNA-new | MXfold2 | 0.216 [0.198, 0.235] | 0.230 [0.205, 0.257] | 0.061 [0.051, 0.071] |
+| | 1-NN transfer | 0.011 [0.008, 0.016] | 0.006 [0.004, 0.009] | 0.003 [0.002, 0.004] |
+| | RNAfold | 0.264 [0.236, 0.295] | 0.215 [0.191, 0.242] | 0.079 [0.070, 0.090] |
+
+On TS0, 5,128 of 35,573 reference pairs were found by neither baseline, and
+MXfold2 recovers 830 of them, 16.2%. Its precision on pairs it alone proposes
+is 0.095: of 8,780 such pairs, 7,950 are wrong. Measured this way its genuinely
+independent contribution to TS0 is 2.3% of the reference pairs, against
+transfer's 15.0%.
+
+On bpRNA-new the ordering inverts. Transfer contributes essentially nothing it
+alone gets right --- 321 pairs, a unique recovery of 0.011 and a precision of
+0.006, with 50,253 of the 50,574 pairs it alone proposes wrong --- while
+MXfold2 recovers 7,756 of the 35,979 pairs both baselines missed at a precision
+of 0.230. That is the behaviour of a model doing real work on unfamiliar RNA,
+and it is the same model whose unique contribution on TS0 was small.
+
+The result we did not expect is in the same rows: on bpRNA-new, **RNAfold's
+unique contribution is as large as MXfold2's and arguably larger** --- 0.264
+[0.236, 0.295] recovery at 0.215 precision, 7.9% of reference pairs against
+MXfold2's 6.1%, with intervals that barely overlap. Where neither training
+relatives nor the model help, forty-year-old thermodynamics still finds pairs,
+and it finds a somewhat different set.
+
+Two cautions on reading this. Unique contribution is a deliberately harsh
+statistic: a method is given no credit for a correct pair that a baseline also
+found, so a method whose predictions largely agree with the baselines will
+score low however accurate it is overall. It answers "what would be lost if
+this method were dropped and the baselines kept", not "how good is this
+method". And agreement between predictions is not evidence about mechanism:
+that MXfold2's output overlaps transfer's does not show the model retrieving or
+memorising anything, only that two methods often produce the same pair.
+
 ## Where UFold's cross-family improvement comes from {#sec-augmentation}
 
 UFold reports that data augmentation improved its performance on previously
