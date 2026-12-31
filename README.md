@@ -14,6 +14,37 @@ The question is not which method is best on a fresh dataset. It is how much of
 each paper's reported advantage survives once the benchmark contains the
 cheapest thing a benchmark ought to contain.
 
+## Where it stands
+
+Seven papers investigated; the baseline could be inserted under the original
+conditions in five of them, over ten evaluation tables. It is not ten papers,
+and the comparison conditions were not loosened to make it ten — every table
+that could not be entered is in `docs/blockers.md` with the reason.
+
+The results point both ways, and both are reported.
+
+- On **bpRNA TS0** the baseline reaches 0.734 and passes every method in
+  sincFold's, UFold's and BPfold's tables. Against sincFold, the one table
+  where per-sequence values were published and a paired test is possible, the
+  margin is +0.103 [+0.076, +0.132] over 586 family clusters.
+- On **bpRNA-new**, the cross-family set, the same baseline collapses to 0.035
+  and every method in TrioFold's table is far above it. BPfold keeps its
+  ArchiveII lead too. A trained model does something a copy cannot.
+- **Copying a random relative** scores 0.637 on the TS0 RNAs that have one,
+  beating RNAfold and tying MXfold2 — so much of the score is family
+  membership rather than retrieval. Picking the *nearest* relative adds
+  +0.171 [+0.137, +0.202] where there is a choice to make.
+- About **a quarter** of the baseline's correct pairs can be traced to a single
+  Rfam consensus column shared by template and test RNA. That figure errs in
+  both directions and is not a bound either way.
+
+Two scripts check the work rather than produce it:
+`scripts/audit/check_manuscript_numbers.py` ties every figure in the
+manuscripts to the file it came from and holds the English and Japanese
+together, and `scripts/ablation/verify_removal_arms.py` confirms the ablation's
+arms differ as their definitions say, without importing the code that built
+them.
+
 - `docs/analysis_plan.md` — conditions, scoring rules, claim-audit decision
   rules and primary endpoints, fixed before the results
 - `docs/novelty_assessment.md` — what the existing critiques already did
