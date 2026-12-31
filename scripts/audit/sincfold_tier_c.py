@@ -231,9 +231,12 @@ def main() -> None:
         sub = {i: scores[i] for i in common_all}
         summary.append({
             "method": method, "n": len(scores),
-            "mean_f1": round(statistics.fmean(scores.values()), 6),
+            # Nine decimals, not six: the reproduction claim in the manuscript
+            # is that their value and ours agree to that precision, and a
+            # six-decimal table cannot support it.
+            "mean_f1": round(statistics.fmean(scores.values()), 9),
             "n_common": len(common_all),
-            "mean_f1_common": round(statistics.fmean(sub.values()), 6),
+            "mean_f1_common": round(statistics.fmean(sub.values()), 9),
             "source": "ours" if method.startswith("ours:") else "published",
         })
     with (outdir / "table_with_baseline.tsv").open("w", newline="") as fh:
