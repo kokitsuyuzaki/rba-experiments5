@@ -39,6 +39,8 @@ _tmv = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_tmv)
 parse_variant = _tmv.parse_variant
 
+N_TRAIN = 10814  # TR0, the full training set every arm is cut from
+
 ORDER = ["E3_id80", "E4_id70", "E5_id60", "E6_family", "E7b_family_or_clan", "E7_clan"]
 
 
@@ -103,6 +105,24 @@ def main() -> None:
             row["gap_exceeds_control_sd"] = abs(f_c2 - f_b) > sd_c2
         else:
             row["gap_exceeds_control_sd"] = ""
+
+        # Identification comes before precision.  When B removes most of the
+        # training set, a same-sized control removes most of the relatives
+        # too, and C2 - B stops being the cost of losing relatives: the two
+        # arms differ in too little.  More seeds tighten an estimate of the
+        # wrong quantity, so the row says so rather than printing a number
+        # that invites the comparison.
+        n_rm = built.get(cond, {}).get("n_removed", "")
+        share = float(n_rm) / N_TRAIN if n_rm not in ("", None) else None
+        row["removed_share_of_training"] = round(share, 4) if share else ""
+        row["estimand_identified"] = "" if share is None else (
+            "yes" if share < 0.50 else "no: B removes most of the training set")
+        # A second, independent symptom: the two controls should agree, since
+        # both remove the same number without targeting relatives.
+        if c1 and c2 and abs(f_c1 - f_c2) > abs(f_a - f_b) / 2:
+            row["controls_disagree"] = round(f_c1 - f_c2, 6)
+        else:
+            row["controls_disagree"] = ""
         rows.append(row)
 
     out = pathlib.Path(args.out)
@@ -130,6 +150,15 @@ def main() -> None:
             print(f"    relative removal  C2 - B = {r['relative_removal_C2_minus_B']:+.6f}")
         if r["sensitivity_C1_minus_B"] != "":
             print(f"    sensitivity       C1 - B = {r['sensitivity_C1_minus_B']:+.6f}")
+        if r["estimand_identified"].startswith("no"):
+            print(f"    the removal set is {float(r['removed_share_of_training']):.0%} "
+                  f"of the training data, so a same-sized control removes most "
+                  f"of the relatives too: C2 - B is not the cost of losing "
+                  f"relatives here, and more seeds would not make it so")
+        if r["controls_disagree"] != "":
+            print(f"    the two controls disagree by {abs(r['controls_disagree']):.4f}, "
+                  f"against a total drop of {r['total_drop_A_minus_B']:+.4f}: "
+                  f"they are not interchangeable, which is itself the symptom")
         if r["gap_exceeds_control_sd"] is False:
             print("    the control arm's own spread is at least as large as this "
                   "gap: not resolved by the runs in hand")
