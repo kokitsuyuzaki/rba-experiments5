@@ -688,6 +688,37 @@ depend on any of this is the parentage: the model was trained on mutated
 copies of half the test set it is evaluated on, so its cross-family result is
 a statement about transduction over bpRNA-new.
 
+### Being an augmentation parent does not help UFold
+
+The augmentation route raises an obvious suspicion, so we tested it directly.
+Splitting bpRNA-new by whether a test RNA is the parent of a training sequence
+--- 2,721 are, 2,680 are not --- UFold scores **0.595 on the parents and 0.621
+on the non-parents**. The suspicion predicts the opposite sign.
+
+The small gap is a property of the sequences rather than of UFold, as every
+method shows it: CONTRAfold 0.626 against 0.652, RNAfold 0.604 against 0.629,
+retrieval-or-fold 0.593 against 0.615. Parents are marginally longer on average
+(111.3 nt against 108.7) and the two halves are not family-matched, 427 clusters
+against 355, so we do not read the gap itself as meaning anything.
+
+This is a negative result and we report it as one. It does not show that the
+augmentation was harmless in general, and it admits two readings we cannot
+separate with what is published: either deriving training sequences from these
+test RNAs conferred no measurable advantage on them, or the checkpoint that
+reproduces the paper's numbers was not the one trained with that augmentation.
+The distributed files establish that the synthetic sequences exist and name
+their parents; they do not establish which checkpoint consumed them, and we
+decline to infer training from the presence of a file.
+
+What the same split does show cleanly is about the teacher. UFold's own text
+says the synthetic structures were labelled by CONTRAfold, so CONTRAfold is the
+teacher of the student being evaluated. On bpRNA-new the student does not beat
+the teacher, in either half: **-0.031 [-0.044, -0.018]** on the parents and
+**-0.031 [-0.048, -0.017]** on the non-parents, both supported over 427 and 355
+Rfam clusters. A method trained in part on CONTRAfold's output scores below
+CONTRAfold on the test set the paper presents as its unseen-family evidence.
+
+
 # Discussion
 
 The result we would defend most strongly is the narrow one. A benchmark's
