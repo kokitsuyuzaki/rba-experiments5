@@ -261,7 +261,7 @@ What that is, and is not, matters. It is not a reversal of the paper's claim,
 because the paper did not claim this table's lead: calling it one would be
 counting an overturned assertion the authors never made. We therefore record
 it as the baseline passing the proposed method in a comparison the proposed
-method did not lead, and the tally of retained leads in @tbl-audit has as its
+method did not lead, and the tally of retained leads in Table 3 has as its
 denominator only those comparisons a paper actually led.
 
 The fact that does concern the table as a whole is separate and stronger: at
@@ -575,6 +575,17 @@ that contains zero, and unrestricted retrieval lands in the right family for
 a relative, so constraining the search to relatives changes neither the
 template nor the score.
 
+![**What the family gives, and what the search adds.** (a) Copying the
+structure of a same-family training RNA, by how that RNA is picked. F4, a
+member chosen at random, is exact rather than sampled: every same-family
+candidate was transferred, so it is a population mean. The two trained methods
+are reference lines, not a further way of picking a template. (b) The gain from
+picking the nearest member rather than a random one, against how many
+same-family RNAs the training set offers. The 87 test RNAs whose family has one
+training member are marked but not scored, since with one candidate the two
+conditions are the same number by construction. Bars are 95% family cluster
+bootstrap intervals.](../results/figures/figure4_within_family.pdf){#fig-family width=100%}
+
 F4 is computed exactly rather than sampled. Every same-family candidate was
 transferred and scored --- 135,492 transfers in all --- so the expected F1 of
 drawing a family member uniformly at random is the mean of the complete set and
@@ -589,7 +600,7 @@ family, at 0.476 mean identity, reaches 0.501 and ties RNAfold, -0.008 [-0.074,
 +0.063]. On the part of this benchmark where the family is represented in
 training, naming the family is worth about as much as a trained model.
 
-Two refinements matter for reading F4. For 87 of these 1,119 RNAs the family
+@fig-family shows both halves of this. Two refinements matter for reading F4. For 87 of these 1,119 RNAs the family
 has exactly one training member, so there is no choice to make and F1 and F4
 are the same number by construction, 0.828 --- averaging them in pulls F4
 towards F1 and understates what retrieval adds. On the 1,032 RNAs where a

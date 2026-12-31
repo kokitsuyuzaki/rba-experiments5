@@ -1,0 +1,14 @@
+panel	condition	n	mean_f1	band	benefit	ci_low	ci_high
+A	the nearest member of the family	1119	0.794444				
+A	a member chosen at random	1119	0.636999				
+A	the median-ranked member	1119	0.622912				
+A	the most distant member	1119	0.500725				
+A	nothing from the family at all	1119	0.183888				
+A	MXfold2 (reference line)		0.582				
+A	RNAfold (reference line)		0.508				
+B	nearest - random	87		1	no_choice_exists		
+B	nearest - random	134		2–3	0.057985	0.031112	0.085568
+B	nearest - random	221		4–9	0.080213	0.05983	0.100165
+B	nearest - random	197		10–29	0.169338	0.134243	0.204353
+B	nearest - random	210		30–99	0.199513	0.158501	0.241568
+B	nearest - random	270		100+	0.279357	0.221188	0.30636
