@@ -9,3 +9,13 @@ A01_MXfold2	C02	A01-T2-famwise	Table 2	bpRNAnew	TR0	SPOT-RNA	competitor	F	0.596	
 A01_MXfold2	C02	A01-T2-famwise	Table 2	bpRNAnew	TR0	TORNADO	competitor	F	0.620	3	yes	no	published
 A01_MXfold2	C02	A01-T2-famwise	Table 2	bpRNAnew	TR0	ContextFold	competitor	F	0.554	3	yes	no	published
 A01_MXfold2	C02	A01-T2-famwise	Table 2	bpRNAnew	TR0	RNAfold	competitor	F	0.617	3	no	yes	published+rerun
+A01_MXfold2	C05	A01-F3-TestSetA	Figure 3 / Supplementary Tables 2-4	TestSetA	TrainSetA	MXfold2	proposed	F	0.761	3	yes	yes	published+rerun
+A01_MXfold2	C05	A01-F3-TestSetA	Figure 3 / Supplementary Tables 2-4	TestSetA	TrainSetA	ContextFold	competitor	F	0.759	3	yes	no	published
+A01_MXfold2	C05	A01-F3-TestSetA	Figure 3 / Supplementary Tables 2-4	TestSetA	TrainSetA	TORNADO	competitor	F	0.746	3	yes	no	published
+A01_MXfold2	C05	A01-F3-TestSetA	Figure 3 / Supplementary Tables 2-4	TestSetA	TrainSetA	MXfold	competitor	F	0.739	3	yes	no	published
+A01_MXfold2	C05	A01-F3-TestSetA	Figure 3 / Supplementary Tables 2-4	TestSetA	TrainSetA	CONTRAfold	competitor	F	0.719	3	yes	no	published
+A01_MXfold2	C03	A01-F3-TestSetB	Figure 3 / Supplementary Tables 2-4	TestSetB	TrainSetA	MXfold2	proposed	F	0.601	3	yes	yes	published+rerun
+A01_MXfold2	C03	A01-F3-TestSetB	Figure 3 / Supplementary Tables 2-4	TestSetB	TrainSetA	MXfold	competitor	F	0.581	3	yes	no	published
+A01_MXfold2	C03	A01-F3-TestSetB	Figure 3 / Supplementary Tables 2-4	TestSetB	TrainSetA	CONTRAfold	competitor	F	0.573	3	yes	no	published
+A01_MXfold2	C03	A01-F3-TestSetB	Figure 3 / Supplementary Tables 2-4	TestSetB	TrainSetA	TORNADO	competitor	F	0.552	3	yes	no	published
+A01_MXfold2	C03	A01-F3-TestSetB	Figure 3 / Supplementary Tables 2-4	TestSetB	TrainSetA	ContextFold	competitor	F	0.502	3	yes	no	published

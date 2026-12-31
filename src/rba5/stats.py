@@ -52,6 +52,54 @@ def cluster_bootstrap_ci(
     return point, float(lo), float(hi)
 
 
+def cluster_bootstrap_ratio(
+    numerator: Sequence[float],
+    denominator: Sequence[float],
+    clusters: Sequence[str],
+    *,
+    n_boot: int = 10000,
+    alpha: float = 0.05,
+    seed: int = 20261231,
+) -> tuple[float, float, float]:
+    """(point estimate, lower, upper) for a ratio of sums, resampling clusters.
+
+    For a quantity like the recovery rate -- of the reference base pairs that
+    structure transfer missed, the share the model found -- the right estimate
+    pools over pairs rather than averaging per-sequence rates, because a
+    sequence where transfer missed two pairs should not weigh as much as one
+    where it missed two hundred.  Per-sequence numerators and denominators go
+    in; the bootstrap resamples whole clusters and re-forms the ratio inside
+    each replicate, so the interval carries the dependence between sequences of
+    one family.
+
+    A replicate whose denominator comes out zero is dropped rather than counted
+    as zero; if every replicate is empty, the result is NA.
+    """
+    num = np.asarray(numerator, dtype=float)
+    den = np.asarray(denominator, dtype=float)
+    if num.shape != den.shape:
+        raise ValueError("numerator and denominator must have the same length")
+    ok = ~(np.isnan(num) | np.isnan(den))
+    num, den, cl = num[ok], den[ok], np.asarray(clusters)[ok]
+    if den.sum() == 0:
+        return float("nan"), float("nan"), float("nan")
+    point = float(num.sum() / den.sum())
+    _uniq, inverse = np.unique(cl, return_inverse=True)
+    n_cl = int(inverse.max()) + 1
+    nsum = np.bincount(inverse, weights=num, minlength=n_cl)
+    dsum = np.bincount(inverse, weights=den, minlength=n_cl)
+    rng = np.random.default_rng(seed)
+    pick = rng.integers(0, n_cl, size=(n_boot, n_cl))
+    dd = dsum[pick].sum(axis=1)
+    nn = nsum[pick].sum(axis=1)
+    keep = dd > 0
+    if not keep.any():
+        return point, float("nan"), float("nan")
+    boots = nn[keep] / dd[keep]
+    lo, hi = np.quantile(boots, [alpha / 2, 1 - alpha / 2])
+    return point, float(lo), float(hi)
+
+
 def paired_difference(
     a: Mapping[str, float],
     b: Mapping[str, float],

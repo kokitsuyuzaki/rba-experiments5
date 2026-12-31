@@ -1,1 +1,3 @@
 cmscan: 5401 sequences of bpRNAnew against Rfam.cm
+bpRNAnew: 5301/5401 assigned a family at the gathering threshold
+wrote results/tables/rfam/rfam_bpRNAnew.tsv

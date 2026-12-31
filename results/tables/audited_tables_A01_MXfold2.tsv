@@ -25,3 +25,29 @@ A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B0_RNAfold	added_baseline	F		0.6166		thi
 A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B5a_random_template	added_baseline	F		0.0129		this work
 A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B5b_length_matched	added_baseline	F		0.0154		this work
 A01_MXfold2	A01-T2-famwise	bpRNAnew	TR0	B5c_shuffled_label	added_baseline	F		0.0147		this work
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	MXfold2	proposed	F	0.761	0.7609	-0.0001	published+rerun
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	ContextFold	competitor	F	0.759			published
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	TORNADO	competitor	F	0.746			published
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	MXfold	competitor	F	0.739			published
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	CONTRAfold	competitor	F	0.719			published
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	B1f_transfer_filtered	added_baseline	F		0.7044		this work
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	B1_transfer	added_baseline	F		0.6725		this work
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	B3_retrieval_or_fold	added_baseline	F		0.7454		this work
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	B2_knn3	added_baseline	F		0.6807		this work
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	B0_RNAfold	added_baseline	F		0.6418		this work
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	B5a_random_template	added_baseline	F		0.0653		this work
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	B5b_length_matched	added_baseline	F		0.2470		this work
+A01_MXfold2	A01-F3-TestSetA	TestSetA	TrainSetA	B5c_shuffled_label	added_baseline	F		0.0670		this work
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	MXfold2	proposed	F	0.601	0.6005	-0.0005	published+rerun
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	MXfold	competitor	F	0.581			published
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	CONTRAfold	competitor	F	0.573			published
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	TORNADO	competitor	F	0.552			published
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	ContextFold	competitor	F	0.502			published
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	B1f_transfer_filtered	added_baseline	F		0.4999		this work
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	B1_transfer	added_baseline	F		0.4858		this work
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	B3_retrieval_or_fold	added_baseline	F		0.5596		this work
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	B2_knn3	added_baseline	F		0.2167		this work
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	B0_RNAfold	added_baseline	F		0.5404		this work
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	B5a_random_template	added_baseline	F		0.0159		this work
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	B5b_length_matched	added_baseline	F		0.0242		this work
+A01_MXfold2	A01-F3-TestSetB	TestSetB	TrainSetA	B5c_shuffled_label	added_baseline	F		0.0260		this work
