@@ -719,6 +719,45 @@ Rfam clusters. A method trained in part on CONTRAfold's output scores below
 CONTRAfold on the test set the paper presents as its unseen-family evidence.
 
 
+## Three more tables, audited from their published values {#sec-tierd}
+
+Rerunning a paper needs released weights, a released split and runnable
+evaluation code, and most papers supply at most two of the three. Tier D asks a
+narrower question of the rest: what does a published comparison table say once
+read carefully, and can our baseline be put into it at all?
+
+The obstacle is that "F1 on TS0" is not one number. Papers differ on whether an
+undefined score counts as zero, whether pairs are pooled or averaged per
+sequence, and whether a shift tolerance applies. Comparing across rules would
+manufacture differences that are differences of arithmetic. We therefore anchor
+each table on RNAfold, which appears in nearly all of them, is deterministic,
+and is never retrained, so its published value fingerprints the scoring rule.
+On TS0 our measured RNAfold is 0.5080; MXfold2's paper prints 0.508 and
+sincFold's 0.508, while ERNIE-RNA's prints 0.492.
+
+| paper | table | test set | proposed | over published leader | over best classical | our baseline |
+|---|---|---|---|---|---|---|
+| sincFold | 1 | TS0 | 0.631 | +0.010 (REDfold) | +0.084 (LinearPartition-C) | **0.734** |
+| ERNIE-RNA | 1 | TS0 | 0.748 | +0.047 (RiNALMo) | +0.226 (CONTRAfold) | not comparable |
+| ERNIE-RNA | 2 | bpRNA-new | 0.646 | +0.007 (Eternafold) | +0.007 | not comparable |
+
+sincFold's table passes the anchor exactly, so the transfer baseline goes in,
+and at 0.734 it is above every row of it. ERNIE-RNA's two tables fail the
+anchor, so nothing of ours is inserted --- even though its TS0 is verifiably the
+same 1,305 sequences, which the paper states in its own words. Dataset identity
+and scoring identity are separate questions and we keep them separate. Its
+bpRNA-new is a different set as well, 5,388 sequences against our 5,401, and we
+have not identified where the thirteen go.
+
+What the tables show about themselves needs no agreement with us, and in one
+case it is the more striking number: on the cross-family set, the best
+ERNIE-RNA variant leads Eternafold by 0.007 and CONTRAfold by 0.010. Those are
+margins over methods from 2006 and 2016, reported without intervals, on 5,388
+sequences. We attach no interval either --- Tier D is excluded from paired
+testing by the plan --- and that is precisely the point: a 0.007 margin with no
+interval on either side is not evidence that one method is better than the
+other.
+
 # Discussion
 
 The result we would defend most strongly is the narrow one. A benchmark's
@@ -744,15 +783,16 @@ the family-wise split, MXfold2, is also the paper whose family-wise claim
 survives our audit untouched. The problem is a comparator everyone omitted,
 not a rule anyone broke.
 
-Four limitations bound what we claim. We grade each audit on a five-level
-reproducibility scale defined in @sec-methods, where Tier A means the
-authors' own weights and evaluation code reproduce their published numbers
-and Tier C means part of the setup had to be substituted.
+Four limitations bound what we claim. We grade each audit on the five-level
+reproducibility scale defined in @sec-methods, where Tier B means we reran the
+authors' released weights through their own evaluation code. Both audits here
+are Tier B.
 
 First, UFold's own training split is not released, so its overlap figures use
 the RNAStrAlign split distributed with MXfold2 as a stand-in; both derive from
-the same database, but the exact held-out sets differ, and we grade that
-audit Tier C accordingly. The direction of the substitution's effect is not
+the same database, but the exact held-out sets differ. That is recorded as a
+substitution rather than as a tier: the audit itself remains Tier B, since we
+ran the released checkpoint. The direction of the substitution's effect is not
 obvious: our stand-in contains no 23S family, which costs the baseline its two 23S
 sequences outright, while it may also contain sequences
 UFold held out, which would help it. The exposure stratification of
@@ -760,9 +800,11 @@ UFold held out, which would help it. The exposure stratification of
 the 170 verbatim-and-identical sequences are exposed under any plausible
 version of UFold's split --- they are in ArchiveII and in RNAStrAlign, and
 their reference annotations agree.
-Second, we audit one paper at Tier A in full and a second at Tier C; the
-counts below are small and we report the number of papers and the number of
-independent datasets separately rather than pooling them. Third, the
+Second, only two papers are audited per sequence, both at Tier B, with three
+further published tables audited at Tier D (@sec-tierd); the counts are small
+and we report the number of papers and the number of independent datasets
+separately rather than pooling them, and separately again by tier, since a
+Tier D comparison carries no paired interval. Third, the
 retraining experiments that would separate the cost of removing relatives
 from the cost of having less data are set up but not yet run
 (@sec-unfinished). Fourth, structure transfer is not a method anyone should
@@ -882,12 +924,20 @@ independence.
 
 ## Reproducibility tiers
 
-A: original weights and data released, published numbers reproduced. B:
-rerunnable, published numbers not exactly reproduced. C: evaluation
-rerunnable but some input substituted. D: published values transcribed only.
-E: insufficient information. Tier D comparisons are excluded from paired
-statistical tests and Tier E from quantitative rank comparisons. MXfold2 is
-Tier A; UFold is Tier C, because its training split is not released.
+The tiers describe what we did, not how well the paper documents itself. A:
+retrained from scratch under the original conditions. B: reran inference with
+the authors' released weights. C: rescored released per-sequence predictions.
+D: compared published aggregates only. E: literature audit alone. Tier D
+comparisons are excluded from paired statistical tests and Tier E from
+quantitative rank comparisons; Tier D is not excluded from descriptive
+quantitative comparison, which is what @sec-tierd reports.
+
+**Both reconstructions here are Tier B.** We downloaded MXfold2's and UFold's
+released weights and reran their own evaluation code; we did not retrain either
+from scratch, so neither is Tier A. An earlier version of this manuscript
+called MXfold2 Tier A and UFold Tier C, conflating what the authors released
+with what we ran. The retraining in @sec-unfinished is Tier A work, but it is our
+own ablation rather than a reproduction of a published number.
 
 ## Independent checking {#sec-checking}
 
