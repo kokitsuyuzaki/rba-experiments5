@@ -62,13 +62,14 @@ def _one(job):
     return qid, [(h.template_id, h.identity, h.score, h.template_length) for h in hits]
 
 
-def best(cands, allowed, cap=None, rng=None):
+def best(cands, allowed, qlen, cap=None, rng=None):
+    """Nearest allowed template under the project's one tie-break rule."""
     pool = [c for c in cands if c[0] in allowed]
     if cap is not None and len(pool) > cap:
         pool = rng.sample(pool, cap)
     if not pool:
         return None
-    return max(pool, key=lambda c: (c[1], c[2], -abs(c[3])))
+    return min(pool, key=lambda c: nnsearch.rank_key(c, qlen))
 
 
 def main() -> None:
@@ -107,7 +108,7 @@ def main() -> None:
                     "n_candidates": len(allowed), "length": test[qid].length,
                     "n_ref_pairs": len(ref),
                 }
-                hit = best(cands, allowed)
+                hit = best(cands, allowed, test[qid].length)
                 if hit is None:
                     rows.append({**row, "identity": "", "f1": "", "n_pred": "",
                                  "identity_capped": "", "f1_capped": ""})
@@ -117,7 +118,7 @@ def main() -> None:
                            n_pred=len(pred), template_id=hit[0])
                 # Size-controlled repeat: same database, pool cut to `cap`.
                 rng = random.Random(f"{qid}|{tdb}")
-                hc = best(cands, allowed, cap=cap, rng=rng)
+                hc = best(cands, allowed, test[qid].length, cap=cap, rng=rng)
                 if hc is None:
                     row.update(identity_capped="", f1_capped="")
                 else:

@@ -54,6 +54,51 @@ class Hit:
     rank: int = 0
 
 
+#: A candidate is ``(template_id, identity, score, template_length)`` -- the
+#: shape both :func:`search_one` and the analysis scripts carry.
+Candidate = tuple[str, float, float, int]
+
+
+def rank_key(cand: Candidate, query_length: int) -> tuple:
+    """Sort key putting the best template first (ascending order).
+
+    The rule, fixed in ``docs/analysis_plan.md`` §2 and the single definition
+    used everywhere in this project:
+
+    1. highest identity,
+    2. then highest alignment score,
+    3. then the length *closest to the query's*,
+    4. then the lexicographically smallest template id.
+
+    Step 3 is a distance from ``query_length``, not a property of the template.
+    Three analysis scripts used to write ``-abs(template_length)``, which --
+    lengths being positive -- silently ranked by "shortest template anywhere"
+    and dropped step 4 altogether, so ties fell to whatever order the candidate
+    list happened to be in (amendment A-11).  Keep this the only copy.
+    """
+    tid, identity, score, tlen = cand[0], cand[1], cand[2], cand[3]
+    return (-identity, -score, abs(tlen - query_length), tid)
+
+
+def distance_key(cand: Candidate, query_length: int) -> tuple:
+    """Sort key putting the most *distant* template first, mirroring steps 1-3.
+
+    Step 4 is deliberately not mirrored: the template id still ascends, so that
+    "nearest" and "most distant" break their remaining ties the same way and
+    neither depends on the order candidates arrive in.
+    """
+    tid, identity, score, tlen = cand[0], cand[1], cand[2], cand[3]
+    return (identity, score, -abs(tlen - query_length), tid)
+
+
+def pick(cands, query_length: int, *, worst: bool = False):
+    """The nearest (or most distant) candidate id, or ``None`` if there are none."""
+    if not cands:
+        return None
+    key = distance_key if worst else rank_key
+    return min(cands, key=lambda c: key(c, query_length))[0]
+
+
 def _measure(qa: str, ta: str) -> tuple[int, int, int, int]:
     """(identical columns, columns, identical in core, core columns)."""
     n_match = sum(1 for a, b in zip(qa, ta) if a == b and a in "ACGU")
@@ -101,7 +146,8 @@ def search_one(
                 template_length=len(t),
             )
         )
-    hits.sort(key=lambda h: (-h.identity, -h.score, abs(h.template_length - qlen), h.template_id))
+    hits.sort(key=lambda h: rank_key(
+        (h.template_id, h.identity, h.score, h.template_length), qlen))
     return [dataclasses.replace(h, rank=i + 1) for i, h in enumerate(hits[:top_k])]
 
 

@@ -116,7 +116,7 @@ def main() -> None:
                     continue
                 rng = random.Random(f"{qid}|{fam}|{d}")
                 capped = rng.sample(pool, cap) if len(pool) > cap else pool
-                best = max(capped, key=lambda c: (c[1], c[2], -abs(c[3])))
+                best = min(capped, key=lambda c: nnsearch.rank_key(c, test[qid].length))
                 pred, _ = transfer.transfer_pairs(test[qid].seq, train[best[0]])
                 rows.append({
                     "rna_id": qid, "rfam_acc": fam, "test_db": source_db(qid),
