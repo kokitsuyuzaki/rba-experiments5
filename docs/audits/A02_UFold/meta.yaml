@@ -158,3 +158,19 @@ rerun:
     No published bpRNA-new value appears in the main text; Supplementary Table
     S8 is not in the PMC record, so this number is reported as our measurement
     and not compared with a published one.
+
+checkpoints:
+  # The drive ships two checkpoints for the non-PDB sets.  ufold_test.py
+  # selects ufold_train.pt for them; ufold_predict.py uses the other.
+  ufold_train.pt:        {archiveII393: 0.9104, TS0: 0.6540, bpRNAnew: 0.6079}
+  ufold_train_alldata.pt: {archiveII393: 0.9023, TS0: 0.7756, bpRNAnew: 0.7310}
+  published:             {archiveII393: 0.91,   TS0: 0.654}
+  chosen: ufold_train.pt
+  reason: >
+    It is the released test script's own default for these sets and it
+    reproduces both published rows.  The alldata checkpoint scores 0.7756 on
+    TS0, 0.12 above the published held-out value, while scoring lower on
+    ArchiveII; a model does not gain that much on a held-out set from more
+    unrelated data, so the reading consistent with its name and behaviour is
+    that TS0 was in its training.  The split lists are not released, so this
+    cannot be checked directly, and the manuscript says so.

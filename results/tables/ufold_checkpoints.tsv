@@ -1,0 +1,4 @@
+checkpoint	archiveII393	TS0	bpRNAnew	note
+ufold_train.pt	0.9104	0.654	0.6079	default of the released ufold_test.py for these sets; reproduces both published rows
+ufold_train_alldata.pt	0.9023	0.7756	0.731	used by ufold_predict.py; TS0 exceeds the published held-out value by 0.12
+published	0.91	0.654		UFold main text; no bpRNA-new value is printed

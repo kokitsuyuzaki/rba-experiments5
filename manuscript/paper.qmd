@@ -438,29 +438,42 @@ reference structures never did. The honest reading is that UFold's
 cross-family result measures transduction over bpRNA-new rather than
 induction to families never seen in any form.
 
-A natural follow-up is whether the student reaches its teacher, and here the
-answer depends on a choice the released repository does not settle. UFold
-ships two checkpoints. With `ufold_train.pt`, which reproduces both published
-rows exactly (ArchiveII 0.9104 against 0.91, TS0 0.6540 against 0.654), UFold
-scores 0.6079 on bpRNA-new --- below CONTRAfold's 0.6388 by 0.031
-[0.019, 0.043] and below plain RNAfold's 0.6166 by 0.009 [0.007, 0.010].
-With `ufold_train_alldata.pt` it scores 0.7310, comfortably above both,
-though that checkpoint gives 0.9023 on ArchiveII rather than the published
-0.91. The paper states that the model "is trained only once based on all the
-training data for the three testing experiments", which argues for the second
-checkpoint; the reproduction of the published ArchiveII and TS0 rows argues
-for the first. There is no published bpRNA-new value to adjudicate between
-them.
+A natural follow-up is whether the student reaches its teacher. UFold ships
+two checkpoints for the non-PDB benchmarks, and which one is used matters a
+great deal:
 
-We therefore report both and claim neither. The comparison with CONTRAfold is
-not robust to the checkpoint choice, and we withdraw it as a finding. What
-does not depend on the checkpoint is the parentage: whichever weights are
-used, the model was trained on mutated copies of half the test set it is
-evaluated on, and the cross-family claim is a claim about transduction over
-bpRNA-new. Under both checkpoints UFold is far ahead of 1-NN structure
-transfer here (by 0.573 [0.535, 0.615] with the first), which is the
-baseline this paper is about: on a genuinely cross-family set, copying has
-nothing to offer and the model does.
+| checkpoint | ArchiveII (393) | TS0 | bpRNA-new |
+|:--|--:|--:|--:|
+| `ufold_train.pt` | 0.9104 | 0.6540 | 0.6079 |
+| `ufold_train_alldata.pt` | 0.9023 | 0.7756 | 0.7310 |
+| published | 0.91 | 0.654 | --- |
+
+: Scores of UFold's two released checkpoints under its own evaluation script. {tbl-colwidths="[34,22,22,22]"}
+
+The first is what the released `ufold_test.py` selects for these sets and it
+reproduces both published rows. The second is what `ufold_predict.py` uses,
+and on TS0 it scores 0.776 --- 0.12 above the value the paper reports for
+that held-out set, while scoring *lower* on ArchiveII. A model does not gain
+0.12 on a held-out set by training on more unrelated data; the natural
+reading of its name and its behaviour is that the second checkpoint was
+trained on everything, TS0 included, which is appropriate for predicting on
+new sequences and not for reproducing a held-out benchmark. We therefore use
+`ufold_train.pt` throughout, and report the other here so the choice is
+visible.
+
+Under that checkpoint, UFold scores 0.6079 on bpRNA-new --- below
+CONTRAfold's 0.6388 by 0.031 [0.019, 0.043] and below plain RNAfold's 0.6166
+by 0.009 [0.007, 0.010] --- while being far ahead of 1-NN structure transfer,
+by 0.573 [0.535, 0.615], since a cross-family set is where copying has
+nothing to offer. We cannot check the second checkpoint's training list,
+because the splits are not released, so we rest this on the checkpoint that
+reproduces the paper and flag the dependence.
+
+Whether the augmentation improved UFold relative to its own unaugmented self
+is a separate question, and one no released checkpoint answers. What does not
+depend on any of this is the parentage: the model was trained on mutated
+copies of half the test set it is evaluated on, so its cross-family result is
+a statement about transduction over bpRNA-new.
 
 # Discussion
 

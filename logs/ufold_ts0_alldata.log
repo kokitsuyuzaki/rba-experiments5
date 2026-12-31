@@ -5,19 +5,22 @@ Loading test file:  TS0
   contact_net.load_state_dict(torch.load(MODEL_SAVED,map_location='cuda:0'))
 Max seq length  600
 ==========Start Loading==========
-Traceback (most recent call last):
-  File "/data/rba5/vendor/UFold-main/ufold_test.py", line 357, in <module>
-    main()
-  File "/data/rba5/vendor/UFold-main/ufold_test.py", line 338, in main
-    contact_net.load_state_dict(torch.load(MODEL_SAVED,map_location='cuda:0'))
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/serialization.py", line 1319, in load
-    with _open_file_like(f, "rb") as opened_file:
-         ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/serialization.py", line 659, in _open_file_like
-    return _open_file(name_or_buffer, mode)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/serialization.py", line 640, in __init__
-    super().__init__(open(name, mode))
-                     ^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'ufold_train_alldata.pt'
+==========Finish Loading==========
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+Batch number:  0
+Batch number:  1000
+RBA5: wrote per-sequence scores to /data/rba5/rerun/ufold/TS0_alldata.tsv
+Average testing F1 score with pure post-processing:  0.77558947
+Average testing precision with pure post-processing:  0.69582886
+Average testing recall with pure post-processing:  0.9072208
