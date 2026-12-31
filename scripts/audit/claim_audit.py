@@ -35,7 +35,8 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "src"))
 
-from rba5.stats import classify_flip, margins, paired_difference, tie_within_rounding  # noqa: E402
+from rba5.stats import (audit_comparison, margins, paired_difference,
+                        tie_within_rounding)  # noqa: E402
 
 BASELINES = ["B1f_transfer_filtered", "B1_transfer", "B3_retrieval_or_fold",
              "B2_knn3", "B0_RNAfold", "B5a_random_template", "B5b_length_matched",
@@ -169,7 +170,14 @@ def main() -> None:
                 "best_competitor": best_name, "best_competitor_value": best_value,
                 "baseline_value": round(mean, 6),
                 **{k: round(v, 4) for k, v in m.items()},
-                "verdict": classify_flip(proposed, best_value, mean, decimals=decimals, supported=supported),
+                # Whether the proposed method led its own table is recorded
+                # separately from whether the baseline passed it: a method that
+                # sat third was not claiming the lead, and a baseline passing it
+                # overturns nothing the paper asserted.
+                **{k: v for k, v in audit_comparison(
+                    proposed, competitors, mean,
+                    decimals=decimals, supported=supported,
+                ).items() if k not in ("original_margin", "audited_margin", "margin_reduction")},
                 "baseline_beats_best_competitor": mean > best_value
                     and not tie_within_rounding(mean, best_value, decimals),
                 "paired_n": paired.get("n", ""), "paired_n_cluster": paired.get("n_cluster", ""),

@@ -238,8 +238,10 @@ against 0.632. TestSetA: 0.7609 against 0.761. TestSetB: 0.6005 against
 reconstruction is exact, so the differences below are differences of
 comparison, not of implementation.
 
-Of MXfold2's four comparisons, three keep their lead once 1-NN structure
-transfer is admitted and one does not. Throughout, a lead is **retained**
+MXfold2 led three of its four comparisons outright; on the fourth, TS0
+sequence-wise, it was second-equal behind SPOT-RNA. All three of the leads it
+held are kept once 1-NN structure transfer is admitted, and the baseline
+passes it only in the comparison it did not lead. Throughout, a lead is **retained**
 when the proposed method's point estimate stays ahead, a flip is
 **supported** when a baseline overtakes it and the paired interval excludes
 zero, and **unsupported** when a baseline overtakes it but the interval does
@@ -247,14 +249,28 @@ not. A retained lead whose own interval contains zero is flagged in the text:
 the verdict names the direction of the point estimate, and the interval, not
 the verdict, is what says whether two methods can be told apart.
 
-**Sequence-wise on TS0, the lead is lost.** MXfold2's published 0.575 is
-below the baseline's 0.734. The paired difference, bootstrapped over 680 Rfam
-family clusters, is −0.1597 with a 95% interval of [−0.1930, −0.1289]; against
-B3 it is −0.1906 [−0.2244, −0.1582]. This is a supported reversal, not a
-rounding artifact. It does not make MXfold2's own written claim false: the
-paper compared itself to a named set of methods and did not claim to beat a
-retrieval baseline. It does mean that the sequence-wise column of that table
-measures something a copy does better.
+**Sequence-wise on TS0, the baseline passes MXfold2 --- but MXfold2 was not
+leading that table.** Its published 0.575 sits below SPOT-RNA's 0.597 and
+level with ContextFold's 0.575, so it was second-equal of five before any
+baseline was added, and third after. The baseline's 0.734 is above it: the
+paired difference, bootstrapped over 680 Rfam family clusters, is −0.1597
+[−0.1930, −0.1289], and against B3 −0.1906 [−0.2244, −0.1582]. Both intervals
+exclude zero, so the gap is real and not a rounding artifact.
+
+What that is, and is not, matters. It is not a reversal of the paper's claim,
+because the paper did not claim this table's lead: calling it one would be
+counting an overturned assertion the authors never made. We therefore record
+it as the baseline passing the proposed method in a comparison the proposed
+method did not lead, and the tally of retained leads in @tbl-audit has as its
+denominator only those comparisons a paper actually led.
+
+The fact that does concern the table as a whole is separate and stronger: at
+0.734 the baseline is above every method printed in that column, SPOT-RNA's
+0.597 included. We cannot attach a paired interval to that one, because the
+competitors' per-sequence values were never published --- so it is a
+comparison of two published means, and we do not claim statistical support for
+it. What can be said without qualification is that the sequence-wise column of
+that table measures something a copy does better than anything in it.
 
 **Family-wise on bpRNA-new, the lead holds against everything.** MXfold2
 beats the transfer baseline by 0.598 [0.562, 0.636] and beats retrieval-or-fold
@@ -767,9 +783,10 @@ We make no multiplicity adjustment and do not treat the intervals as a family
 of hypothesis tests. Each interval answers a question that a specific
 published table poses, and the audit's conclusion for each comparison is read
 off that comparison alone; we are not selecting a winner from a pool. Readers
-who prefer a corrected reading should note that the two reversals we call
-supported (MXfold2 and UFold on TS0, at −0.160 and −0.081 against baselines
-of 0.734) are far enough from zero to survive any reasonable correction,
+who prefer a corrected reading should note that the two cases where a baseline
+passed the proposed method with support (MXfold2 and UFold on TS0, at −0.160
+and −0.081 against baselines of 0.734 --- though only UFold was leading its own
+table) are far enough from zero to survive any reasonable correction,
 while the marginal cases --- TestSetB's +0.101 [−0.014, +0.255] and
 ArchiveII's −0.015 [−0.049, +0.016] --- are already reported as
 indistinguishable from zero without one.

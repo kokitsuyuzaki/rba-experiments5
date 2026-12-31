@@ -178,3 +178,82 @@ def margins(proposed: float, best_competitor: float, baseline: float) -> dict[st
         "audited_margin": audited,
         "margin_reduction": original - audited,
     }
+
+
+def audit_comparison(
+    proposed: float,
+    competitors: "Mapping[str, float]",
+    baseline: float,
+    *,
+    decimals: int = 3,
+    supported: bool | None = None,
+    supported_vs_leader: bool | None = None,
+) -> dict:
+    """Audit one published comparison once a new baseline is inserted.
+
+    ``classify_flip`` answers only "did the baseline beat the proposed method",
+    which conflates two different situations.  A paper whose method already sat
+    third in its own table was not claiming to lead it, so a baseline passing
+    that method overturns nothing; the same arithmetic in a table the method did
+    lead is a real reversal.  MXfold2 on TS0 is the first case -- 0.575 against
+    SPOT-RNA's 0.597 -- and must not be counted as the second.
+
+    Each fact is therefore reported separately rather than folded into one
+    label.  ``supported`` is the paired verdict for baseline vs proposed, and
+    ``supported_vs_leader`` for baseline vs the published leader, which is
+    usually unavailable because competitors rarely publish per-sequence values;
+    None there means no statistical claim is made about the leader.
+    """
+    vals = {k: v for k, v in competitors.items() if not math.isnan(v)}
+    if math.isnan(proposed) or math.isnan(baseline) or not vals:
+        return {"verdict": "not_assessable", "proposed_was_top": None}
+
+    leader = max(vals, key=lambda k: vals[k])
+    leader_value = vals[leader]
+    # "Top" includes a tie at the published precision: a table printed to three
+    # decimals cannot distinguish 0.5751 from 0.5754.
+    proposed_was_top = proposed > leader_value or tie_within_rounding(
+        proposed, leader_value, decimals
+    )
+    best_published = max(leader_value, proposed)
+
+    beats_proposed = baseline > proposed and not tie_within_rounding(baseline, proposed, decimals)
+    beats_leader = baseline > best_published and not tie_within_rounding(
+        baseline, best_published, decimals
+    )
+
+    ranked_before = sorted([*vals.values(), proposed], reverse=True)
+    rank_before = ranked_before.index(proposed) + 1
+    ranked_after = sorted([*vals.values(), proposed, baseline], reverse=True)
+    rank_after = ranked_after.index(proposed) + 1
+
+    if not beats_proposed:
+        verdict = "tie_within_rounding" if tie_within_rounding(
+            baseline, proposed, decimals
+        ) else "lead_retained"
+    elif not proposed_was_top:
+        # The baseline passed the proposed method, but the proposed method was
+        # not the table's leader, so the paper's own claim is untouched by it.
+        verdict = ("baseline_beats_proposed_not_leader_supported" if supported
+                   else "baseline_beats_proposed_not_leader")
+    elif supported is True:
+        verdict = "supported_flip"
+    elif supported is False:
+        verdict = "numeric_flip_unsupported"
+    else:
+        verdict = "numeric_flip"
+
+    m = margins(proposed, leader_value, baseline)
+    return {
+        "verdict": verdict,
+        "published_leader": leader,
+        "published_leader_value": leader_value,
+        "proposed_was_top": proposed_was_top,
+        "baseline_beats_proposed": beats_proposed,
+        "baseline_beats_published_leader": beats_leader,
+        "baseline_vs_leader_supported": supported_vs_leader,
+        "proposed_rank_before": rank_before,
+        "proposed_rank_after": rank_after,
+        "rank_changed": rank_after != rank_before,
+        **m,
+    }

@@ -2,8 +2,8 @@
 
 | 比較 | ベースライン | 提案手法 | 最良競合 | ベースライン | original margin | audited margin | 対応のある差と 95% CI | クラスタ数 | 判定 |
 |:--|:--|--:|--:|--:|--:|--:|:--|--:|:--|
-| MXfold2 T2 seq-wise, TS0 | 1-NN transfer | 0.575 | 0.597 | 0.734 | -0.022 | -0.160 | -0.160 [-0.193, -0.129] | 680 | 支持された逆転 |
-| MXfold2 T2 seq-wise, TS0 | retrieval or fold | 0.575 | 0.597 | 0.765 | -0.022 | -0.190 | -0.191 [-0.224, -0.158] | 680 | 支持された逆転 |
+| MXfold2 T2 seq-wise, TS0 | 1-NN transfer | 0.575 | 0.597 | 0.734 | -0.022 | -0.160 | -0.160 [-0.193, -0.129] | 680 | baseline beats proposed not leader supported |
+| MXfold2 T2 seq-wise, TS0 | retrieval or fold | 0.575 | 0.597 | 0.765 | -0.022 | -0.190 | -0.191 [-0.224, -0.158] | 680 | baseline beats proposed not leader supported |
 | MXfold2 T2 family-wise, bpRNA-new | 1-NN transfer | 0.632 | 0.620 | 0.035 | +0.012 | +0.012 | +0.598 [+0.562, +0.636] | 593 | 優位を保持 |
 | MXfold2 T2 family-wise, bpRNA-new | retrieval or fold | 0.632 | 0.620 | 0.603 | +0.012 | +0.012 | +0.029 [+0.016, +0.042] | 593 | 優位を保持 |
 | MXfold2 F3 TestSetA | 1-NN transfer | 0.761 | 0.759 | 0.704 | +0.002 | +0.002 | +0.057 [+0.012, +0.107] | 286 | 優位を保持 |
