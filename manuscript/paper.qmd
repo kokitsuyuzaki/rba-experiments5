@@ -885,7 +885,7 @@ Rfam clusters. A method trained in part on CONTRAfold's output scores below
 CONTRAfold on the test set the paper presents as its unseen-family evidence.
 
 
-## Three more tables, audited from their published values {#sec-tierd}
+## Six more tables, audited from their published values {#sec-tierd}
 
 Rerunning a paper needs released weights, a released split and runnable
 evaluation code, and most papers supply at most two of the three. Tier D asks a
@@ -904,11 +904,31 @@ sincFold's 0.508, while ERNIE-RNA's prints 0.492.
 | paper | table | test set | proposed | over published leader | over best classical | our baseline |
 |---|---|---|---|---|---|---|
 | sincFold | 1 | TS0 | 0.631 | +0.010 (REDfold) | +0.084 (LinearPartition-C) | **0.734** |
+| BPfold | 1 | TS0 | 0.658 | +0.033 (SPOT-RNA) | +0.111 (CONTRAfold) | **0.734** |
+| BPfold | 1 | ArchiveII | 0.820 | +0.002 (ContextFold) | +0.214 (LinearFold) | 0.817 |
+| TrioFold | 1 | bpRNA-new | 0.659 | +0.004 (TrioFold-lite) | +0.020 (CONTRAfold) | 0.035 |
 | ERNIE-RNA | 1 | TS0 | 0.748 | +0.047 (RiNALMo) | +0.226 (CONTRAfold) | not comparable |
 | ERNIE-RNA | 2 | bpRNA-new | 0.646 | +0.007 (Eternafold) | +0.007 | not comparable |
 
-sincFold's table passes the anchor exactly, so the transfer baseline goes in,
-and at 0.734 it is above every row of it. ERNIE-RNA's two tables fail the
+Three of the six pass the anchor and take the baseline. sincFold's passes
+exactly, and at 0.734 the baseline is above every row of it.
+
+BPfold's two columns come from one paper and point opposite ways, which is the
+most useful thing in this table. On TS0 its anchor is 0.508 against our
+0.508013 and the baseline passes everything printed. On ArchiveII its anchor is
+0.577 against our 0.5772 on the same 3,966 RNAs, and BPfold's 0.820 stays above
+the baseline's 0.817, as does ContextFold's 0.818. The ArchiveII baseline was
+recomputed for this comparison with its templates drawn from TR0, the training
+set that paper used, rather than reusing our RNAStrAlign-pooled ArchiveII
+baseline, which would have answered a different question. The lead is retained,
+by 0.0035, with no per-sequence values on the other side and so no interval to
+say whether a margin that size is real: retained, not a tie, and not a flip.
+
+TrioFold's table is the clearest case of a lead holding. bpRNA-new is the
+cross-family benchmark, where there is by construction no relative to copy
+from; the baseline falls to 0.035 and every method in the table, the
+thermodynamic ones included, is far above it. We report that with the same
+weight as a reversal. ERNIE-RNA's two tables fail the
 anchor, so nothing of ours is inserted --- even though its TS0 is verifiably the
 same 1,305 sequences, which the paper states in its own words. Dataset identity
 and scoring identity are separate questions and we keep them separate. Its
