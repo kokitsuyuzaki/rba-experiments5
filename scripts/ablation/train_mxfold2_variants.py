@@ -216,9 +216,18 @@ def main() -> None:
     built = {r["condition"]: r for r in csv.DictReader((vdir / "variants.tsv").open(), delimiter="\t")}
     variants = sorted(p for p in vdir.glob("*.lst"))
     if args.only:
+        # Honour the order --only was given in, rather than the glob's
+        # alphabetical one.  C2 is the primary control and C1 the sensitivity
+        # check, so an alphabetical queue runs them in the wrong order and a
+        # batch cut short leaves the primary comparison unmade.
+        rank = {o: i for i, o in enumerate(args.only)}
         variants = [p for p in variants
                     if any(p.stem == o or p.stem.startswith(o + "_")
                            for o in args.only)]
+        variants = sorted(
+            variants,
+            key=lambda p: min((i for o, i in rank.items() if o in p.stem),
+                              default=len(rank)))
     if not variants:
         raise SystemExit(f"no variant lists in {vdir}")
 

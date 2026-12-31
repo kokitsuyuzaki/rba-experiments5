@@ -61,3 +61,33 @@ def test_removal_seed_is_separate_from_the_training_seed():
     --seeds, so the two can never be read off each other."""
     assert parse_variant("E4_id70_C2_rseed3")["removal_seed"] == 3
     assert "train_seed" not in parse_variant("E4_id70_C2_rseed3")
+
+
+def test_only_order_is_honoured_over_alphabetical():
+    """The queue must run --only's order, not the glob's.
+
+    C2 is the primary control and C1 the sensitivity check, so an alphabetical
+    queue puts C1 first and a batch cut short leaves the primary comparison
+    unmade.  This is what happened to the E6 batch.
+    """
+    only = ["E6_family_B", "E6_family_C2_rseed1", "E6_family_C2_rseed2",
+            "E6_family_C2_rseed3", "E6_family_C1_rseed1"]
+    stems = sorted(only)  # what the glob hands over
+    assert stems[1] == "E6_family_C1_rseed1", "the alphabetical hazard"
+
+    rank = {o: i for i, o in enumerate(only)}
+    ordered = sorted(stems, key=lambda p: min(
+        (i for o, i in rank.items() if o in p), default=len(rank)))
+    assert ordered == only
+    assert ordered[1].startswith("E6_family_C2"), "C2 must come before C1"
+
+
+def test_a_prefix_in_only_keeps_its_members_together():
+    """A condition-level --only still works, and does not scramble its arms."""
+    only = ["E6_family", "E4_id70"]
+    stems = sorted(["E4_id70_B", "E4_id70_C2_rseed1",
+                    "E6_family_B", "E6_family_C2_rseed1"])
+    rank = {o: i for i, o in enumerate(only)}
+    ordered = sorted(stems, key=lambda p: min(
+        (i for o, i in rank.items() if o in p), default=len(rank)))
+    assert [s.split("_")[0] for s in ordered] == ["E6", "E6", "E4", "E4"]
