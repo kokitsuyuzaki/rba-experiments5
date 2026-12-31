@@ -999,10 +999,27 @@ so the runs in hand do not separate removing relatives from removing data at
 this threshold. What can be said is bounded differently and is still worth
 saying: at 70% identity the drop is dominated by the loss of data, and any
 relative-specific component is small enough that three control runs cannot see
-it. Whether that holds when whole families are removed --- where 6,776 of
-10,814 training RNAs go, and where the control is necessarily weak because
-removing that many at random removes most of the relatives too --- is the
-question the queued conditions exist to answer.
+it. Removing whole families does something larger and something instructive. There
+6,776 of 10,814 training RNAs go and the total drop is 0.064, five times the
+drop at 70% identity. But the contrast that would attribute it cannot be
+computed, and the reason is arithmetic rather than noise. When the removal set
+is 63% of the training data, a same-sized control removes about 63% of the
+relatives by chance alone; the matched control removes 67.7% of them, because
+matching on source database, length and GC correlates with family membership.
+The control arm is removing nearly the same relatives as the arm it is meant
+to control for, so the difference between them is not the cost of losing
+relatives, and no number of seeds would make it so.
+
+The runs show the symptom as well as the arithmetic predicts it: the two
+controls, which remove the same count and neither of which targets relatives,
+land 0.055 apart --- against a total drop of 0.064. Controls that are not
+interchangeable are not controls. We therefore report the total drop at the
+family level and decline to decompose it, and we flag the condition in the
+output rather than printing a difference that invites the reading. The
+identification check now runs before any model is trained, from the sizes of
+the removal sets alone, which is where it should always have run: E4, at 13%,
+is identified; E6 at 63% and E7b at 67% are not, however many runs they are
+given.
 
 Two further limits belong with these numbers. The budget is three epochs for
 every arm, which is well short of the schedule that produced the released
