@@ -102,6 +102,40 @@ Europe PMC の `fullTextXML` は HTTP 500 を返す。
 | `results/tables/null_identity_<test>_<train>.tsv` | 二連ヌクレオチドシャッフルした訓練集合に対する最大同一性 | `scripts/similarity/null_identity.py` |
 | `results/tables/claim_audit_<audit>.tsv` | 主張ごとの original / audited margin | `scripts/audit/claim_audit.py` |
 | `results/plot_data/pair_decomposition_<test>_<model>.tsv` | 塩基対単位の分解 | `scripts/analysis/pair_decomposition.py` |
+| `results/tables/sincfold/table_with_baseline.tsv` | sincFold 公開予測の再採点 (Tier C) | `scripts/audit/sincfold_tier_c.py` |
+| `results/tables/sincfold/per_sequence_f1.tsv.gz` | 同、配列ごとの `f1_strict` | `scripts/audit/sincfold_tier_c.py` |
+| `results/tables/sincfold/verdict.tsv` | 同、首位との対応のある比較を含む判定 | `scripts/audit/sincfold_tier_c.py` |
+| `results/tables/sincfold/reevaluation_gap.tsv` | 先方の MXfold2 と原著値の差の分解 | `scripts/audit/sincfold_reevaluation_gap.py` |
+| `results/tables/scoring_rules_<test>.tsv` | 4 つの公表採点規則でのベースライン | `scripts/audit/scoring_rules.py` |
+| `results/tables/consensus_provenance_<set>.tsv` | Rfam 12.2 コンセンサス射影と正解構造の一致 | `scripts/analysis/consensus_provenance.py` |
+| `results/tables/shared_consensus_pairs_TS0.tsv` | 正解転写対のうち双方が同一カラム由来の分 | `scripts/analysis/shared_consensus_pairs.py` |
+| `results/plot_data/family_vs_identity_TS0.tsv` | F0–F6 の条件別転写 (F4 は厳密) | `scripts/analysis/family_vs_identity.py` |
+| `results/plot_data/family_within_candidates_TS0.tsv.gz` | 同一 family 候補 135,492 件の全転写 | `scripts/analysis/family_vs_identity.py` |
+| `results/plot_data/three_way_pairlevel_<test>_<model>.tsv.gz` | 塩基対ごとの属性と発見手法 | `scripts/analysis/three_way_pairs.py --pairs-out` |
+| `results/tables/unique_pairs_contrasts_<test>.tsv` | 独自寄与の対応のある差と層別 | `scripts/analysis/unique_pairs_contrasts.py` |
+| `results/tables/unique_pairs_by_type_<test>.tsv` | 独自寄与の塩基対種類別 | `scripts/analysis/unique_pairs_by_pair_type.py` |
+| `results/tables/removal_estimands.tsv` | 除去実験の 3 つの推定量 | `scripts/ablation/summarize_removal.py` |
+| `results/tables/tier_d_audit.tsv` | 公表集計値の監査 (アンカー判定を含む) | `scripts/audit/tier_d_audit.py` |
+
+検証用スクリプト (数値を作らず、既存の成果物を突き合わせる)。
+
+| スクリプト | 何を検証するか |
+|---|---|
+| `scripts/ablation/verify_removal_arms.py` | B が条件の定義通りの集合を除去し、各対照が同数を除去しつつ B を再現しないこと。ビルダーを import しない |
+| `scripts/audit/check_manuscript_numbers.py` | 原稿中の数値が結果ファイルから再計算した値と一致すること、および英日 2 稿が食い違わないこと |
+
+外部データの出典。
+
+| データ | 出典 | 取得日 |
+|---|---|---|
+| Rfam 12.2 seed alignment | `https://ftp.ebi.ac.uk/pub/databases/Rfam/12.2/Rfam.seed.gz` (2016-12-15) | 2026-12-31 |
+| Rfam 12.2 clan 情報 | `https://ftp.ebi.ac.uk/pub/databases/Rfam/12.2/Rfam12.2.claninfo` | 2026-12-31 |
+| sincFold 公開予測・分割 | `github.com/sinc-lab/sincFold` commit `8916bfb` | 2026-12-31 |
+| RNAret データセット | Zenodo 18313475 `dataset.tar.gz` | 2026-12-31 |
+
+bpRNA の Rfam 由来構造の生成手順は原著 (PMC6009582) の記述による。
+現行の family 判定 (Rfam 15.2, cmscan) と
+正解構造生成時の release (Rfam 12.2) は別の変数として扱う。
 
 同一性の定義は `docs/analysis_plan.md` §2 に固定した通り
 （Needleman–Wunsch、一致 +1 / 不一致 −1 / gap open 5 / extend 1、
