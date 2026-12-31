@@ -1,0 +1,49 @@
+a	b	ci_high	ci_low	kind	losses	mean_diff_per_sequence	n	n_cluster	stratum	supported	ties	total_a	total_b	wins
+MXfold2	1-NN transfer	-2.762603	-4.298946	paired_contrast	697	-3.460536	1305	680	all	True	506	830	5346	102
+MXfold2	RNAfold	0.321818	0.039029	paired_contrast	155	0.180843	1305	680	all	True	980	830	594	170
+1-NN transfer	RNAfold	4.495423	2.928181	paired_contrast	90	3.641379	1305	680	all	True	504	5346	594	711
+MXfold2		0.218261	0.119204	unique_recovery		0.165996	202	171	identity=40-60%			330	1988	
+1-NN transfer		0.277642	0.164202	unique_recovery		0.219397	202	171	identity=40-60%			466	2124	
+RNAfold		0.187654	0.096459	unique_recovery		0.138701	202	171	identity=40-60%			267	1925	
+MXfold2		0.189606	0.124657	unique_recovery		0.159236	1096	551	identity=60-80%			500	3140	
+1-NN transfer		0.677854	0.61377	unique_recovery		0.647624	1096	551	identity=60-80%			4852	7492	
+RNAfold		0.1348	0.085853	unique_recovery		0.109912	1096	551	identity=60-80%			326	2966	
+MXfold2				unique_recovery		NA	1	1	identity=<40%			0	0	
+1-NN transfer		1.0	1.0	unique_recovery		1.0	1	1	identity=<40%			7	7	
+RNAfold				unique_recovery		NA	1	1	identity=<40%			0	0	
+MXfold2				unique_recovery		NA	6	6	identity=>=80%			0	0	
+1-NN transfer		1.0	1.0	unique_recovery		1.0	6	6	identity=>=80%			21	21	
+RNAfold		1.0	1.0	unique_recovery		1.0	6	6	identity=>=80%			1	1	
+MXfold2		0.189786	0.135419	unique_recovery		0.16423	1210	585	family=known			764	4652	
+1-NN transfer		0.603532	0.513862	unique_recovery		0.561075	1210	585	family=known			4970	8858	
+RNAfold		0.148442	0.098068	unique_recovery		0.123139	1210	585	family=known			546	4434	
+MXfold2		0.227572	0.059602	unique_recovery		0.138655	95	95	family=unknown			66	476	
+1-NN transfer		0.588066	0.368542	unique_recovery		0.478372	95	95	family=unknown			376	786	
+RNAfold		0.155895	0.045333	unique_recovery		0.104803	95	95	family=unknown			48	458	
+MXfold2		0.34589	0.06051	unique_recovery		0.214815	99	9	source_db=CRW			58	270	
+1-NN transfer		0.698706	0.19788	unique_recovery		0.506977	99	9	source_db=CRW			218	430	
+RNAfold		0.217172	0.1	unique_recovery		0.162055	99	9	source_db=CRW			41	253	
+MXfold2		0.17947	0.123143	unique_recovery		0.151279	1130	664	source_db=RFAM			621	4105	
+1-NN transfer		0.599912	0.518964	unique_recovery		0.561981	1130	664	source_db=RFAM			4470	7954	
+RNAfold		0.136264	0.08554	unique_recovery		0.109862	1130	664	source_db=RFAM			430	3914	
+MXfold2		0.446809	0.033333	unique_recovery		0.195266	17	4	source_db=RNP			33	169	
+1-NN transfer		0.826923	0.643101	unique_recovery		0.690205	17	4	source_db=RNP			303	439	
+RNAfold		0.5	0.155172	unique_recovery		0.244444	17	4	source_db=RNP			44	180	
+MXfold2		0.823529	0.0	unique_recovery		0.48	24	5	source_db=SPR			12	25	
+1-NN transfer		0.924731	0.0	unique_recovery		0.783333	24	5	source_db=SPR			47	60	
+RNAfold		0.727273	0.0	unique_recovery		0.235294	24	5	source_db=SPR			4	17	
+MXfold2		0.142857	0.0	unique_recovery		0.09596	12	6	source_db=SRP			19	198	
+1-NN transfer		0.587786	0.035714	unique_recovery		0.238298	12	6	source_db=SRP			56	235	
+RNAfold		0.346154	0.097297	unique_recovery		0.151659	12	6	source_db=SRP			32	211	
+MXfold2		0.5	0.0	unique_recovery		0.240997	23	4	source_db=tmRNA			87	361	
+1-NN transfer		0.702703	0.307692	unique_recovery		0.479087	23	4	source_db=tmRNA			252	526	
+RNAfold		0.143813	0.0	unique_recovery		0.135647	23	4	source_db=tmRNA			43	317	
+MXfold2		0.192642	0.107119	unique_recovery		0.151163	520	275	length=101-200 nt			273	1806	
+1-NN transfer		0.621962	0.539238	unique_recovery		0.581947	520	275	length=101-200 nt			2134	3667	
+RNAfold		0.158741	0.085328	unique_recovery		0.120482	520	275	length=101-200 nt			210	1743	
+MXfold2		0.29154	0.149572	unique_recovery		0.220102	586	355	length=<=100 nt			173	786	
+1-NN transfer		0.687563	0.522633	unique_recovery		0.608307	586	355	length=<=100 nt			952	1565	
+RNAfold		0.195352	0.09246	unique_recovery		0.140252	586	355	length=<=100 nt			100	713	
+MXfold2		0.184252	0.108986	unique_recovery		0.15142	199	84	length=>200 nt			384	2536	
+1-NN transfer		0.58764	0.415445	unique_recovery		0.512239	199	84	length=>200 nt			2260	4412	
+RNAfold		0.151506	0.079042	unique_recovery		0.116585	199	84	length=>200 nt			284	2436	

@@ -1,0 +1,19 @@
+a	b	ci_high	ci_low	kind	losses	mean_diff_per_sequence	n	n_cluster	stratum	supported	ties	total_a	total_b	wins
+MXfold2	1-NN transfer	1.626068	1.152136	paired_contrast	106	1.376597	5401	593	all	True	3977	7756	321	1318
+MXfold2	RNAfold	-0.17094	-0.727657	paired_contrast	1918	-0.438252	5401	593	all	True	2409	7756	10123	1074
+1-NN transfer	RNAfold	-1.597819	-2.066252	paired_contrast	2310	-1.814849	5401	593	all	True	2978	321	10123	113
+MXfold2		0.235127	0.197719	unique_recovery		0.215769	5386	593	identity=40-60%			7753	35932	
+1-NN transfer		0.015799	0.007858	unique_recovery		0.011228	5386	593	identity=40-60%			320	28499	
+RNAfold		0.295196	0.235708	unique_recovery		0.26391	5386	593	identity=40-60%			10103	38282	
+MXfold2		0.438462	0.0	unique_recovery		0.06383	15	12	identity=60-80%			3	47	
+1-NN transfer		0.1	0.0	unique_recovery		0.022222	15	12	identity=60-80%			1	45	
+RNAfold		0.736842	0.0	unique_recovery		0.3125	15	12	identity=60-80%			20	64	
+MXfold2		0.231024	0.189429	unique_recovery		0.209454	1842	257	length=101-200 nt			3115	14872	
+1-NN transfer		0.010492	0.005758	unique_recovery		0.008016	1842	257	length=101-200 nt			95	11852	
+RNAfold		0.289307	0.227994	unique_recovery		0.256968	1842	257	length=101-200 nt			4066	15823	
+MXfold2		0.291388	0.218682	unique_recovery		0.257537	3093	281	length=<=100 nt			2742	10647	
+1-NN transfer		0.034161	0.01391	unique_recovery		0.023712	3093	281	length=<=100 nt			192	8097	
+RNAfold		0.349219	0.263162	unique_recovery		0.302172	3093	281	length=<=100 nt			3423	11328	
+MXfold2		0.211674	0.150244	unique_recovery		0.181549	466	108	length=>200 nt			1899	10460	
+1-NN transfer		0.005688	0.001577	unique_recovery		0.003956	466	108	length=>200 nt			34	8595	
+RNAfold		0.312246	0.186922	unique_recovery		0.235284	466	108	length=>200 nt			2634	11195	
