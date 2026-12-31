@@ -289,6 +289,57 @@ Clustering by family rather than by sequence costs a good deal of precision
 on the small Rivas sets, and we report what that costs rather than the
 narrower per-sequence intervals.
 
+## An audit that rests on published predictions {#sec-sincfold}
+
+Every audit above depends on a checkpoint reproducing a published number.
+sincFold lets us avoid that dependency altogether: for its TR0/TS0 experiment
+it publishes the predicted structure of every test RNA, for its own method and
+for five competitors, alongside the dataset it scored and the scoring function
+it used. The audit then rests on the predictions the paper's numbers were
+computed from rather than on anything we had to reconstruct.
+
+We checked the three things that have to hold before a comparison means
+anything, and all three do. Their test set and ours agree on all 1,305
+identifiers, on every sequence, and on every reference base-pair coordinate.
+Their scoring function, imported from their repository rather than
+reimplemented, reproduces their published value exactly: sincFold 0.631124123
+against a published 0.631124123. And their RNAfold and ours agree at
+0.508012986 --- to nine decimal places, which anchors the scoring rule rather
+than merely permitting it.
+
+Their function is not ours, and the difference matters here. `f1_strict` scores
+an empty reference against an empty prediction as 1.0, where MXfold2's scorer
+and so every other number in this paper charges 0. We therefore rescored our
+baselines with their function on their references. REDfold and UFold are
+missing 17 and 7 predictions respectively; those are left missing rather than
+counted as zeros, and each comparison is reported both over the sequences a
+pair shares and over the 1,288 that all six methods cover.
+
+On that footing, structure transfer scores 0.734 and retrieval-or-fold 0.766,
+against sincFold's 0.631, REDfold's 0.621, UFold's 0.580, LinearPartition-C's
+0.547, RNAfold's 0.508 and MXfold2's 0.502. Every published method in the table
+loses to the transfer baseline, and every one of those six differences is
+supported by the family-cluster bootstrap. sincFold did lead its own table ---
+by 0.010 over REDfold --- so unlike MXfold2's TS0 row this is a reversal of a
+claim the paper actually made, and it is the one place in this project where
+the comparison against a *leader* carries a paired interval, because the
+leader's per-sequence predictions are published: +0.103 [0.076, 0.132] over 586
+family clusters.
+
+One number in that table is not what it appears, and it cuts against us rather
+than for us. sincFold's MXfold2 scores 0.502 where MXfold2's own paper reports
+0.575. The test set is identical, so that is not the explanation, and the
+metric explains none of it: our re-inference of MXfold2's released weights
+scores 0.574829 under their rule and 0.574829 under ours, the two coinciding
+because no TS0 sequence produces the empty-vs-empty case they disagree about.
+The predictions explain all of it --- theirs agree with ours on 27 of 1,305
+structures --- and their paper says why: "all DL methods used in this study
+were re-trained from scratch with the exact same partitions for training and
+testing". Their MXfold2 is a TR0-only retraining, not the authors' checkpoint.
+That is a defensible choice for their purpose, and it means the fairest
+statement of our result is the one that uses the stronger MXfold2: at 0.575 it
+still sits below the transfer baseline's 0.734.
+
 ## Running UFold itself {#sec-ufold}
 
 Rather than transcribe UFold's published values we reran it with its released
@@ -436,17 +487,53 @@ templates and 0.801 from CRW ones; test RNAs from SPR score 0.949 from SPR
 templates and 0.780 from Rfam ones. Each database's records are best served by
 its own, in both directions, at matched family and comparable identity.
 
-We are careful about what this does and does not establish. It shows that a
-reference structure and a template structure produced by the same route agree
-with each other more than equally similar sequences annotated by different
-routes --- which is enough to make the benchmark's transfer scores partly a
-measurement of annotation agreement. It does not isolate the consensus
-projection as the mechanism: databases also differ in convention, in which
-marginal helices they call and how they treat non-canonical pairs, and
-convention alone would produce the same symmetry. Distinguishing those would
-need the original Rfam 12.2 alignments bpRNA used, which we did not obtain
-(@sec-unfinished). Either way the consequence for a benchmark is the same, and
-it is not a consequence anyone can remove by choosing a better model.
+The projection itself can be tested, and we tested it. Rfam 12.2 is the release
+bpRNA was built from, and it is still distributed; our own family labels come
+from Rfam 15.2 and are a different thing, so the two are kept apart throughout.
+For each family we rebuilt the covariance model from the 12.2 seed alignment
+with the command Rfam records for every family, aligned each test RNA to it,
+projected the consensus structure onto the sequence with alignment gaps
+removed --- bpRNA's described procedure --- and compared the result with the
+reference structure bpRNA distributes.
+
+For the Rfam-derived records the reference structure essentially *is* the
+projection: it reproduces 93.6% of their reference base pairs, the median RNA
+is explained completely, and 739 of 1,043 are explained to 99% or better. For
+the comparative-analysis databases it is not --- CRW 73.0%, tmRNA 72.2%, RNP
+66.8%, SRP 65.3% --- even though those RNAs sit in Rfam families and are no
+less structurally conserved. Conservation alone would lift every database, and
+does lift every database to around 70%; what separates a conserved pair from a
+generated one is near-total agreement, and there the split is 71% of
+Rfam-derived RNAs against **none at all** of the tmRNA, RNP and SRP ones
+(@fig-provenance). SPR is the one exception, 0.958 over 20 RNAs, and we leave
+it in the table rather than smooth it away.
+
+![How bpRNA's reference structures were made, and what follows. (a) The share
+of each source database's reference base pairs that a projection of the Rfam
+12.2 consensus structure reproduces. (b) The share of RNAs whose reference
+structure the projection explains to 99% or better --- the statistic that
+separates a generated annotation from a merely conserved one, since
+conservation lifts every database in (a) to around 70%. (c) Within the
+families bpRNA populated from more than one database, with candidate count and
+length held fixed, transfer F1 from a template on the test RNA's own
+annotation route against one on the Rfam consensus
+route.](../results/figures/figure6_annotation_provenance.pdf){#fig-provenance width=100%}
+
+We are careful about what this does and does not establish. A pair that agrees
+with the projection is *consistent with* having been generated by it, not proof
+that it was, because a genuinely conserved pair agrees too; what the comparison
+across databases adds is that the agreement is near-total only where the
+generation route was used. Realigning with a rebuilt model reproduces bpRNA's
+procedure rather than the exact alignment columns Rfam gave them, so the
+per-pair attribution is approximate even where the aggregate is not. And
+annotation convention --- which marginal helices a database calls, how it
+treats non-canonical pairs --- remains a second route to the same symmetry in
+the within-family comparison, which the projection test does not rule out.
+What the two together support is narrower than "the labels are leaked" and
+sharper than homology: for most of this benchmark the reference structure and
+the transfer prediction are outputs of one procedure applied twice. The
+consequence for a benchmark is the same either way, and it is not a consequence
+anyone can remove by choosing a better model.
 
 ## Family membership, not retrieval {#sec-family}
 
@@ -592,6 +679,25 @@ unique contribution is as large as MXfold2's and arguably larger** --- 0.264
 MXfold2's 6.1%, with intervals that barely overlap. Where neither training
 relatives nor the model help, forty-year-old thermodynamics still finds pairs,
 and it finds a somewhat different set.
+
+Comparing two totals, though, settles nothing about whether that difference is
+real. Paired within sequence and resampled by family cluster it is: MXfold2
+minus RNAfold is −0.438 unique correct pairs per sequence [−0.728, −0.171],
+on 1,074 wins against 1,918 losses over 593 family clusters. Transfer minus
+RNAfold is −1.815 [−2.066, −1.598]. On bpRNA-new the thermodynamic folder
+really does contribute more pairs that nothing else recovers than either of the
+other two.
+
+Stratifying the same quantity makes the strongest case in this paper *for* the
+deep model, and it is worth stating as plainly as the results against it. On
+TS0, transfer's unique recovery is 0.648 [0.614, 0.678] where a neighbour at
+60–80% identity exists but 0.219 [0.164, 0.278] at 40–60%: its unique
+contribution is a function of how close the nearest relative is. MXfold2's sits
+near 0.16 in every identity stratum, every length stratum and both family
+strata --- 0.164 [0.135, 0.190] where the family is known and 0.139 [0.060,
+0.228] where it is not. Whatever the model contributes, it does not need a
+close relative to contribute it, and that is precisely what structure transfer
+cannot say for itself.
 
 Two cautions on reading this. Unique contribution is a deliberately harsh
 statistic: a method is given no credit for a correct pair that a baseline also
@@ -758,6 +864,44 @@ testing by the plan --- and that is precisely the point: a 0.007 margin with no
 interval on either side is not evidence that one method is better than the
 other.
 
+## What removing the relatives costs {#sec-removal}
+
+Everything above measures what a baseline achieves against a fixed model. The
+complementary question is what the model loses when its relatives are taken
+away, and it cannot be answered by removal alone: taking every training RNA
+above an identity threshold out shrinks the training set as well, and a smaller
+training set is worse for reasons that have nothing to do with homology. So
+each removal arm is paired with a control that removes the same number of
+training RNAs, matched on source database, length decile and GC bin but
+chosen without regard to relatedness, and a second control that removes them
+uniformly at random. The three levels then separate the two costs.
+
+For the one condition now complete --- every training RNA at 70% identity or
+more to TS0 removed, 1,399 of 10,814 --- the full training set scores 0.5349,
+the matched control 0.5249 over three removal seeds, and the removal arm
+0.5232. The total drop is 0.0117, of which 0.0101 is the cost of having less
+data and **0.0017 the cost of losing the relatives themselves**. The uniform
+control gives 0.0032 for the same quantity.
+
+We are not reading that 0.0017 as an effect. The matched control's own spread
+across removal seeds is 0.0035, larger than the gap it is supposed to resolve,
+so the runs in hand do not separate removing relatives from removing data at
+this threshold. What can be said is bounded differently and is still worth
+saying: at 70% identity the drop is dominated by the loss of data, and any
+relative-specific component is small enough that three control runs cannot see
+it. Whether that holds when whole families are removed --- where 6,776 of
+10,814 training RNAs go, and where the control is necessarily weak because
+removing that many at random removes most of the relatives too --- is the
+question the queued conditions exist to answer.
+
+Two further limits belong with these numbers. The budget is three epochs for
+every arm, which is well short of the schedule that produced the released
+checkpoint, so 0.5349 sits below the 0.5748 we measure from the authors'
+weights; the series measures relative drops from its own baseline, not absolute
+agreement with the paper. And all arms so far use one training seed with the
+removal seed varied, so the spread quoted is over removal seeds, not over
+training noise.
+
 # Discussion
 
 The result we would defend most strongly is the narrow one. A benchmark's
@@ -804,10 +948,11 @@ Second, only two papers are audited per sequence, both at Tier B, with three
 further published tables audited at Tier D (@sec-tierd); the counts are small
 and we report the number of papers and the number of independent datasets
 separately rather than pooling them, and separately again by tier, since a
-Tier D comparison carries no paired interval. Third, the
-retraining experiments that would separate the cost of removing relatives
-from the cost of having less data are set up but not yet run
-(@sec-unfinished). Fourth, structure transfer is not a method anyone should
+Tier D comparison carries no paired interval. Third, the retraining
+experiments that separate the cost of removing relatives from the cost of
+having less data have returned one condition of five, and that one does not
+resolve the relative-specific component against its own control's spread
+(@sec-removal). Fourth, structure transfer is not a method anyone should
 use: it needs the whole training set at inference, and its failure mode on an
 unfamiliar RNA is total.
 
@@ -887,6 +1032,36 @@ they agree exactly. We note, without calling it an error, that the MXfold2
 Methods print `SEN = TP/(TP+TN)` while the released code computes
 `TP/(TP+FN)`; the code is what reproduces the published table.
 
+Four different rules are in use across the papers audited, and we scored our
+baselines under all four to see how much of a published figure is the rule
+rather than the prediction. Exact matching is the default here. sincFold's
+`f1_strict` differs from it in one case, scoring an empty reference against an
+empty prediction as 1.0; on TS0 that case arises only for some k-nearest
+variants and moves nothing else. RiNALMo's `ss_f1` defaults to a one-position
+tolerance, counting a predicted pair that sits within one base of a reference
+pair, with recall relaxing the prediction and precision relaxing the reference.
+That rule is not a constant offset and so cannot be corrected for: it adds
+0.056 [0.047, 0.064] to structure transfer but only 0.035 [0.030, 0.041] to
+RNAfold, changing margins and not just levels. Under it the transfer baseline
+scores 0.790 on TS0. We therefore do not place numbers from a shift-tolerant
+paper beside exact-matching ones, and where a paper's own per-sequence
+predictions are published we rescore our baselines with that paper's function
+rather than ours (@sec-sincfold). Our implementation of the relaxed rule works
+on pair sets rather than the dense contact matrix RiNALMo uses --- a 4,381 nt
+RNA would need nineteen million cells --- and is checked against their matrix
+formulation on random structures.
+
+Where a retrieval has to choose among equally similar templates, the order is
+fixed: highest identity, then highest alignment score, then the length closest
+to the query's, then the lexicographically smallest identifier. The last step
+exists so that the choice cannot depend on the order candidates arrive in. An
+earlier version of three analysis scripts carried a second copy of this rule
+that ranked by the shortest template anywhere rather than the length nearest
+the query and omitted the identifier step; it changed the template chosen for
+three of 1,305 TS0 RNAs. There is now one definition, and the stratified
+analyses agree with the stored baseline on all 1,305 templates, transferred
+pair sets and scores.
+
 ## Statistics
 
 Intervals are 95% percentile bootstrap intervals resampling whole clusters,
@@ -936,7 +1111,7 @@ quantitative comparison, which is what @sec-tierd reports.
 released weights and reran their own evaluation code; we did not retrain either
 from scratch, so neither is Tier A. An earlier version of this manuscript
 called MXfold2 Tier A and UFold Tier C, conflating what the authors released
-with what we ran. The retraining in @sec-unfinished is Tier A work, but it is our
+with what we ran. The retraining in @sec-removal is Tier A work, but it is our
 own ablation rather than a reproduction of a published number.
 
 ## Independent checking {#sec-checking}
@@ -976,21 +1151,12 @@ time, and we would run them in sequence next time.
 
 # What is set up but not yet run {#sec-unfinished}
 
-Stating this explicitly is part of the design. The retraining experiments ---
-removing training RNAs above identity thresholds, and separately removing the
-same number at random, matched on length, GC content and provenance, so that
-the cost of losing relatives can be told from the cost of losing data --- are
-implemented, and their training-set variants are now built and counted: of
-TR0's 10,814 sequences, removing everything at or above 70% identity to TS0
-takes 1,399, at 60% takes 4,669, same-family takes 6,776 and same-clan takes
-4,215, each with a size-matched random-removal arm at three seeds. Exact and
-90% removal take nothing at all, which is itself worth recording: the
-TR0/TS0 split is already clean at high identity, so the transfer baseline's
-0.734 there comes from genuine homology below 80% rather than from
-duplicates. The retraining is queued but not finished: the one GPU available
-is shared with another project and the runs wait for memory rather than
-compete for it. The numbers are therefore absent from this version, and we
-would rather say so than report a drop without its control. Foundation-model pretraining audits are limited by access:
+Stating this explicitly is part of the design. The retraining experiments are
+under way rather than absent, and @sec-removal reports the one condition that
+is complete. The remaining conditions --- same-family, same-family-or-clan,
+60% identity and same-clan --- are queued behind it on a single GPU shared with
+another project, at roughly forty minutes a run and five runs a condition, and
+their numbers are therefore not in this version. Foundation-model pretraining audits are limited by access:
 ERNIE-RNA's pretraining corpus returns HTTP 403. Two 2026 preprints could not
 be read in full and their axes are marked unknown rather than absent. The
 full list, with reason codes, is `docs/blockers.md`.
