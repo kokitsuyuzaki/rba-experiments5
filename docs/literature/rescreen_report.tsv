@@ -1,0 +1,35 @@
+title	doi	pmcid	was_decision	was_reason	now
+An RNA Language Model trained on sequence alone reveals the structural logic of Internal Ribosome Entry Sites	10.64898/2026.05.19.726202		exclude	lm_without_structure_in_title	needs_fulltext
+An open structure-guided RNA foundation model for generalizable prediction.	10.1038/s41586-026-11210-2		exclude	lm_without_structure_in_title	needs_fulltext
+RIPPLE: learning nucleotide relations in an RNA foundation model	10.64898/2026.11.23.768763		exclude	lm_without_structure_in_title	needs_fulltext
+LIMBER: A Hybrid RNA Foundation Model for Predicting and Understanding RNA Structure and Function	10.64898/2026.10.28.762670		exclude	lm_without_structure_in_title	needs_fulltext
+RNAtomy: A Structure-Aware RNA Foundation Model for Transferable Structural and Functional Representations	10.64898/2026.11.10.765792		exclude	lm_without_structure_in_title	needs_fulltext
+MitoSeqGen: a constrained generative transformer for mammalian mitochondrial mRNA codon optimization	10.21203/rs.3.rs-10901669/v1		exclude	lm_without_structure_in_title	needs_fulltext
+Sparse Autoencoders Reveal Structural and Family-level Features in BiRNA-BERT	10.64898/2026.08.11.744228		exclude	lm_without_structure_in_title	needs_fulltext
+An Interpretable Deep Learning Framework Leveraging RNA Foundation Model and Capsule Networks for Accurate Prediction of RNA 2'-O-Methylation Sites.	10.1021/acs.jcim.6c01274		exclude	lm_without_structure_in_title	needs_fulltext
+IRESGet: A transformer framework-based model to predict internal ribosome entry sites.	10.1016/j.compbiolchem.2026.109232		exclude	lm_without_structure_in_title	needs_fulltext
+Deep learning framework for RNA 5hmC prediction using RNA language model embeddings.	10.1371/journal.pone.0341649	PMC12867265	exclude	lm_without_structure_in_title	needs_fulltext
+B-RANKO: An ncRNA Foundation Model with Bidirectional Decoder-Only Architecture	10.64898/2026.11.12.766109		exclude	lm_without_structure_in_title	needs_fulltext
+RIFT-VAE: grammar-conditioned pretraining and latent-space optimization for RNA inverse folding	10.64898/2026.08.12.744415		exclude	design	needs_fulltext
+G4mer: An RNA language model for transcriptome-wide identification of G-quadruplexes and disease variants from population-scale genetic data.	10.1038/s41467-025-65020-7	PMC12635080	exclude	lm_without_structure_in_title	needs_fulltext
+ProtRNA: A protein-derived RNA language model by cross-modality transfer learning.	10.1016/j.cels.2025.101371		exclude	lm_without_structure_in_title	needs_fulltext
+RiNALMo: general-purpose RNA language models can generalize well on structure prediction tasks.	10.1038/s41467-025-60872-5	PMC12219582	exclude	off_topic	needs_fulltext
+EvoFlow-RNA: Generating and Representing non-coding RNA with a Language Model	10.1101/2025.02.25.639942		exclude	lm_without_structure_in_title	needs_fulltext
+A versatile CRISPR/Cas9 system off-target prediction tool using language model.	10.1038/s42003-025-08275-6	PMC12144082	exclude	lm_without_structure_in_title	needs_fulltext
+RPIPLM: Prediction of ncRNA-protein interaction by post-training a dual-tower pretrained biological model with supervised contrastive learning.	10.1371/journal.pone.0329174	PMC12352837	exclude	off_topic	needs_fulltext
+m5U-HybridNet: Integrating an RNA Foundation Model with CNN Features for Accurate Prediction of 5-Methyluridine Modification Sites.	10.1021/acs.jcim.5c01237		exclude	lm_without_structure_in_title	needs_fulltext
+HydraRNA: a hybrid architecture based full-length RNA language model.	10.1186/s13059-025-03853-7	PMC12604409	exclude	lm_without_structure_in_title	needs_fulltext
+A Large-Scale Foundation Model for RNA Enables Diverse Function and Structure Prediction	10.21203/rs.3.rs-6445344/v1		exclude	lm_without_structure_in_title	needs_fulltext
+Predicting RNA Structure Utilizing Attention from Pretrained Language Models.	10.1021/acs.jcim.4c02094	PMC12264945	exclude	off_topic	needs_fulltext
+ERNIE-RNA: an RNA language model with structure-enhanced representations.	10.1038/s41467-025-64972-0	PMC12627772	exclude	lm_without_structure_in_title	needs_fulltext
+ERNIE-ac4C: A Novel Deep Learning Model for Effectively Predicting N4-acetylcytidine Sites.	10.1016/j.jmb.2025.168978		exclude	off_topic	needs_fulltext
+Multiple sequence alignment-based RNA language model and its application to structural inference.	10.1093/nar/gkad1031	PMC10783488	exclude	lm_without_structure_in_title	needs_fulltext
+RNA-DCGen: Dual Constrained RNA Sequence Generation with LLM-Attack	10.1101/2024.09.23.614570		exclude	off_topic	needs_fulltext
+RNAGenesis: A Generalist Foundation Model for Functional RNA Therapeutics	10.1101/2024.12.30.630826		exclude	lm_without_structure_in_title	needs_fulltext
+Learning transcriptome architecture from sequence with a long-context RNA foundation model	10.1101/2024.08.26.609813		exclude	lm_without_structure_in_title	needs_fulltext
+An interpretable RNA foundation model for exploring functional RNA motifs in plants.	10.1038/s42256-024-00946-z	PMC11652376	exclude	lm_without_structure_in_title	needs_fulltext
+PlantRNA-FM: An Interpretable RNA Foundation Model for Exploration Functional RNA Motifs in Plants	10.1101/2024.06.24.600509		exclude	lm_without_structure_in_title	needs_fulltext
+Voting-ac4C:Pre-trained large RNA language model enhances RNA N4-acetylcytidine site prediction.	10.1016/j.ijbiomac.2024.136940		exclude	lm_without_structure_in_title	needs_fulltext
+ATOM-1: A Foundation Model for RNA Structure and Function Built on Chemical Mapping Data	10.1101/2023.12.13.571579		exclude	lm_without_structure_in_title	needs_fulltext
+UNI-RNA: UNIVERSAL PRE-TRAINED MODELS REVOLUTIONIZE RNA RESEARCH	10.1101/2023.07.11.548588		exclude	off_topic	needs_fulltext
+Interpretable RNA Foundation Model from Unannotated Data for Highly Accurate RNA Structure and Function Predictions	10.1101/2022.08.06.503062		exclude	lm_without_structure_in_title	needs_fulltext

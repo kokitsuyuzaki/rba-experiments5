@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import pathlib
@@ -42,6 +43,7 @@ MX_ENV = "/data/conda/envs/rba5-mxfold2/bin"
 # The architecture of the authors' TR0-canonicals.conf, spelled out so that the
 # retrained models differ from the published one only in their training data
 # and their epoch budget.
+SCRIPT_VERSION = "A-08"  # bump when training or scoring changes meaning
 ARCH = (
     "--model MixC --max-helix-length 30 --embed-size 64 "
     + "--num-filters 64 " * 8
@@ -72,6 +74,28 @@ def one_condition(args, variant: pathlib.Path, seed: int, outdir: pathlib.Path) 
     bpseq_dir.mkdir(exist_ok=True)
 
     t0 = time.time()
+    # Cache key: what the model was actually trained on and with.  A file that
+    # merely exists proves nothing -- an earlier buggy variants build wrote
+    # lists under these same names (amendment A-08), so a stale model.pth would
+    # be silently reused for a different experiment.
+    stamp = outdir / "train_stamp.json"
+    key = {
+        "list_sha256": hashlib.sha256(variant.read_bytes()).hexdigest(),
+        "train_seed": seed, "epochs": args.epochs, "arch": ARCH,
+        "builder": SCRIPT_VERSION,
+    }
+    if param.exists() and stamp.exists():
+        if json.loads(stamp.read_text()) != key:
+            print(f"  {variant.stem} seed {seed}: stamp differs, retraining")
+            param.unlink()
+            if result.exists():
+                result.unlink()
+    elif param.exists():
+        print(f"  {variant.stem} seed {seed}: no stamp, retraining")
+        param.unlink()
+        if result.exists():
+            result.unlink()
+
     if not param.exists():
         cmd = (f"{MX_ENV}/mxfold2 train --gpu {args.gpu} --epochs {args.epochs} --seed {seed} "
                f"{ARCH} --param {param} --save-config {work / 'model.conf'} "
@@ -80,6 +104,7 @@ def one_condition(args, variant: pathlib.Path, seed: int, outdir: pathlib.Path) 
         if rc != 0:
             return {"condition": variant.stem, "seed": seed, "status": f"train_failed_rc{rc}",
                     "train_list": str(variant), "minutes": round((time.time() - t0) / 60, 1)}
+        stamp.write_text(json.dumps(key, indent=2))
     train_min = (time.time() - t0) / 60
 
     if not result.exists():
@@ -133,8 +158,11 @@ def main() -> None:
 
     jobs = []
     for v in variants:
-        # arm C lists already carry their seed; arm A and B are repeated over seeds
-        seeds = [int(v.stem.split("seed")[-1])] if "seed" in v.stem else args.seeds
+        # Control lists carry their own removal seed in the name (…_C2_rseed2).
+        # That is the removal seed, not the training seed: the training seed
+        # still varies over --seeds, so a control arm gets as many trainings as
+        # the A and B arms do.
+        seeds = args.seeds
         for s in seeds:
             jobs.append((v, s))
     print(f"{len(jobs)} runs over {len(variants)} variants, {args.jobs} at a time, "
@@ -151,6 +179,12 @@ def main() -> None:
                   f"F={r.get('f', '')}  {r.get('minutes', '')} min", flush=True)
 
     out = outdir / "ablation_results.tsv"
+    # Merge with whatever is already there: this script is run in batches with
+    # --only, and each batch used to overwrite the previous batch's results.
+    if out.exists():
+        prior = list(csv.DictReader(open(out), delimiter="\t"))
+        fresh = {(r["condition"], str(r["seed"])) for r in rows}
+        rows = [r for r in prior if (r["condition"], str(r["seed"])) not in fresh] + rows
     keys = sorted({k for r in rows for k in r})
     with out.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=keys, delimiter="\t")
