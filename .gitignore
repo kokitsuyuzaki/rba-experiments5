@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.snakemake/
+*.egg-info/
+manuscript/.build/
+manuscript/*.pdf
+!manuscript/paper.pdf
+!manuscript/paper_ja.pdf
+*.tar.gz
+data/

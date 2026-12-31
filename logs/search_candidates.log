@@ -1,0 +1,61 @@
+topic	27	TITLE:"RNA secondary structure" AND TITLE:"deep learning"
+topic	168	TITLE:"RNA secondary structure prediction"
+topic	23	(TITLE:"RNA secondary structure") AND (ABSTRACT:"neural network" OR ABSTRACT:"transformer" OR ABSTRACT:"language model")
+topic	10	ABSTRACT:"RNA secondary structure prediction" AND ABSTRACT:"generalization"
+topic	9	ABSTRACT:"RNA secondary structure" AND ABSTRACT:"cross-family"
+topic	3	ABSTRACT:"RNA secondary structure" AND ABSTRACT:"inter-family"
+topic	55	ABSTRACT:"RNA language model"
+topic	31	ABSTRACT:"RNA foundation model"
+topic	2	ABSTRACT:"RNA secondary structure" AND ABSTRACT:"data leakage"
+topic	3	ABSTRACT:"RNA secondary structure" AND ABSTRACT:"homology" AND ABSTRACT:"benchmark"
+topic	14	ABSTRACT:"bpRNA" AND ABSTRACT:"secondary structure"
+topic	5	ABSTRACT:"ArchiveII"
+topic	3	ABSTRACT:"RNAStrAlign"
+topic	14	TITLE:"template-based" AND TITLE:"RNA"
+method	12	(TITLE:"CONTRAfold" OR ABSTRACT:"CONTRAfold") AND (ABSTRACT:"RNA")
+method	3	(TITLE:"ContextFold" OR ABSTRACT:"ContextFold") AND (ABSTRACT:"RNA")
+method	12	(TITLE:"CentroidFold" OR ABSTRACT:"CentroidFold") AND (ABSTRACT:"RNA")
+method	4	(TITLE:"MXfold" OR ABSTRACT:"MXfold") AND (ABSTRACT:"RNA")
+method	11	(TITLE:"MXfold2" OR ABSTRACT:"MXfold2") AND (ABSTRACT:"RNA")
+method	3	(TITLE:"EternaFold" OR ABSTRACT:"EternaFold") AND (ABSTRACT:"RNA")
+method	20	(TITLE:"SPOT-RNA" OR ABSTRACT:"SPOT-RNA") AND (ABSTRACT:"RNA")
+method	3	(TITLE:"SPOT-RNA2" OR ABSTRACT:"SPOT-RNA2") AND (ABSTRACT:"RNA")
+method	0	(TITLE:"E2Efold" OR ABSTRACT:"E2Efold") AND (ABSTRACT:"RNA")
+method	6	(TITLE:"UFold" OR ABSTRACT:"UFold") AND (ABSTRACT:"RNA")
+method	1	(TITLE:"UFold-X" OR ABSTRACT:"UFold-X") AND (ABSTRACT:"RNA")
+method	1	(TITLE:"RNAformer" OR ABSTRACT:"RNAformer") AND (ABSTRACT:"RNA")
+method	0	(TITLE:"SeqFold2D" OR ABSTRACT:"SeqFold2D") AND (ABSTRACT:"RNA")
+method	4	(TITLE:"sincFold" OR ABSTRACT:"sincFold") AND (ABSTRACT:"RNA")
+method	1	(TITLE:"REDfold" OR ABSTRACT:"REDfold") AND (ABSTRACT:"RNA")
+method	1	(TITLE:"ATTfold" OR ABSTRACT:"ATTfold") AND (ABSTRACT:"RNA")
+method	1	(TITLE:"DMfold" OR ABSTRACT:"DMfold") AND (ABSTRACT:"RNA")
+method	2	(TITLE:"2dRNA" OR ABSTRACT:"2dRNA") AND (ABSTRACT:"RNA")
+method	3	(TITLE:"KnotFold" OR ABSTRACT:"KnotFold") AND (ABSTRACT:"RNA")
+method	3	(TITLE:"BPfold" OR ABSTRACT:"BPfold") AND (ABSTRACT:"RNA")
+method	0	(TITLE:"PriFold" OR ABSTRACT:"PriFold") AND (ABSTRACT:"RNA")
+method	48	(TITLE:"RNA-FM" OR ABSTRACT:"RNA-FM") AND (ABSTRACT:"RNA")
+method	8	(TITLE:"RNAErnie" OR ABSTRACT:"RNAErnie") AND (ABSTRACT:"RNA")
+method	9	(TITLE:"ERNIE-RNA" OR ABSTRACT:"ERNIE-RNA") AND (ABSTRACT:"RNA")
+method	15	(TITLE:"RiNALMo" OR ABSTRACT:"RiNALMo") AND (ABSTRACT:"RNA")
+method	1	(TITLE:"Uni-RNA" OR ABSTRACT:"Uni-RNA") AND (ABSTRACT:"RNA")
+method	3	(TITLE:"RNA-MSM" OR ABSTRACT:"RNA-MSM") AND (ABSTRACT:"RNA")
+method	58	(TITLE:"RNAcentral" OR ABSTRACT:"RNAcentral") AND (ABSTRACT:"RNA")
+method	73	(TITLE:"RNAstructure" OR ABSTRACT:"RNAstructure") AND (ABSTRACT:"RNA")
+method	15	(TITLE:"LinearFold" OR ABSTRACT:"LinearFold") AND (ABSTRACT:"RNA")
+method	149	(TITLE:"Mfold" OR ABSTRACT:"Mfold") AND (ABSTRACT:"RNA")
+method	1	(TITLE:"SimFold" OR ABSTRACT:"SimFold") AND (ABSTRACT:"RNA")
+method	2	(TITLE:"ProbKnot" OR ABSTRACT:"ProbKnot") AND (ABSTRACT:"RNA")
+method	15	(TITLE:"IPknot" OR ABSTRACT:"IPknot") AND (ABSTRACT:"RNA")
+method	5	(TITLE:"pKiss" OR ABSTRACT:"pKiss") AND (ABSTRACT:"RNA")
+method	17	(TITLE:"TORNADO" OR ABSTRACT:"TORNADO") AND (ABSTRACT:"RNA")
+method	138	(TITLE:"RNAfold" OR ABSTRACT:"RNAfold") AND (ABSTRACT:"RNA")
+method	24	(TITLE:"RNAalifold" OR ABSTRACT:"RNAalifold") AND (ABSTRACT:"RNA")
+method	3	(TITLE:"Eternafold" OR ABSTRACT:"Eternafold") AND (ABSTRACT:"RNA")
+method	170	(TITLE:"MARS" OR ABSTRACT:"MARS") AND (ABSTRACT:"RNA")
+method	1	(TITLE:"CDPfold" OR ABSTRACT:"CDPfold") AND (ABSTRACT:"RNA")
+method	4	(TITLE:"RNA-par" OR ABSTRACT:"RNA-par") AND (ABSTRACT:"RNA")
+method	1	(TITLE:"RFold" OR ABSTRACT:"RFold") AND (ABSTRACT:"RNA")
+method	1	(TITLE:"DEBFold" OR ABSTRACT:"DEBFold") AND (ABSTRACT:"RNA")
+method	20	(TITLE:"Vfold" OR ABSTRACT:"Vfold") AND (ABSTRACT:"RNA")
+
+609 unique records, 59 queries

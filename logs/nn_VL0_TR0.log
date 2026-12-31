@@ -1,0 +1,8 @@
+1300 queries x 10814 templates = 14.1M alignments
+  200/1300 (13s, eta 70s)
+  400/1300 (20s, eta 46s)
+  600/1300 (33s, eta 38s)
+  800/1300 (40s, eta 25s)
+  1000/1300 (50s, eta 15s)
+  1200/1300 (58s, eta 5s)
+wrote results/tables/neighbours/VL0_vs_TR0.tsv.gz in 63s

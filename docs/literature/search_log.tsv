@@ -1,0 +1,60 @@
+date	kind	query	hit_count	returned
+2026-12-31	topic	"TITLE:""RNA secondary structure"" AND TITLE:""deep learning"""	27	27
+2026-12-31	topic	"TITLE:""RNA secondary structure prediction"""	168	50
+2026-12-31	topic	"(TITLE:""RNA secondary structure"") AND (ABSTRACT:""neural network"" OR ABSTRACT:""transformer"" OR ABSTRACT:""language model"")"	23	23
+2026-12-31	topic	"ABSTRACT:""RNA secondary structure prediction"" AND ABSTRACT:""generalization"""	10	10
+2026-12-31	topic	"ABSTRACT:""RNA secondary structure"" AND ABSTRACT:""cross-family"""	9	9
+2026-12-31	topic	"ABSTRACT:""RNA secondary structure"" AND ABSTRACT:""inter-family"""	3	3
+2026-12-31	topic	"ABSTRACT:""RNA language model"""	55	50
+2026-12-31	topic	"ABSTRACT:""RNA foundation model"""	31	31
+2026-12-31	topic	"ABSTRACT:""RNA secondary structure"" AND ABSTRACT:""data leakage"""	2	2
+2026-12-31	topic	"ABSTRACT:""RNA secondary structure"" AND ABSTRACT:""homology"" AND ABSTRACT:""benchmark"""	3	3
+2026-12-31	topic	"ABSTRACT:""bpRNA"" AND ABSTRACT:""secondary structure"""	14	14
+2026-12-31	topic	"ABSTRACT:""ArchiveII"""	5	5
+2026-12-31	topic	"ABSTRACT:""RNAStrAlign"""	3	3
+2026-12-31	topic	"TITLE:""template-based"" AND TITLE:""RNA"""	14	14
+2026-12-31	method	"(TITLE:""CONTRAfold"" OR ABSTRACT:""CONTRAfold"") AND (ABSTRACT:""RNA"")"	12	12
+2026-12-31	method	"(TITLE:""ContextFold"" OR ABSTRACT:""ContextFold"") AND (ABSTRACT:""RNA"")"	3	3
+2026-12-31	method	"(TITLE:""CentroidFold"" OR ABSTRACT:""CentroidFold"") AND (ABSTRACT:""RNA"")"	12	12
+2026-12-31	method	"(TITLE:""MXfold"" OR ABSTRACT:""MXfold"") AND (ABSTRACT:""RNA"")"	4	4
+2026-12-31	method	"(TITLE:""MXfold2"" OR ABSTRACT:""MXfold2"") AND (ABSTRACT:""RNA"")"	11	11
+2026-12-31	method	"(TITLE:""EternaFold"" OR ABSTRACT:""EternaFold"") AND (ABSTRACT:""RNA"")"	3	3
+2026-12-31	method	"(TITLE:""SPOT-RNA"" OR ABSTRACT:""SPOT-RNA"") AND (ABSTRACT:""RNA"")"	20	20
+2026-12-31	method	"(TITLE:""SPOT-RNA2"" OR ABSTRACT:""SPOT-RNA2"") AND (ABSTRACT:""RNA"")"	3	3
+2026-12-31	method	"(TITLE:""E2Efold"" OR ABSTRACT:""E2Efold"") AND (ABSTRACT:""RNA"")"	0	0
+2026-12-31	method	"(TITLE:""UFold"" OR ABSTRACT:""UFold"") AND (ABSTRACT:""RNA"")"	6	6
+2026-12-31	method	"(TITLE:""UFold-X"" OR ABSTRACT:""UFold-X"") AND (ABSTRACT:""RNA"")"	1	1
+2026-12-31	method	"(TITLE:""RNAformer"" OR ABSTRACT:""RNAformer"") AND (ABSTRACT:""RNA"")"	1	1
+2026-12-31	method	"(TITLE:""SeqFold2D"" OR ABSTRACT:""SeqFold2D"") AND (ABSTRACT:""RNA"")"	0	0
+2026-12-31	method	"(TITLE:""sincFold"" OR ABSTRACT:""sincFold"") AND (ABSTRACT:""RNA"")"	4	4
+2026-12-31	method	"(TITLE:""REDfold"" OR ABSTRACT:""REDfold"") AND (ABSTRACT:""RNA"")"	1	1
+2026-12-31	method	"(TITLE:""ATTfold"" OR ABSTRACT:""ATTfold"") AND (ABSTRACT:""RNA"")"	1	1
+2026-12-31	method	"(TITLE:""DMfold"" OR ABSTRACT:""DMfold"") AND (ABSTRACT:""RNA"")"	1	1
+2026-12-31	method	"(TITLE:""2dRNA"" OR ABSTRACT:""2dRNA"") AND (ABSTRACT:""RNA"")"	2	2
+2026-12-31	method	"(TITLE:""KnotFold"" OR ABSTRACT:""KnotFold"") AND (ABSTRACT:""RNA"")"	3	3
+2026-12-31	method	"(TITLE:""BPfold"" OR ABSTRACT:""BPfold"") AND (ABSTRACT:""RNA"")"	3	3
+2026-12-31	method	"(TITLE:""PriFold"" OR ABSTRACT:""PriFold"") AND (ABSTRACT:""RNA"")"	0	0
+2026-12-31	method	"(TITLE:""RNA-FM"" OR ABSTRACT:""RNA-FM"") AND (ABSTRACT:""RNA"")"	48	48
+2026-12-31	method	"(TITLE:""RNAErnie"" OR ABSTRACT:""RNAErnie"") AND (ABSTRACT:""RNA"")"	8	8
+2026-12-31	method	"(TITLE:""ERNIE-RNA"" OR ABSTRACT:""ERNIE-RNA"") AND (ABSTRACT:""RNA"")"	9	9
+2026-12-31	method	"(TITLE:""RiNALMo"" OR ABSTRACT:""RiNALMo"") AND (ABSTRACT:""RNA"")"	15	15
+2026-12-31	method	"(TITLE:""Uni-RNA"" OR ABSTRACT:""Uni-RNA"") AND (ABSTRACT:""RNA"")"	1	1
+2026-12-31	method	"(TITLE:""RNA-MSM"" OR ABSTRACT:""RNA-MSM"") AND (ABSTRACT:""RNA"")"	3	3
+2026-12-31	method	"(TITLE:""RNAcentral"" OR ABSTRACT:""RNAcentral"") AND (ABSTRACT:""RNA"")"	58	50
+2026-12-31	method	"(TITLE:""RNAstructure"" OR ABSTRACT:""RNAstructure"") AND (ABSTRACT:""RNA"")"	73	50
+2026-12-31	method	"(TITLE:""LinearFold"" OR ABSTRACT:""LinearFold"") AND (ABSTRACT:""RNA"")"	15	15
+2026-12-31	method	"(TITLE:""Mfold"" OR ABSTRACT:""Mfold"") AND (ABSTRACT:""RNA"")"	149	50
+2026-12-31	method	"(TITLE:""SimFold"" OR ABSTRACT:""SimFold"") AND (ABSTRACT:""RNA"")"	1	1
+2026-12-31	method	"(TITLE:""ProbKnot"" OR ABSTRACT:""ProbKnot"") AND (ABSTRACT:""RNA"")"	2	2
+2026-12-31	method	"(TITLE:""IPknot"" OR ABSTRACT:""IPknot"") AND (ABSTRACT:""RNA"")"	15	15
+2026-12-31	method	"(TITLE:""pKiss"" OR ABSTRACT:""pKiss"") AND (ABSTRACT:""RNA"")"	5	5
+2026-12-31	method	"(TITLE:""TORNADO"" OR ABSTRACT:""TORNADO"") AND (ABSTRACT:""RNA"")"	17	17
+2026-12-31	method	"(TITLE:""RNAfold"" OR ABSTRACT:""RNAfold"") AND (ABSTRACT:""RNA"")"	138	50
+2026-12-31	method	"(TITLE:""RNAalifold"" OR ABSTRACT:""RNAalifold"") AND (ABSTRACT:""RNA"")"	24	24
+2026-12-31	method	"(TITLE:""Eternafold"" OR ABSTRACT:""Eternafold"") AND (ABSTRACT:""RNA"")"	3	3
+2026-12-31	method	"(TITLE:""MARS"" OR ABSTRACT:""MARS"") AND (ABSTRACT:""RNA"")"	170	50
+2026-12-31	method	"(TITLE:""CDPfold"" OR ABSTRACT:""CDPfold"") AND (ABSTRACT:""RNA"")"	1	1
+2026-12-31	method	"(TITLE:""RNA-par"" OR ABSTRACT:""RNA-par"") AND (ABSTRACT:""RNA"")"	4	4
+2026-12-31	method	"(TITLE:""RFold"" OR ABSTRACT:""RFold"") AND (ABSTRACT:""RNA"")"	1	1
+2026-12-31	method	"(TITLE:""DEBFold"" OR ABSTRACT:""DEBFold"") AND (ABSTRACT:""RNA"")"	1	1
+2026-12-31	method	"(TITLE:""Vfold"" OR ABSTRACT:""Vfold"") AND (ABSTRACT:""RNA"")"	20	20
