@@ -58,6 +58,13 @@ def main() -> None:
 
     out_rows = []
     for (aid, paper, table, test_set), rows in sorted(by_table.items()):
+        # A table audited at a stronger tier is not also a Tier D result: the
+        # sincFold table is now rescored from its published per-sequence
+        # predictions, so counting it here too would inflate the paper count.
+        if any(r.get("notes", "").startswith("SUPERSEDED") for r in rows):
+            print(f"{paper} {table}: superseded by a stronger tier, "
+                  f"not counted at Tier D")
+            continue
         proposed = [r for r in rows if r["role"] == "proposed"]
         comps = {r["method"]: float(r["value"]) for r in rows if r["role"] == "competitor"}
         if not proposed or not comps:
@@ -75,7 +82,11 @@ def main() -> None:
             "margin_over_published_leader": round(pv - comps[leader], 4),
             "metric_as_printed": p["metric"],
             "anchor_method": p["anchor_method"],
-            "anchor_published": float(p["anchor_value"]),
+            # A table may carry no thermodynamic anchor at all, which is a
+            # different state from an anchor that disagrees: there is nothing
+            # to calibrate the scoring rule against, so no baseline goes in.
+            "anchor_published": (float(p["anchor_value"])
+                                 if p["anchor_value"].strip() else ""),
             "anchor_ours": ours_get(test_set, p["anchor_method"]),
             "scoring_rule_agrees_with_ours": anchor_ok,
         }
@@ -106,7 +117,12 @@ def main() -> None:
                 )
         else:
             row["our_transfer_baseline"] = ""
-            row["verdict"] = "not_comparable_scoring_rule_differs"
+            # No anchor and a disagreeing anchor are different findings.  The
+            # first means the rule was never testable; the second means it was
+            # tested and failed.  Both block insertion, for different reasons.
+            row["verdict"] = ("not_comparable_no_anchor"
+                              if not str(p["anchor_value"]).strip()
+                              else "not_comparable_scoring_rule_differs")
         out_rows.append(row)
 
     fields = sorted({k for r in out_rows for k in r},
@@ -125,7 +141,9 @@ def main() -> None:
               f"{r['proposed_method'][:22]:<23}{r['proposed_value']:.3f}  "
               f"top={str(r['proposed_was_top']):<6}"
               f"over leader {r['margin_over_published_leader']:+.3f}  "
-              f"over best classical {r.get('margin_over_best_classical', float('nan')):+.3f}")
+              + (f"over best classical {r['margin_over_best_classical']:+.3f}"
+                 if "margin_over_best_classical" in r
+                 else "no classical comparator in the table"))
         print(f"{'':<11}{r['verdict']}"
               + (f"   our baseline {r['our_transfer_baseline']}" if r["our_transfer_baseline"] != "" else "")
               + f"   [anchor {r['anchor_method']} {r['anchor_published']} vs ours {r['anchor_ours']}]")

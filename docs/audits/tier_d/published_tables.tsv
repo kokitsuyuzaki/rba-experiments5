@@ -1,24 +1,32 @@
 audit_id	paper	doi_or_pmcid	table	test_set	test_n_reported	method	role	metric	value	anchor_method	anchor_value	anchor_matches_ours	notes
-D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	sincFold	proposed	F1	0.631	RNAfold	0.508	yes	RNAfold matches our measured 0.5080 to three decimals, so the scoring rule agrees with ours and our baseline can be inserted
-D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	REDfold	competitor	F1	0.621	RNAfold	0.508	yes
-D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	UFold	competitor	F1	0.580	RNAfold	0.508	yes
-D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	LinearPartition-C	competitor	F1	0.547	RNAfold	0.508	yes
+D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	sincFold	proposed	F1	0.631	RNAfold	0.508	yes	SUPERSEDED by A03_sincFold, a Tier C audit that rescores the authors' own published per-sequence predictions with their own f1_strict. Kept for the record; not counted at Tier D.
+D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	REDfold	competitor	F1	0.621	RNAfold	0.508	yes	
+D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	UFold	competitor	F1	0.580	RNAfold	0.508	yes	
+D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	LinearPartition-C	competitor	F1	0.547	RNAfold	0.508	yes	
 D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	MXfold2	competitor	F1	0.502	RNAfold	0.508	yes	retrained by sincFold's authors; MXfold2's own paper reports 0.575 on this set
-D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	RNAfold	competitor	F1	0.508	RNAfold	0.508	yes
+D01_sincFold	sincFold	PMC11163250	Table 1	TS0	1305	RNAfold	competitor	F1	0.508	RNAfold	0.508	yes	
 D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	ERNIE-RNA attn-map frozen	proposed	F1 (binary)	0.646	RNAfold	0.614	no	our measured RNAfold on bpRNA-new is 0.6166 over 5401 sequences; theirs is 0.614 over 5388, close but the rule and the set both differ slightly, so no baseline of ours is inserted
-D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	Eternafold	competitor	F1 (binary)	0.639	RNAfold	0.614	no
-D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	CONTRAfold	competitor	F1 (binary)	0.636	RNAfold	0.614	no
-D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	MXfold2	competitor	F1 (binary)	0.633	RNAfold	0.614	no
-D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	RNAfold	competitor	F1 (binary)	0.614	RNAfold	0.614	no
-D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	LinearFold	competitor	F1 (binary)	0.614	RNAfold	0.614	no
-D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	RiNALMo	competitor	F1 (binary)	0.355	RNAfold	0.614	no
-D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	RNA-FM	competitor	F1 (binary)	0.422	RNAfold	0.614	no
-D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	UFold	competitor	F1 (binary)	0.484	RNAfold	0.614	no
+D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	Eternafold	competitor	F1 (binary)	0.639	RNAfold	0.614	no	
+D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	CONTRAfold	competitor	F1 (binary)	0.636	RNAfold	0.614	no	
+D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	MXfold2	competitor	F1 (binary)	0.633	RNAfold	0.614	no	
+D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	RNAfold	competitor	F1 (binary)	0.614	RNAfold	0.614	no	
+D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	LinearFold	competitor	F1 (binary)	0.614	RNAfold	0.614	no	
+D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	RiNALMo	competitor	F1 (binary)	0.355	RNAfold	0.614	no	
+D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	RNA-FM	competitor	F1 (binary)	0.422	RNAfold	0.614	no	
+D02_ERNIE_RNA_new	ERNIE-RNA	PMC12627772	Table 2	bpRNA-new	5388	UFold	competitor	F1 (binary)	0.484	RNAfold	0.614	no	
 D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	ERNIE-RNA attn-map	proposed	F1 (binary)	0.748	RNAfold	0.492	no	same 1305 sequences as ours, but their RNAfold scores 0.492 against our 0.5080, so their rule differs and our baseline is not inserted
-D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	RiNALMo	competitor	F1 (binary)	0.701	RNAfold	0.492	no
+D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	RiNALMo	competitor	F1 (binary)	0.701	RNAfold	0.492	no	
 D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	MXfold2	competitor	F1 (binary)	0.552	RNAfold	0.492	no	MXfold2's own paper reports 0.575 under its own rule
-D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	CONTRAfold	competitor	F1 (binary)	0.522	RNAfold	0.492	no
-D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	LinearFold	competitor	F1 (binary)	0.510	RNAfold	0.492	no
-D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	RNAfold	competitor	F1 (binary)	0.492	RNAfold	0.492	no
-D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	UFold	competitor	F1 (binary)	0.485	RNAfold	0.492	no
-D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	E2Efold	competitor	F1 (binary)	0.093	RNAfold	0.492	no
+D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	CONTRAfold	competitor	F1 (binary)	0.522	RNAfold	0.492	no	
+D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	LinearFold	competitor	F1 (binary)	0.510	RNAfold	0.492	no	
+D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	RNAfold	competitor	F1 (binary)	0.492	RNAfold	0.492	no	
+D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	UFold	competitor	F1 (binary)	0.485	RNAfold	0.492	no	
+D03_ERNIE_RNA_TS0	ERNIE-RNA	PMC12627772	Table 1	TS0	1305	E2Efold	competitor	F1 (binary)	0.093	RNAfold	0.492	no	
+D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	1-mer RNAret	proposed	F1	0.6537	none		no_anchor	bpRNA TR0/TS0 verified byte-identical to ours on all 12,119 RNAs (ids, sequences, reference base pairs) from the authors' own Zenodo release 18313475; but the table carries no thermodynamic anchor, so the scoring rule is unverified and no baseline is inserted. UFold appears here at 0.6301 where its own paper reports 0.654 and our re-inference of its released weights gives 0.6540, which is consistent with a retraining rather than a shared rule.
+D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	3-mer RNAret	competitor	F1	0.641	none		no_anchor	
+D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	5-mer RNAret	competitor	F1	0.6126	none		no_anchor	
+D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	Ufold	competitor	F1	0.6301	none		no_anchor	
+D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	RNAErnie	competitor	F1	0.6084	none		no_anchor	
+D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	RNA-FM	competitor	F1	0.5874	none		no_anchor	
+D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	RNA-MSM	competitor	F1	0.5305	none		no_anchor	
+D04_RNAret	RNAret	PMC13111708	Table 2	TS0	1305	RNABERT	competitor	F1	0.5139	none		no_anchor	
