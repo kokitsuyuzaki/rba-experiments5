@@ -7,3 +7,7 @@ TestSetB: 409/430 assigned a family at the gathering threshold
 wrote results/tables/rfam/rfam_TestSetB.tsv
 results/tables/clusters_TestSetB_rfam.tsv: 430 sequences, 23 named family groups, 21 unassigned kept as singletons
 cmscan: 3966 sequences of archiveII against Rfam.cm
+archiveII: 3737/3966 assigned a family at the gathering threshold
+wrote results/tables/rfam/rfam_archiveII.tsv
+results/tables/clusters_archiveII_rfam.tsv: 3966 sequences, 24 named family groups, 229 unassigned kept as singletons
+ALLDONE

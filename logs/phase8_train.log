@@ -1,5 +1,1 @@
-3 runs over 1 variants, 5 at a time, 3 epochs each
-  E0_full                seed 1  train_failed_rc1 F=  0.0 min
-  E0_full                seed 2  train_failed_rc1 F=  0.0 min
-  E0_full                seed 3  train_failed_rc1 F=  0.0 min
-wrote /data/rba5/ablation/runs/ablation_results.tsv
+17 runs over 17 variants, 5 at a time, 3 epochs each
