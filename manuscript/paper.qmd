@@ -663,6 +663,41 @@ E: insufficient information. Tier D comparisons are excluded from paired
 statistical tests and Tier E from quantitative rank comparisons. MXfold2 is
 Tier A; UFold is Tier C, because its training split is not released.
 
+## Independent checking {#sec-checking}
+
+Two checks were run by sessions that did not write the paper, as the
+analysis plan requires.
+
+A cold reader was given the manuscript and the figures and nothing else: no
+plan, no expected conclusion, no access to the code or the result tables.
+It found three statements that were wrong rather than merely unclear. One
+claim about the retrieval-or-fold baseline contradicted this paper's own
+Table 1. One confidence interval had been copied from the stratum above it.
+One pair of intervals was printed with its bounds reversed. All three are
+corrected here, and the question it asked first --- why the exposure counts
+and the accuracy figures sat side by side without being crossed --- is what
+@sec-strata now answers.
+
+A verifier was given the data, the code and the run logs, and recomputed
+the paper's numbers with its own scorer and its own bootstrap. It confirmed
+all six reproductions to zero per-sequence discrepancy, every cell of Table
+1, the exposure counts by direct string comparison, Table 4, the pair
+decomposition, the cluster counts, both quotations, and --- by brute force
+against exhaustive search --- that the shift-tolerant rule is a genuine
+maximum bipartite matching and that the ambiguity masking really does stop
+an N matching an N. It also found that the comparison with CONTRAfold
+depended on which released checkpoint was used, which is why
+@sec-augmentation now prints both; that the explanation given for the 23S
+result was factually wrong; that the augmentation identities quoted were a
+different quantity from the one named; and that the novel-pair precision
+was not using the estimator the Methods prescribes. All are corrected.
+
+One qualification. The verifier was reading the manuscript while it was
+being edited in response to the cold reader, so for part of its run the text
+it checked was not the text printed here. Its findings were re-checked
+against the final version, but the two passes were not cleanly separated in
+time, and we would run them in sequence next time.
+
 # What is set up but not yet run {#sec-unfinished}
 
 Stating this explicitly is part of the design. The retraining experiments ---
