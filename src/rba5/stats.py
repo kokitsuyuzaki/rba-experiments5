@@ -52,6 +52,112 @@ def cluster_bootstrap_ci(
     return point, float(lo), float(hi)
 
 
+def cluster_bootstrap_statistic(
+    values: Sequence[float],
+    clusters: Sequence[str],
+    statistic,
+    *,
+    n_boot: int = 2000,
+    alpha: float = 0.05,
+    seed: int = 20270101,
+) -> tuple[float, float, float]:
+    """(point, lower, upper) for any statistic, resampling whole clusters.
+
+    Amendment A-22.  :func:`cluster_bootstrap_ci` is a closed form for the
+    mean and cannot be reused for the median, and the median is what some of
+    the audited papers rank by: Zablocki et al.'s own notebooks sort methods
+    on ``df.groupby(['LLM']).median()``.  Auditing a ranking means computing
+    the statistic that produced it, in the point estimate and in every
+    bootstrap replicate alike.
+
+    This is the general, slow version: each replicate materialises the
+    resampled values and calls ``statistic`` on them.  ``n_boot`` defaults
+    lower than the mean's 10,000 for that reason; the median's interval is
+    wide enough that the extra replicates would not change a conclusion.
+    """
+    v = np.asarray(values, dtype=float)
+    ok = ~np.isnan(v)
+    v, cl = v[ok], np.asarray(clusters)[ok]
+    if v.size == 0:
+        return float("nan"), float("nan"), float("nan")
+    point = float(statistic(v))
+    _uniq, inverse = np.unique(cl, return_inverse=True)
+    n_cl = int(inverse.max()) + 1
+    members = [np.flatnonzero(inverse == k) for k in range(n_cl)]
+    rng = np.random.default_rng(seed)
+    boots = np.empty(n_boot, dtype=float)
+    for b in range(n_boot):
+        pick = rng.integers(0, n_cl, size=n_cl)
+        idx = np.concatenate([members[k] for k in pick])
+        boots[b] = statistic(v[idx])
+    lo, hi = np.quantile(boots, [alpha / 2, 1 - alpha / 2])
+    return point, float(lo), float(hi)
+
+
+def paired_difference_of(
+    a: Mapping[str, float],
+    b: Mapping[str, float],
+    clusters: Mapping[str, str],
+    *,
+    statistic: str = "mean",
+    n_boot: int | None = None,
+    alpha: float = 0.05,
+    seed: int = 20270101,
+) -> dict[str, float]:
+    """``statistic(a) - statistic(b)`` with a cluster bootstrap interval.
+
+    Amendment A-22.  Note what this is *not*: for ``statistic="median"`` it
+    is the difference of two medians, not the median of the differences.
+    Those are different quantities, and the first is the one a published
+    table of per-method medians is ranked on, so it is the one that audits
+    that table.  The pairing still matters --- both methods are evaluated on
+    the same RNAs and resampled together --- but it enters through the
+    resample, not through a per-RNA subtraction.
+
+    For ``statistic="mean"`` the two coincide, and
+    :func:`paired_difference` remains the faster route.
+    """
+    ids = sorted(set(a) & set(b))
+    av = np.array([a[i] for i in ids], dtype=float)
+    bv = np.array([b[i] for i in ids], dtype=float)
+    cl = np.array([clusters.get(i, i) for i in ids])
+    if statistic == "mean":
+        fn, default_boot = np.mean, 10000
+    elif statistic == "median":
+        fn, default_boot = np.median, 2000
+    else:  # pragma: no cover - guarded by the caller
+        raise ValueError(f"unknown statistic {statistic!r}")
+    n_boot = default_boot if n_boot is None else n_boot
+
+    if av.size == 0:
+        return {"n": 0, "n_cluster": 0, "statistic": statistic, "diff": float("nan"),
+                "ci_low": float("nan"), "ci_high": float("nan"),
+                "excludes_zero": False, "a": float("nan"), "b": float("nan")}
+
+    _uniq, inverse = np.unique(cl, return_inverse=True)
+    n_cl = int(inverse.max()) + 1
+    members = [np.flatnonzero(inverse == k) for k in range(n_cl)]
+    rng = np.random.default_rng(seed)
+    boots = np.empty(n_boot, dtype=float)
+    for i in range(n_boot):
+        pick = rng.integers(0, n_cl, size=n_cl)
+        idx = np.concatenate([members[k] for k in pick])
+        boots[i] = fn(av[idx]) - fn(bv[idx])
+    lo, hi = np.quantile(boots, [alpha / 2, 1 - alpha / 2])
+    point = float(fn(av) - fn(bv))
+    return {
+        "n": len(ids),
+        "n_cluster": n_cl,
+        "statistic": statistic,
+        "a": float(fn(av)),
+        "b": float(fn(bv)),
+        "diff": point,
+        "ci_low": float(lo),
+        "ci_high": float(hi),
+        "excludes_zero": bool(not math.isnan(lo) and (lo > 0 or hi < 0)),
+    }
+
+
 def cluster_bootstrap_ratio(
     numerator: Sequence[float],
     denominator: Sequence[float],

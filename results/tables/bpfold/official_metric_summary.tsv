@@ -1,0 +1,7 @@
+set	rule	n	mean_f1	median_f1	published	mean_minus_published	n_total	coverage
+PDB_test	f1_official	116	0.813944978	0.88	0.814	-5.5022e-05		
+PDB_test	f1_strict_full_reference	116	0.75930935	0.817243473	0.814	-0.05469065		
+PDB_test	f1_strict_canonical_reference	116	0.813944978	0.88	0.814	-5.5022e-05		
+PDB_test	baseline:B1	116	0.555631498	0.772062085			116.0	1.0
+PDB_test	baseline:B1f	116	0.555631498	0.772062085			116.0	1.0
+PDB_test	baseline:B_exact	46	0.970055695	1.0			116.0	0.396551724

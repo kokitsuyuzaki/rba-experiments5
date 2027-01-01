@@ -282,20 +282,51 @@ SETTINGS = {
         # run_bprna-new.py: same weights as the TS0 run, so the same training set.
         "train_rule": "partition in ('TR0', 'VL0')",
     },
-    # sincFold's own cross-validation on RNAstralign.  This is a genuinely
-    # different test set from anything in rna-llm-folding; sincFold's
-    # ArchiveII split files, by contrast, are byte-identical to
-    # rna-llm-folding's, so that benchmark is not independent evidence and is
-    # not re-run here.
+    # --- sincFold (Bugnon et al. 2024) -----------------------------------
+    #
+    # A split file does not fix a training set; the training code does.
+    # sincFold's ``train()`` in ``src/sincfold/__init__.py`` calls
+    # ``net.fit(train_loader)`` on ``train.csv`` alone and uses the validation
+    # loader only through ``net.test(valid_loader)``, to pick the checkpoint
+    # with the best validation F1.  Its README passes the valid partition
+    # separately with ``--valid-file``.  So sincFold's *supervised* training
+    # set is ``partition == 'train'``, where rna-llm-folding's
+    # ``run_archiveii_kfold.py`` trains on ``partition != "test"`` and thereby
+    # includes valid.
+    #
+    # The two papers' ArchiveII split files agree row for row on fold,
+    # partition and id (the file bytes differ: sincFold names the column
+    # ``fold_number`` and writes ``min_train_dist`` differently).  The same
+    # split under two different training rules is two different training
+    # sets, so the 1-NN run cannot be shared between them, and before this
+    # was fixed 391 of ArchiveII's 3,864 test RNAs were served a template
+    # that sincFold never trained on.
+    #
+    # ArchiveII family-wise is not affected: its split file has no valid
+    # partition at all, so both rules select the same training set.  That is
+    # asserted in the tests rather than assumed here.
+    "sincfold_ArchiveII_seqwise": {
+        "repo": "sincFold",
+        "dataset": "ArchiveII",
+        "variant": "",
+        "folds": [0, 1, 2, 3, 4],
+        "results": None,
+        "train_rule": "partition == 'train'",
+    },
     "RNAstralign_kfold": {
         "repo": "sincFold",
         "dataset": "RNAstralign",
         "variant": "",
         "folds": [0, 1, 2, 3, 4],
         "results": None,
-        "train_rule": "partition != 'test'",
+        "train_rule": "partition == 'train'",
     },
 }
+
+#: Settings whose training set is the ``train`` partition alone.  Kept as a
+#: set rather than parsed out of ``train_rule`` so that adding a setting with
+#: a new rule is a compile-time decision, not a string match.
+TRAIN_ONLY = {"sincfold_ArchiveII_seqwise", "RNAstralign_kfold"}
 
 
 def setting_repo(setting: str) -> str:
@@ -305,17 +336,23 @@ def setting_repo(setting: str) -> str:
 def split_ids(setting: str, fold=None) -> tuple[list[str], list[str]]:
     """``(test_ids, train_ids)`` for one fold of one setting.
 
-    The training rule comes from the run script.  For the two bpRNA settings
-    the training set is ``TR0`` together with ``VL0``; for the two ArchiveII
-    cross-validations it is everything in the fold that is not ``test``,
-    which includes ``valid``.
+    The training rule comes from the run script, never from the partition
+    names alone.  For the two bpRNA settings the training set is ``TR0``
+    together with ``VL0``; for rna-llm-folding's ArchiveII cross-validations
+    it is everything in the fold that is not ``test``, which includes
+    ``valid``; for sincFold's it is the ``train`` partition alone, because
+    that is what its ``train()`` fits on.
     """
     cfg = SETTINGS[setting]
     sp = load_splits(cfg["dataset"], cfg["variant"], setting_repo(setting))
-    if setting in ("ArchiveII_kfold", "ArchiveII_famfold", "RNAstralign_kfold"):
+    if setting in ("ArchiveII_kfold", "ArchiveII_famfold",
+                   "RNAstralign_kfold", "sincfold_ArchiveII_seqwise"):
         g = sp[sp.fold == fold]
         test = g[g.partition == "test"].id.tolist()
-        train = g[g.partition != "test"].id.tolist()
+        if setting in TRAIN_ONLY:
+            train = g[g.partition == "train"].id.tolist()
+        else:
+            train = g[g.partition != "test"].id.tolist()
     elif setting == "PDB-RNA":
         test = sp[sp.partition == "test"].id.tolist()
         train = sp[sp.partition == "train"].id.tolist()

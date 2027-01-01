@@ -629,3 +629,102 @@ ArchiveII ランダム (0.179, 0.885)、BPfold Rfam (0.021, 0.689)、
 正の関係は見えるが、PDB-RNA (0.394) と ArchiveII family 分割 (0.722) は
 どちらも OV1 率 0 であり、
 この 0.33 の差は重なりでは一切説明されない。
+
+## A-20 近縁除去 (arm D) の定義と実装の不一致を修正する (2027-01-01)
+
+### 変更
+
+`scripts/ablation/archiveii_retrain.py` の arm D を、
+仕様どおりの定義
+
+```
+remove(t)  iff  max_{q in test} identity(t, q) >= threshold
+```
+
+で実装し直す。判定は訓練 RNA 側の性質であり、
+訓練 RNA 1 本ごとに全テスト RNA との同一性の最大値を計算する。
+定義は `src/rba5/removal.py` に 1 箇所だけ置き、
+全対全の計算は `scripts/ablation/train_max_identity.py` が行って
+`results/tables/neighbours/train_max_identity_*.tsv.gz` に保存する。
+
+**fold 0 の arm D の既存結果 (3 training seed) は無効とし、破棄する。**
+他の腕 (A・B・C・E) は除去集合の定義が変わらないので有効である。
+
+### 理由
+
+旧実装は 1-NN 表 (`ArchiveII_kfold_<fold>.tsv.gz`) の `nn_template` 列、
+すなわち**各テスト RNA の最近傍 1 本**のうち同一性が閾値以上のものを
+除去していた。これはテスト RNA 側の性質であり、定義と異なる。
+
+ある訓練 RNA が、あるテスト RNA と非常に似ていても、
+そのテスト RNA の最近傍の座を他の訓練 RNA に取られていれば、
+除去候補にすらならない。完全一致する訓練 RNA が 3 本あれば、
+tie-break に勝った 1 本しか除去されない。
+
+### この時点で見ていた結果
+
+fold 0 の arm D は 477 本を除去していたが、
+除去後の訓練集合にテスト配列と**完全一致する訓練 RNA が 112 本残存**していた
+(外部からの独立確認、本作業で再現)。
+閾値 0.80 以上を除去したはずの集合に同一性 1.00 が残るのは、
+定義ではなく実装の誤りである。
+
+arm D の旧結果は A−D = +0.0278 [0.0163, 0.0371] を与えていた。
+これは「同一性 0.80 超を除去した代償」ではなく
+「各テスト RNA の最近傍のうち 0.80 超のものを除去した代償」であった。
+
+### 併せて行う横断監査
+
+MXfold2 の Phase 8 (`scripts/ablation/build_variants.py` 系列) の
+E3/E4/E5 (同一性閾値) についても同じ誤りがないかを確認し、
+結果を `docs/blockers.md` に記録する。
+
+
+## A-21 sincFold の訓練集合から validation を外す (2027-01-01)
+
+### 変更
+
+sincFold (Bugnon et al. 2024) を出典とする評価設定について、
+1-NN のテンプレート集合を `partition != "test"` から
+`partition == "train"` に変更し、最近傍探索をやり直す。
+
+対象は ArchiveII 配列単位 CV (`sincfold_ArchiveII_seqwise`) と
+RNAStrAlign 5-fold CV (`RNAstralign_kfold`)。
+ArchiveII family 単位 CV は分割ファイルに valid 区画が存在しないため影響を受けない
+(テストで固定する)。
+
+Zablocki et al. 2025 の `ArchiveII_kfold` は変更しない。
+同論文の `run_archiveii_kfold.py` は実際に `partition != "test"` で学習している。
+
+### 理由
+
+分割ファイルが同一でも、訓練コードが同一とは限らない。
+sincFold の `src/sincfold/__init__.py` の `train()` は
+`net.fit(train_loader)` を train.csv のみに対して呼び、
+valid は `net.test(valid_loader)` で
+**最良 F1 の checkpoint を選ぶためだけに**使う。
+README も `--valid-file` で別に渡している。
+したがって sincFold が教師あり学習に使った集合は train だけである。
+
+旧実装は「ArchiveII の分割ファイルが両論文で同一だから B1f も共用できる」と
+していたが、同一なのは分割であって訓練集合ではない。
+
+なお valid は checkpoint 選択に使われているので完全に未使用ではない。
+これは弱いリーケージ経路であり、本文で区別して記述する。
+テンプレート集合としては教師あり訓練集合を採る。
+
+### この時点で見ていた結果
+
+旧 B1f の予測を独立に集計すると、ArchiveII 3,864 本のうち
+**391 本**が valid 区画の RNA をテンプレートとして選んでいた
+(fold 別 59 / 75 / 69 / 92 / 96、本作業で再現)。
+
+完全一致件数 (本作業で独立に再計算):
+
+| 設定 | 訓練集合 | 配列一致 | 配列・構造一致 |
+|---|---|---|---|
+| Zablocki ArchiveII | train+valid | 692 | 664 |
+| sincFold ArchiveII | train のみ | 651 | 623 |
+| sincFold RNAStrAlign | train のみ | 6,654 | 6,634 |
+
+RNAStrAlign は旧 6,951 から 6,654 に減る。
