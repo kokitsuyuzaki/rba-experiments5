@@ -1492,15 +1492,34 @@ time, and we would run them in sequence next time.
 
 # What is set up but not yet run {#sec-unfinished}
 
-Stating this explicitly is part of the design. The retraining experiments are
-under way rather than absent, and @sec-removal reports the one condition that
-is complete. The remaining conditions --- same-family, same-family-or-clan,
-60% identity and same-clan --- are queued behind it on a single GPU shared with
-another project, at roughly forty minutes a run and five runs a condition, and
-their numbers are therefore not in this version. Foundation-model pretraining audits are limited by access:
-ERNIE-RNA's pretraining corpus returns HTTP 403. Two 2026 preprints could not
-be read in full and their axes are marked unknown rather than absent. The
-full list, with reason codes, is `docs/blockers.md`.
+Stating this explicitly is part of the design.
+
+The retraining experiments are under way rather than absent. @sec-removal
+reports the MXfold2 condition that is complete, and @sec-retrain gives the
+design and the identifiability check for the ArchiveII one-hot arms, whose
+numbers are not in this version: they are queued on a single GPU shared with
+another project. The remaining MXfold2 conditions are queued behind them.
+
+We audited eight papers quantitatively where the round aimed at ten. The
+shortfall is real and we have not closed it by relaxing what counts as a
+comparable condition. Five further tables were investigated to the full text,
+the supplementary and the repository, and rejected on the anchor: NTFold's
+RNAfold on ArchiveII is 0.631 against our 0.581, and both NTFold and CNNfold
+print the identical RNAStralign baseline row --- RNAfold 0.540, where our own
+measurement on the set of that name is 0.635 --- which shows they transcribe a
+common source rather than running the baseline. A transcribed baseline row is
+not evidence of an evaluation condition; that is why the anchor is required.
+
+Several papers on the round's priority list publish neither per-sequence
+predictions nor a runnable evaluation against a held test set: KnotFold,
+structRFM, TU-Fold, PriFold, RNAErnie and RiNALMo were each checked in their
+repository, releases, Zenodo and Hugging Face. Auditing them needs GPU
+inference from released weights, which is Tier B work we have not begun.
+
+Foundation-model pretraining audits are limited by access: ERNIE-RNA's
+pretraining corpus returns HTTP 403. Two 2026 preprints could not be read in
+full and their axes are marked unknown rather than absent. The full list, with
+reason codes and the measured anchors, is `docs/blockers.md`.
 
 # Novelty with respect to existing criticism {#sec-novelty}
 
