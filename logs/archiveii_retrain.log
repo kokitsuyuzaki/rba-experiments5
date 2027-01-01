@@ -1,0 +1,9 @@
+
+=== fold 0: 3091 training RNAs ===
+  arm A: removes     0 (0.0%)
+  arm B: removes   239 (7.7%)
+  arm C: removes   239 (7.7%)
+  arm D: removes   477 (15.4%)
+  arm E: removes   239 (7.7%)
+
+-- fold 0 arm A train seed 1

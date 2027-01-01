@@ -17,3 +17,13 @@
     archiveII 1500/3966  167s  eta 275s
     archiveII 2000/3966  249s  eta 245s
     archiveII 2500/3966  312s  eta 183s
+    archiveII 3000/3966  373s  eta 120s
+    archiveII 3500/3966  426s  eta 57s
+  B1f: n=3966 abstained=0 mean F1=0.827741
+  B_exact: n=890 abstained=3076 mean F1=0.918695
+  wrote /home/ubuntu/rba-experiments5/results/predictions/bpfold/archiveII.tsv.gz
+
+=== bpfold_bpRNAnew: 5401 queries x 12783 templates ===
+    bpRNAnew 500/5401  73s  eta 717s
+    bpRNAnew 1000/5401  138s  eta 608s
+    bpRNAnew 1500/5401  188s  eta 490s

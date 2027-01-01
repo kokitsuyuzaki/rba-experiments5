@@ -1,3 +1,18 @@
 === RNAstralign_kfold ===
   RNAstralign_kfold_0: 4523 queries x 18088 templates
     200/4523  27s  eta 579s
+    400/4523  52s  eta 537s
+    600/4523  79s  eta 517s
+    800/4523  107s  eta 497s
+    1000/4523  133s  eta 470s
+    1200/4523  161s  eta 446s
+    1400/4523  192s  eta 428s
+    1600/4523  223s  eta 408s
+    1800/4523  256s  eta 387s
+    2000/4523  290s  eta 366s
+    2200/4523  328s  eta 347s
+    2400/4523  365s  eta 323s
+    2600/4523  396s  eta 293s
+    2800/4523  423s  eta 260s
+    3000/4523  452s  eta 229s
+    3200/4523  484s  eta 200s

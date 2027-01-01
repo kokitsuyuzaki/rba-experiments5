@@ -340,6 +340,136 @@ That is a defensible choice for their purpose, and it means the fairest
 statement of our result is the one that uses the stronger MXfold2: at 0.575 it
 still sits below the transfer baseline's 0.734.
 
+## Nineteen methods on one benchmark suite {#sec-llmbench}
+
+The audits above each rest on one paper's own apparatus. A benchmarking paper
+changes the arithmetic of the exercise: Zablocki and colleagues [@zablocki2025]
+trained a single prediction head on seven sequence representations --- one-hot,
+RiNALMo, ERNIE-RNA, RNAErnie, RNA-MSM, RNABERT and RNA-FM --- and evaluated all
+seven on five settings, publishing the predicted structure of every test RNA in
+every one. That is 14,496 test RNAs and seven method columns, obtained without
+running a model.
+
+We rescored all of it with their own `f1_strict`, imported rather than
+reimplemented, joining reference to prediction on the identifier. All 35
+method-by-setting means reproduce the score tables their figures are drawn from
+to nine decimal places. Their aggregation script pairs reference and prediction
+rows *by position* and never joins on an identifier; we checked all 119
+(setting, method, fold) combinations and the orders agree everywhere, so their
+shortcut is sound --- but it is sound as a fact we verified, not as an
+assumption we inherited.
+
+Reading the training set off the run scripts rather than off the partition
+names matters here. `run_archiveii_kfold.py` trains on everything in a fold
+that is not the test partition, so the `valid` rows are in the training set;
+`run_bprna.py` concatenates TR0 with VL0, giving 12,114 templates rather than
+TR0's 10,814. Our baseline is given exactly the structures the model was
+given, in each case.
+
+sincFold's repository supplies a second such suite: twelve methods on ArchiveII
+under a sequence-wise split, six under a family-wise split, and twelve on
+RNAstralign. Its ArchiveII split files are byte-identical to Zablocki's ---
+same folds, same sequences, same reference pairs --- so the nineteen method
+columns the two papers jointly provide are nineteen methods on *one* test set.
+We count audited papers and distinct test sets in separate columns throughout
+(@tbl-registry) precisely so that this cannot read as replication.
+
+Across these settings the baseline wins four comparisons and loses four, and
+the pattern in the losses is more informative than the wins. On ArchiveII's
+random split it reaches 0.925 against the best published 0.885, and against
+sincFold's own 0.911. On bpRNA TS0 it reaches 0.747 against 0.628. But on
+PDB-RNA it scores 0.350 against RiNALMo's 0.394, and the family-wise settings
+are a rout in the other direction: 0.025 against ERNIE-RNA's 0.722.
+
+## What a benchmark shares with its own training set {#sec-overlap}
+
+The ArchiveII result above invites a simple question, and the answer is the
+strongest single finding of this work.
+
+ArchiveII holds 3,864 RNAs but only 3,353 distinct sequences. Under the
+published random 5-fold split, **692 of the 3,864 test RNAs --- 17.9% --- have a
+byte-identical sequence in their own fold's training set**, and 664 of them,
+17.2%, have the identical reference structure as well. Under the leave-one-
+family-out split of the same 3,864 RNAs the counts are 0 and 0. We reproduced
+these four numbers through two independently written code paths before looking
+at any performance figure, and neither was adjusted to reach them.
+
+The 28 that differ between the two counts are a finding in their own right:
+the same sequence carries two different annotated structures in the same
+collection.
+
+To put a floor under what that is worth, we added a baseline that does nothing
+but look the sequence up. `B_exact` returns a training RNA's structure when the
+test sequence occurs there verbatim, choosing the lexicographically smallest
+identifier among duplicates --- a rule that never consults a reference
+structure --- and abstains otherwise. Abstentions are recorded as abstentions
+and never as zeros. On ArchiveII's random split it answers for 17.9% of the
+test set and scores **0.991** there, with 654 of its 692 answers exactly right.
+A lookup table, with no model, no energy function and no alignment, is
+near-perfect on a sixth of the benchmark.
+
+This is not confined to ArchiveII, and the largest share is on experimental
+structures. Measured against the 12,783 structures BPfold actually trains on
+--- TR0, VL0 and 669 PDB structures, as its own `data_index.yaml` lists them
+--- **46 of the 116 RNAs in its PDB test set, 39.7%, occur verbatim in its
+training set**, 23 with the identical structure, and the lookup baseline scores
+0.955 where it answers. Its archiveII evaluation is 22.4% duplicated, 890 of
+3,966. Its Rfam 12.3--14.10 set is only 2.1% duplicated, and of those 227 just
+6 share the structure, so 221 are one sequence under two annotations.
+
+Three settings have no duplication at all: both family-wise splits, and
+bpRNA-new. @fig-overlap keeps them in, because a zero is the result for a split
+built to avoid the problem, and dropping them would turn a figure about
+benchmark construction into a figure about the benchmarks that leak.
+
+![What each evaluation shares with its own training set, and what a verbatim
+lookup achieves on it. (a) The share of test RNAs with an identical training
+sequence, with the subset that shares the reference structure drawn inside it.
+(b) The lookup baseline's coverage and the F it reaches where it
+answers; both marks are needed, since covering 18% at 0.99 and covering 100%
+at 0.18 are not the same
+finding.](../results/figures/figure8_overlap.pdf){#fig-overlap width=100%}
+
+## Dropping the duplicates, and then removing them {#sec-splitchange}
+
+Two different operations are easy to confuse, and this section keeps them
+apart.
+
+The first is to drop exposed RNAs from the *test* set and rescore predictions
+that were made once. On ArchiveII's random split, removing the 692 with an
+identical training sequence moves the baseline from 0.925 to 0.910; requiring
+maximum identity below 0.70 moves it to 0.628 on the 468 that survive. The
+published methods move too, and crossing over: at that stratum ERNIE-RNA scores
+0.693 and RiNALMo 0.685, both above the baseline. Where no close relative is
+available the language models are ahead, and they are ahead by having learnt
+something the baseline cannot copy.
+
+But a model trained with relatives keeps what it learnt from them however the
+test set is later filtered, so this operation cannot say what the model would
+have scored had it never seen one. Only retraining can, and @sec-retrain does
+that.
+
+The second operation is to change the split. ArchiveII's two published
+cross-validations test the *same* 3,864 RNAs and differ only in how the
+training sets were drawn, so every method's two scores pair RNA by RNA
+(@fig-splits). The baseline falls by 0.899 [0.845, 0.936]; ERNIE-RNA by 0.163
+[0.137, 0.191] and RiNALMo by 0.183 [0.135, 0.226]; the weaker representations
+fall between 0.29 and 0.45. The retrieval baseline is the most split-sensitive
+method in the comparison and the two strongest language models are the most
+robust. That ordering is a result in their favour and we report it as one.
+
+The two splits differ in training-set size as well as in family overlap --- a
+leave-one-family-out fold removes a whole family, which for the large families
+is most of the data --- so this is the cost of moving a fixed test set between
+two published splits, and not the causal effect of family sharing on its own.
+
+![The same 3,864 ArchiveII RNAs under two published splits. (a) Each method's
+mean F under the random and the family-wise cross-validation, joined by a line;
+the slope is its sensitivity to how the split was drawn. (b) The paired drop
+with a family cluster bootstrap interval. The baselines are drawn in the
+transfer colour and the language models in the model
+colour.](../results/figures/figure9_split_change.pdf){#fig-splits width=100%}
+
 ## Running UFold itself {#sec-ufold}
 
 Rather than transcribe UFold's published values we reran it with its released
@@ -973,6 +1103,41 @@ sequences. We attach no interval either --- Tier D is excluded from paired
 testing by the plan --- and that is precisely the point: a 0.007 margin with no
 interval on either side is not evidence that one method is better than the
 other.
+
+## Removing the duplicates from training, not from the test set {#sec-retrain}
+
+Stratifying a fixed prediction set tells us how much of a published score was
+earned on test RNAs with a relative to lean on. It cannot tell us what the
+model would have scored had it never seen one, because the weights already
+contain whatever the duplicates taught. That question needs the training set
+changed and the model trained again, with the test set held fixed.
+
+ArchiveII's one-hot predictor is small enough to retrain, and the benchmarking
+paper's own code and partitions make the comparison exact. On fold 0, holding
+the 773 test RNAs fixed, we train five arms:
+
+| arm | training set | removed | share of fold |
+|---|---|---|---|
+| A | the published fold | 0 | 0.0% |
+| B | drop every training RNA whose sequence is in the test set | 239 | 7.7% |
+| C | drop the same number uniformly at random | 239 | 7.7% |
+| D | drop everything above 0.80 identity to any test RNA | 477 | 15.4% |
+| E | drop the same number as B, matched on length and GC | 239 | 7.7% |
+
+The estimands are kept apart as the plan requires: the total drop is A−B, the
+effect of simply having less data is A−C, and the duplicate-specific effect is
+C−B against the random control and E−B against the matched one.
+
+Amendment A-15 records why the removal share is printed before any model is
+trained. In the MXfold2 ablation, removing a whole family took out 63% of the
+training set, at which point a same-sized random control removes most of the
+relatives by chance and the contrast stops estimating what it was meant to.
+Here the largest removal is 15.4% and the primary arm removes 7.7%, so the
+contrast is identifiable --- but the check runs regardless, because a check
+that only runs when you expect it to fail is not a check.
+
+Each arm is trained with three training seeds, separate from the removal seed;
+the combinations are not counted as independent replicates.
 
 ## What removing the relatives costs {#sec-removal}
 
