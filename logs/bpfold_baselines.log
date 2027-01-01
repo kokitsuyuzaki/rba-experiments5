@@ -5,3 +5,15 @@
   training set total: 12783 (expected 12783)
 
 === bpfold_bpRNA: 1305 queries x 12783 templates ===
+    bpRNA 500/1305  49s  eta 79s
+    bpRNA 1000/1305  99s  eta 30s
+  B1f: n=1305 abstained=0 mean F1=0.747998
+  B_exact: n=0 abstained=1305 
+  wrote /home/ubuntu/rba-experiments5/results/predictions/bpfold/bpRNA.tsv.gz
+
+=== bpfold_archiveII: 3966 queries x 12783 templates ===
+    archiveII 500/3966  65s  eta 454s
+    archiveII 1000/3966  113s  eta 336s
+    archiveII 1500/3966  167s  eta 275s
+    archiveII 2000/3966  249s  eta 245s
+    archiveII 2500/3966  312s  eta 183s

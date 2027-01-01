@@ -4,3 +4,5 @@ ArchiveII_famfold	3864	0	0.0			0
 PDB-RNA	62	0	0.0			0
 bpRNA_TS0	1305	0	0.0			0
 bpRNA_new	5401	0	0.0			0
+bpfold_PDB_test.tsv	116	46	0.396552	0.954532726	0.980887126	21
+bpfold_bpRNA.tsv	1305	0	0.0			0

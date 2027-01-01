@@ -1,0 +1,14 @@
+setting	paper	tier	benchmark	source_data	rule	n	ts0_derived	duplicate_of	per_sequence	audited
+ArchiveII_kfold	Zablocki2025	C	ArchiveII random 5-fold CV	ArchiveII	f1_strict	3864	False		True	True
+ArchiveII_famfold	Zablocki2025	C	ArchiveII leave-one-family-out CV	ArchiveII	f1_strict	3864	False		True	True
+PDB-RNA	Zablocki2025	C	PDB-RNA held-out test	PDB	f1_strict	62	False		True	True
+bpRNA_TS0	Zablocki2025	C	bpRNA TS0	bpRNA	f1_strict	1305	True		True	True
+bpRNA_new	Zablocki2025	C	bpRNA-new	bpRNA-new	f1_strict	5401	False		True	True
+sincfold_ArchiveII_seqwise	sincFold2024	C	ArchiveII sequence-wise CV	ArchiveII	f1_strict	3864	False	ArchiveII_kfold	True	True
+sincfold_ArchiveII_famwise	sincFold2024	C	ArchiveII family-wise CV	ArchiveII	f1_strict	3864	False	ArchiveII_famfold	True	True
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	22611	False		True	False
+bpfold_bpRNA	BPfold	C	bpRNA TS0	bpRNA	f1_strict	1305	True		True	True
+bpfold_archiveII	BPfold	C	archiveII (3,966 build)	ArchiveII	f1_strict	3966	False		True	True
+bpfold_bpRNAnew	BPfold	C	bpRNA-new	bpRNA-new	f1_strict	5401	False		True	True
+bpfold_Rfam12.3-14.10	BPfold	C	Rfam 12.3-14.10 new families	Rfam	f1_strict	10791	False		True	True
+bpfold_PDB_test	BPfold	C	PDB test (TS1+TS2+TS3)	PDB	f1_strict	116	False		True	True

@@ -31,3 +31,4 @@ wrote /data/rba5/ablation/runs/ablation_results.tsv
 4 runs over 4 variants, 1 at a time, 3 epochs each
   E7_clan_B              seed 1  ok           F=0.486824  37.8 min
   E7_clan_C2_rseed1      seed 1  ok           F=0.481408  37.6 min
+  E7_clan_C2_rseed2      seed 1  ok           F=0.497085  28.4 min

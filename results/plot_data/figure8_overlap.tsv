@@ -1,0 +1,6 @@
+setting	label	n_test	ov1_share	ov2_share	coverage	dict_f1
+ArchiveII_kfold	ArchiveII, random 5-fold	3864	0.179089	0.171843	0.179089	0.991178766
+ArchiveII_famfold	ArchiveII, leave-one-family-out	3864	0.0	0.0	0.0	nan
+PDB-RNA	PDB-RNA	62	0.0	0.0	0.0	nan
+bpRNA_TS0	bpRNA TS0	1305	0.0	0.0	0.0	nan
+bpRNA_new	bpRNA-new	5401	0.0	0.0	0.0	nan
