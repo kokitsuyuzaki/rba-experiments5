@@ -98,3 +98,4 @@
   RNAstralign_kfold_4: 4522 queries x 18089 templates
     200/4522  51s  eta 1098s
     400/4522  97s  eta 998s
+    600/4522  144s  eta 943s
