@@ -21,6 +21,8 @@ from __future__ import annotations
 import csv
 import pathlib
 import statistics
+import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -247,6 +249,72 @@ def checks() -> list[tuple[str, str, list[str]]]:
     return out
 
 
+def check_table_numbering() -> int:
+    """Each table number must name exactly one table, in each language.
+
+    The manuscripts number tables by hand, which works only as long as no
+    table carries a real caption: Quarto numbers a captioned table itself,
+    starting again from 1, and the result is two different tables both
+    called "Table 1" in one document.  That has happened twice, once from
+    an included table and once from an inline one, and neither showed up in
+    a build log --- the document rendered cleanly and was simply wrong.
+
+    Two checks, because one would not be enough.  Caption *definitions* are
+    counted in the sources, where a caption is marked and a prose reference
+    is not; counting in the rendered text instead would also count every
+    sentence that happens to end "... in Table 3."  Quarto's own numbering
+    is then looked for in the rendered PDF, where it is the only place it
+    appears, and where it prints a colon rather than the hand form's period.
+    """
+    problems = 0
+    for lang, word, pdf in (("English", "Table", "paper.pdf"),
+                            ("Japanese", "表", "paper_ja.pdf")):
+        src = ""
+        for f in sorted((ROOT / "manuscript").glob("*.qmd")) + \
+                 sorted((ROOT / "manuscript").glob("_table*.md")):
+            if f.name == "supplementary.qmd":
+                continue
+            if lang == "English" and ("_ja" in f.name):
+                continue
+            if lang == "Japanese" and f.name in ("paper.qmd",) :
+                continue
+            if lang == "Japanese" and f.name.startswith("_table") and "_ja" not in f.name:
+                continue
+            if lang == "English" and f.name == "paper_ja.qmd":
+                continue
+            src += f.read_text() + "\n"
+        # A caption starts its own block, so a blank line (or the start of
+        # the file) must precede it.  Without that, the check also catches a
+        # wrapped sentence beginning a line with "Table 1. One confidence
+        # interval had been copied ..." --- prose about a table, not a
+        # caption, and the first thing this flagged.
+        caption = rf"(?:\A|\n\n)\*?\*?{word} ([0-9]+)\. "
+        nums = re.findall(caption, src)
+        dupes = sorted({n for n in nums if nums.count(n) > 1})
+        if dupes:
+            problems += 1
+            print(f"  FAIL    {lang}: caption number(s) used twice: {', '.join(dupes)}")
+        else:
+            print(f"  ok      {lang}: {len(nums)} table captions, all distinct")
+
+        path = ROOT / "manuscript" / pdf
+        if not path.exists():
+            print(f"  skip    {pdf} is not built")
+            continue
+        text = subprocess.run(["pdftotext", str(path), "-"],
+                              capture_output=True, text=True).stdout
+        auto = re.findall(r"^Table [0-9]+:.*", text, re.M)
+        if auto:
+            problems += 1
+            print(f"  FAIL    {pdf}: Quarto numbered {len(auto)} table(s) itself, "
+                  "alongside the hand numbering:")
+            for a in auto[:3]:
+                print(f"            {a[:72]}")
+        else:
+            print(f"  ok      {pdf}: no table numbered by Quarto")
+    return problems
+
+
 def main() -> int:
     texts = {}
     for name in ("paper.qmd", "paper_ja.qmd"):
@@ -273,6 +341,9 @@ def main() -> int:
             print(f"  MISSING {needle:>14}  {desc}")
             print(f"          computed from {', '.join(sources)}")
 
+    print("\n=== table numbering ===")
+    numbering = check_table_numbering()
+
     ok = len(todo) - bad - only_one
     print(f"\n{ok}/{len(todo)} numbers in both manuscripts; "
           f"{only_one} in one only; {bad} in neither")
@@ -282,7 +353,7 @@ def main() -> int:
     if only_one:
         print("A number in one manuscript and not the other usually means an "
               "edit was applied to one file and skipped on the other.")
-    return 1 if (bad or only_one) else 0
+    return 1 if (bad or only_one or numbering) else 0
 
 
 if __name__ == "__main__":

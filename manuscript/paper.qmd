@@ -392,7 +392,7 @@ We count audited papers and distinct test sets in separate columns throughout
 
 : {tbl-colwidths="[16,32,10,20,22]"}
 
-**Table 5.** Every evaluation setting audited with per-sequence predictions.
+Table 5. Every evaluation setting audited with per-sequence predictions.
 Thirteen settings rest on ten distinct test sets drawn from five source
 collections; the last column names the setting an entry duplicates.
 
@@ -1034,7 +1034,7 @@ great deal:
 
 : {tbl-colwidths="[34,22,22,22]"}
 
-**Table 6.** Scores of UFold's two released checkpoints under its own
+Table 6. Scores of UFold's two released checkpoints under its own
 evaluation script.
 
 The first is what the released `ufold_test.py` selects for these sets and it
