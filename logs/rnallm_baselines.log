@@ -95,3 +95,11 @@
     3800/5401  274s  eta 116s
     4000/5401  290s  eta 102s
     4200/5401  305s  eta 87s
+    4400/5401  318s  eta 72s
+    4600/5401  334s  eta 58s
+    4800/5401  349s  eta 44s
+    5000/5401  365s  eta 29s
+    5200/5401  379s  eta 15s
+    5400/5401  394s  eta 0s
+  bpRNA_new: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/bpRNA_new.tsv.gz in 394s
+ALL_DONE Fri Jan  1 00:06:29 UTC 2027

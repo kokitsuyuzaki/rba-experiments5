@@ -1,0 +1,7 @@
+=== BPfold training set ===
+  bpRNA_TR0: 10814 structures (expected 10814)
+  bpRNA_VL0: 1300 structures (expected 1300)
+  PDB_669: 669 structures (expected 669)
+  training set total: 12783 (expected 12783)
+
+=== bpfold_bpRNA: 1305 queries x 12783 templates ===

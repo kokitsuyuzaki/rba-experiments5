@@ -1,4 +1,6 @@
 setting	n_test	n_covered	coverage	mean_f1_on_covered	median_f1_on_covered	perfect_on_covered
 ArchiveII_kfold	3864	692	0.179089	0.991178766	1.0	654
-bpRNA_TS0	1305	0	0.0			0
+ArchiveII_famfold	3864	0	0.0			0
 PDB-RNA	62	0	0.0			0
+bpRNA_TS0	1305	0	0.0			0
+bpRNA_new	5401	0	0.0			0
