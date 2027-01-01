@@ -300,6 +300,7 @@ rule verify:
     shell:
         "cd {workflow.basedir} && "
         "{PY} scripts/audit/verify_overlap_counts.py && "
+        "{PY} scripts/figures/check_figure_colours.py && "
         "{PY} scripts/ablation/verify_removal_arms.py && "
         "{PY} scripts/audit/check_manuscript_numbers.py"
 

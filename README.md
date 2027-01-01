@@ -56,16 +56,23 @@ The results point both ways, and both are reported.
   rather than relatives. No test RNA there reaches 70% identity while 93.9%
   share a clan.
 
-Three scripts check the work rather than produce it:
+Four scripts check the work rather than produce it:
 `scripts/audit/check_manuscript_numbers.py` ties all 48 figures in the
 manuscripts to the files they came from and holds the English and Japanese
 together; `scripts/audit/verify_overlap_counts.py` recounts the train-test
 overlap from the raw splits without importing the ladder that produced it;
 and `scripts/ablation/verify_removal_arms.py` confirms the ablation's arms
 differ as their definitions say, without importing the code that built them.
-The second of these found a disagreement on its first run and the
-verification was the thing at fault — which is the point of writing it by a
-different route.
+And `scripts/figures/check_figure_colours.py` measures every pair of
+colours that share a figure, in OKLab and under three simulated colour-vision
+deficiencies, because a figure that fails this renders perfectly and looks
+fine. It found five pairs below the floor, including a violet and a blue
+separated by 1.6 under deuteranopia while carrying "model" against "retrieval
+or fold".
+
+Two of these found real defects on their first run, one of them in the
+verification itself — which is the point of writing a check by a route
+different from the thing it checks.
 
 - `docs/analysis_plan.md` — conditions, scoring rules, claim-audit decision
   rules and primary endpoints, fixed before the results
