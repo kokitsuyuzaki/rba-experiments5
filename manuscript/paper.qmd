@@ -1258,8 +1258,28 @@ one-hot's 0.531 there, and the published five-fold mean is 0.541. We report
 this before the contrasts because it is the condition on their being about
 the paper at all.
 
-The remaining arms are still training on a GPU shared with another project,
-so their numbers are not in this version.
+Three of the four remaining arms have finished at training seed 1. Arm B,
+which drops the 239 training RNAs whose sequences occur in the test set,
+reaches **0.527**; arm C, dropping the same number uniformly at random,
+reaches **0.537**; arm D, dropping all 477 above 0.80 identity, reaches
+**0.510**. The estimands follow. The total drop A−B is **+0.013**, of which
+the data-size effect A−C accounts for **+0.004** and the duplicate-specific
+effect C−B for **+0.010**. Removing everything above 0.80 identity costs
+more than removing the exact duplicates alone --- A−D is **+0.031** --- which
+it must, since that arm removes twice as many training RNAs and the exact
+duplicates are among them.
+
+Two cautions travel with these four numbers. They are one training seed
+each, and the duplicate-specific effect, 0.010, is of the same size as the
+0.009 by which our arm A exceeds the published one-hot score on this fold;
+that gap is a difference between two runs of the same recipe, so a single
+seed does not separate C−B from run-to-run variation. Arms at training seeds
+2 and 3 were queued behind the MXfold2 ablation on the single GPU and several
+died when it took the device memory; they are re-queued to run once that
+batch ends. The matched control E has not produced a number at any seed for
+the same reason, so E−B is not reported here. We give C−B as the
+duplicate-specific effect and mark E−B as unfinished in @sec-unfinished
+rather than substitute one control for the other.
 
 ## What removing the relatives costs {#sec-removal}
 
@@ -1583,9 +1603,13 @@ Stating this explicitly is part of the design.
 
 The retraining experiments are under way rather than absent. @sec-removal
 reports the MXfold2 condition that is complete, and @sec-retrain gives the
-design and the identifiability check for the ArchiveII one-hot arms, whose
-numbers are not in this version: they are queued on a single GPU shared with
-another project. The remaining MXfold2 conditions are queued behind them.
+design, the identifiability check and four of the fifteen ArchiveII one-hot
+runs: arms A through D at training seed 1, which give A−B, A−C and C−B. What
+is missing there is the matched control E, and with it E−B, and training
+seeds 2 and 3 for every arm; those runs share one GPU with the MXfold2
+ablation, which took the device memory out from under several of them, and
+have been re-queued to run after that batch. The remaining MXfold2 conditions
+are ahead of them in that queue.
 
 We audited eight papers quantitatively where the round aimed at ten. The
 shortfall is real and we have not closed it by relaxing what counts as a

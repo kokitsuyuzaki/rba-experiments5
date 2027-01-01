@@ -1,0 +1,12 @@
+fold	arm	removal_seed	training_seed	n_train_full	n_removed	removed_share	n_train_used	n_test	epochs	identified	identity_threshold	minutes	n_scored	mean_f1	error
+0	A	1	1	3091	0	0.0	3091	773	15	True		67.83	773.0	0.540283762	
+0	B	1	1	3091	239	0.077321	2852	773	15	True		52.96	773.0	0.526906224	
+0	C	1	1	3091	239	0.077321	2852	773	15	True		48.28	773.0	0.53668652	
+0	D	1	1	3091	477	0.154319	2614	773	15	True	0.8	40.38	773.0	0.509578218	
+0	E	1	1	3091	239	0.077321	2852	773	15	True					"n3.11/site-packages/torch/autograd/__init__.py"", line 347, in backward
+    _engine_run_backward(
+  File ""/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/autograd/graph.py"", line 825, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: NVML_SUCCESS == DriverAPI::get()->nvmlInit_v2_() INTERNAL ASSERT FAILED at ""../c10/cuda/CUDACachingAllocator.cpp"":963, please report a bug to PyTorch. 
+"

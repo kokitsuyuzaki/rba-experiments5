@@ -287,6 +287,35 @@ def checks() -> list[tuple[str, str, list[str]]]:
         out.append(("and on the fold the ablation retrains",
                     f"{sum(oh0) / len(oh0):.3f}",
                     ["results/tables/rnallm/per_sequence_ArchiveII_kfold.tsv"]))
+    # --- round 4: the retraining arms and the estimands they separate ------
+    # Read from the results file rather than from the arms' published values:
+    # the point of the check is that an arm re-run at another seed moves the
+    # manuscript too.  Only training seed 1 has finished, and only arms A-D;
+    # arm E is absent, so E-B is deliberately not pinned here (see
+    # docs/blockers.md, gpu_contention).
+    rt = {r["arm"]: r for r in tsv("results/tables/ablation/archiveii_onehot_retrain.tsv")
+          if r["fold"] == "0" and r["training_seed"] == "1" and r["mean_f1"]}
+    for arm, desc in (("B", "retraining with the duplicate sequences removed"),
+                      ("C", "the same count removed at random"),
+                      ("D", "everything above 0.80 identity removed")):
+        if arm in rt:
+            out.append((desc, f"{float(rt[arm]['mean_f1']):.3f}",
+                        ["results/tables/ablation/archiveii_onehot_retrain.tsv"]))
+    if {"A", "B"} <= rt.keys():
+        a, b = float(rt["A"]["mean_f1"]), float(rt["B"]["mean_f1"])
+        out.append(("the total drop A-B", f"{a - b:.3f}",
+                    ["results/tables/ablation/archiveii_onehot_retrain.tsv"]))
+        if "C" in rt:
+            c = float(rt["C"]["mean_f1"])
+            out.append(("the data-size effect A-C", f"{a - c:.3f}",
+                        ["results/tables/ablation/archiveii_onehot_retrain.tsv"]))
+            out.append(("the duplicate-specific effect C-B", f"{c - b:.3f}",
+                        ["results/tables/ablation/archiveii_onehot_retrain.tsv"]))
+        if "D" in rt:
+            out.append(("what the identity threshold costs, A-D",
+                        f"{a - float(rt['D']['mean_f1']):.3f}",
+                        ["results/tables/ablation/archiveii_onehot_retrain.tsv"]))
+
     # --- round 4: RNAstralign, the most redundant setting ------------------
     ov3 = {r["setting"]: r for r in tsv("results/tables/exact_overlap_by_setting.tsv")}
     if "RNAstralign_kfold" in ov3:
