@@ -301,7 +301,11 @@ rule verify:
         "cd {workflow.basedir} && "
         "{PY} scripts/audit/verify_overlap_counts.py && "
         "{PY} scripts/figures/check_figure_colours.py && "
-        "{PY} scripts/ablation/verify_removal_arms.py && "
+        "{PY} scripts/ablation/verify_removal_arms.py"
+        "   --variants " + DATA + "/ablation/TR0_TS0"
+        "   --neighbours results/tables/neighbours/TR0_vs_TS0.tsv.gz"
+        "   --train-rfam results/tables/rfam/rfam_TR0.tsv"
+        "   --test-rfam results/tables/rfam/rfam_TS0.tsv && "
         "{PY} scripts/audit/check_manuscript_numbers.py"
 
 
