@@ -236,3 +236,46 @@ CONTRAfold 0.633 / LinearFold 0.609 / E2Efold 0.821。
 
 `docs/analysis_plan.md` §4 の採択基準は変更していない。
 10 報という目標に届かないことを理由に基準を緩めることはしない。
+
+## GPU 競合により落ちた再学習 run (2027-01-01)
+
+理由コード `gpu_contention`。
+
+`scripts/ablation/archiveii_retrain.py` の 15 run のうち、訓練 seed 1 の
+腕 A–D (4 run) は完了したが、腕 E と訓練 seed 2・3 の run は
+`RuntimeError: CUDA error: out of memory` で落ちた。
+ログ (`logs/archiveii_retrain.log`) に現れるのは
+`NVML_SUCCESS == nvmlInit_v2_() INTERNAL ASSERT FAILED` だが、
+これは PyTorch が out-of-memory を**報告しようとして**NVML を呼び、
+そこで失敗したものである。直接確認した:
+
+```
+torch.cuda.is_available() -> True
+torch.zeros(4, device='cuda') -> RuntimeError: CUDA error: out of memory
+```
+
+原因は L40S 1 枚を Phase 8 の MXfold2 アブレーション
+(`scripts/ablation/train_mxfold2_variants.py`、E3_id80 変異体) と
+同時に使ったことであり、両者を仲裁する仕組みがなかった。
+
+併発している事象を 2 つ切り分けて記録する。いずれも原因ではない。
+
+- `nvidia-smi` が `Driver/library version mismatch` を返す。
+  カーネルモジュールは 620.70.06、ユーザ空間の `libnvidia-ml.so` は 620.70.10 で、
+  実際に食い違っている。ただし CUDA 計算自体は動作しており
+  (上記 `is_available() -> True`、Phase 8 の学習も継続している)、
+  影響は `nvidia-smi` による監視ができないことにとどまる。
+  解消にはカーネルモジュールの再読み込みが必要で、root 権限を要し、
+  他プロジェクトの GPU ジョブを巻き込むため**実施しない**。
+- ホスト RAM がほぼ枯渇していた (248 GB 中 245 GB 使用)。
+  最大の消費者は別プロジェクト (RBA4) の 144 GB のプロセスである。
+  **他プロジェクトのジョブは停止していない。**
+
+対処: `scripts/ablation/requeue_retrain.sh` を detached で起動した。
+MXfold2 側の学習が終わるまで待ってから、同じ grid を再実行する。
+`archiveii_retrain.py` は完了済み run のマーカーを見て再利用するため、
+落ちた run だけが走る。
+
+本稿 (`manuscript/paper.qmd` §`sec-retrain`、`paper_ja.qmd` 同節、
+`docs/final_report_ja.md` §17.9) は、完了した A−B / A−C / C−B のみを報告し、
+E−B を未完として明示する。対照 E の代わりに C を使うことはしない。
