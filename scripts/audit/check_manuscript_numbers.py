@@ -274,6 +274,19 @@ def checks() -> list[tuple[str, str, list[str]]]:
         out.append(("its exact answers there",
                     str(int(dic2["bpfold_archiveII"]["perfect_on_covered"])),
                     ["results/tables/exact_dictionary_baseline.tsv"]))
+    # --- round 4: does retraining reproduce the published one-hot? ---------
+    oh = [float(r["f1"]) for r in tsv("results/tables/rnallm/per_sequence_ArchiveII_kfold.tsv")
+          if r["llm"] == "one-hot"]
+    if oh:
+        out.append(("the published one-hot, five-fold mean",
+                    f"{sum(oh) / len(oh):.3f}",
+                    ["results/tables/rnallm/per_sequence_ArchiveII_kfold.tsv"]))
+    oh0 = [float(r["f1"]) for r in tsv("results/tables/rnallm/per_sequence_ArchiveII_kfold.tsv")
+           if r["llm"] == "one-hot" and r.get("fold") == "0"]
+    if oh0:
+        out.append(("and on the fold the ablation retrains",
+                    f"{sum(oh0) / len(oh0):.3f}",
+                    ["results/tables/rnallm/per_sequence_ArchiveII_kfold.tsv"]))
     return out
 
 

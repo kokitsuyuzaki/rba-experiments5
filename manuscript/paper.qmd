@@ -1233,6 +1233,17 @@ that only runs when you expect it to fail is not a check.
 Each arm is trained with three training seeds, separate from the removal seed;
 the combinations are not counted as independent replicates.
 
+The arm that certifies the rest is A, which changes nothing: if retraining
+under the published recipe did not reproduce the published score, every
+contrast would describe our pipeline rather than theirs. It reproduces.
+Arm A reaches **0.540** on fold 0's held-out 773 against the published
+one-hot's 0.531 there, and the published five-fold mean is 0.541. We report
+this before the contrasts because it is the condition on their being about
+the paper at all.
+
+The remaining arms are still training on a GPU shared with another project,
+so their numbers are not in this version.
+
 ## What removing the relatives costs {#sec-removal}
 
 Everything above measures what a baseline achieves against a fixed model. The
