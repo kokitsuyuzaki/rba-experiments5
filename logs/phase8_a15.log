@@ -1,0 +1,9 @@
+=== 2027-01-01T05:45:43+00:00 previous batch finished; starting A-15 order ===
+12 runs over 6 variants, 1 at a time, 3 epochs each
+  E4_id70_B              seed 2  ok           F=0.523064  54.8 min
+  E4_id70_B              seed 3  ok           F=0.505526  68.2 min
+  E4_id70_C2_rseed1      seed 2  ok           F=0.527047  73.6 min
+  E4_id70_C2_rseed1      seed 3  ok           F=0.511287  73.5 min
+  E4_id70_C2_rseed2      seed 2  ok           F=0.51833  65.8 min
+  E4_id70_C2_rseed2      seed 3  ok           F=0.516488  61.3 min
+  E4_id70_C2_rseed3      seed 2  ok           F=0.519828  77.1 min
