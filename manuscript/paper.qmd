@@ -452,6 +452,14 @@ Asymmetric by design: a symmetric index would hide a small set being wholly
 contained in a large
 one.](../results/figures/figure10_benchmark_overlap.pdf){#fig-bench-overlap width=92%}
 
+Exact duplication is the visible end of a continuum. Under the same random
+5-fold split, **3,863 of the 3,864 ArchiveII test RNAs have a training RNA in
+their own Rfam family**: one RNA in the entire benchmark is evaluated without
+a same-family relative in training. The split was not built to separate
+families and does not, which is what the leave-one-family-out split exists to
+fix; the point here is only that a number reported on the random split is a
+number measured almost entirely within families.
+
 Three settings have no duplication at all: both family-wise splits, and
 bpRNA-new. @fig-overlap keeps them in, because a zero is the result for a split
 built to avoid the problem, and dropping them would turn a figure about

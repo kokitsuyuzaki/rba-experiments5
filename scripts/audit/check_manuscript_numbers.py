@@ -236,6 +236,14 @@ def checks() -> list[tuple[str, str, list[str]]]:
             out.append(("what bpRNA-new shares with Rfam 12.3-14.10",
                         f"{float(r['share_of_row_in_col']) * 100:.0f}%",
                         ["results/tables/benchmark_overlap.tsv"]))
+    # --- round 4: what the random split leaves -----------------------------
+    st = [r for r in tsv("results/tables/strata_audit.tsv")
+          if r["setting"] == "ArchiveII_kfold" and r["stratum"] == "F"
+          and r["method"] == "B1f"]
+    if st:
+        n_no_family = int(st[0]["n"])
+        out.append(("ArchiveII test RNAs with a same-family training RNA",
+                    f"{3864 - n_no_family:,}", ["results/tables/strata_audit.tsv"]))
     return out
 
 
