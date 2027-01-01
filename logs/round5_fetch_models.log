@@ -1,0 +1,15 @@
+=== 2027-01-01T23:27:59+00:00 fetching datasets.tar.gz
+=== 2027-01-01T23:28:00+00:00 datasets.tar.gz done (6558417 bytes)
+=== 2027-01-01T23:28:00+00:00 fetching model_weights.tar.gz
+=== 2027-01-01T23:28:08+00:00 model_weights.tar.gz done (96728974 bytes)
+=== 2027-01-01T23:28:08+00:00 extracting datasets.tar.gz
+=== 2027-01-01T23:28:10+00:00 extracted
+=== 2027-01-01T23:28:10+00:00 extracting model_weights.tar.gz
+=== 2027-01-01T23:28:11+00:00 extracted
+=== 2027-01-01T23:28:11+00:00 fetching model.tar.gz
+=== 2027-01-01T23:41:32+00:00 model.tar.gz done (982471271 bytes)
+=== 2027-01-01T23:41:32+00:00 extracting model.tar.gz
+=== 2027-01-01T23:41:36+00:00 extracted
+=== 2027-01-01T23:41:36+00:00 cloning KnotFold
+=== 2027-01-01T23:41:57+00:00 KnotFold cloned
+=== 2027-01-01T23:41:58+00:00 fetching checkpoints.tar.gz

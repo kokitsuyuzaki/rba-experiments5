@@ -59,13 +59,18 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from rba5 import rnallm  # noqa: E402
+from rba5 import removal, rnallm  # noqa: E402
 
 REPO = rnallm.repo_root()
 WORK = Path(os.environ.get("RBA5_DATA_ROOT", "/data/rba5")) / "ablation" / "archiveii_onehot"
 OUT = ROOT / "results" / "tables" / "ablation"
 
+#: Arm D's threshold, and the two further thresholds round 5 adds.  At 0.80
+#: the corrected rule removes 56% of the fold, which amendment A-15 puts past
+#: the point where a same-sized control can isolate the cost of losing
+#: relatives; 0.90 removes 39% and is the identifiable threshold arm.
 IDENTITY_THRESHOLD = 0.80
+THRESHOLDS = {"D": 0.80, "D90": 0.90, "D70": 0.70}
 
 #: The training subprocess needs torch and h5py, which live in ``rba5-ufold``;
 #: this orchestrator needs ViennaRNA, which lives in ``rba5-py``.  No single
@@ -77,6 +82,52 @@ TRAIN_PYTHON = os.environ.get(
 
 def gc(seq: str) -> float:
     return (seq.count("G") + seq.count("C")) / len(seq) if seq else 0.0
+
+
+def load_max_identity(fold: int) -> dict[str, float]:
+    """Each training RNA's maximum identity to the fold's test set.
+
+    Computed once by ``scripts/ablation/train_max_identity.py``; this only
+    reads it, and fails loudly rather than falling back to the 1-NN table,
+    which is the shortcut amendment A-20 exists to remove.
+    """
+    path = (ROOT / "results" / "tables" / "neighbours"
+            / f"train_max_identity_ArchiveII_kfold_{fold}.tsv.gz")
+    if not path.exists():
+        raise SystemExit(
+            f"missing {path.relative_to(ROOT)}.  Run\n"
+            f"    python scripts/ablation/train_max_identity.py "
+            f"--setting ArchiveII_kfold")
+    df = pd.read_csv(path, sep="\t")
+    return dict(zip(df.train_id, df.max_identity))
+
+
+def matched_control(ref: pd.DataFrame, train: pd.DataFrame,
+                    exclude: set[str], target: list[str]) -> list[str]:
+    """Same size as ``target``, matched on length and GC, chosen without
+    regard to relatedness.
+
+    Greedy nearest match on ``|dL|/L + |dGC|``, each candidate used once.
+    Shared by arm E and by the threshold arms' G controls so that "matched"
+    means one thing in this file.
+    """
+    want = [(len(ref.sequence.loc[i]), gc(ref.sequence.loc[i])) for i in target]
+    cand = [(i, len(s), gc(s)) for i, s in zip(train.index, train.sequence)
+            if i not in exclude]
+    out: list[str] = []
+    taken: set[str] = set()
+    for L, g in want:
+        best = None
+        for i, cl, cg in cand:
+            if i in taken:
+                continue
+            cost = abs(cl - L) / max(L, 1) + abs(cg - g)
+            if best is None or cost < best[0]:
+                best = (cost, i)
+        if best:
+            taken.add(best[1])
+            out.append(best[1])
+    return out
 
 
 def removal_sets(fold: int, rseed: int) -> dict[str, list[str]]:
@@ -94,36 +145,42 @@ def removal_sets(fold: int, rseed: int) -> dict[str, list[str]]:
     pool = [i for i in train_ids if i not in set(b)]
     c = rng.sample(pool, min(len(b), len(pool)))
 
-    # D: everything above the identity threshold to any test RNA.  The
-    # identity comes from the exhaustive 1-NN table computed in the other
-    # direction, so it is exact rather than estimated; a training RNA counts
-    # if some test RNA names it as a neighbour above the threshold.
-    nn_path = ROOT / "results" / "predictions" / "rnallm" / f"ArchiveII_kfold_{fold}.tsv.gz"
-    d: list[str] = []
-    if nn_path.exists():
-        t = pd.read_csv(nn_path, sep="\t")
-        t = t[(t.method == "B1f") & (t.nn_identity >= IDENTITY_THRESHOLD)]
-        d = sorted(set(t.nn_template) & set(train_ids))
+    # D: every training RNA whose maximum identity to *any* test RNA reaches
+    # the threshold.  Amendment A-20: this is a property of the training RNA,
+    # so it is read from the reverse search (training queried against test),
+    # not from the 1-NN table, which holds one winner per test RNA and
+    # therefore keeps every relative that lost a tie-break.
+    ident = load_max_identity(fold)
+    d = {arm: removal.remove_above(ident, thr) for arm, thr in THRESHOLDS.items()}
 
     # E: the same count as B, matched on length and GC to the B set.
-    want = [(len(ref.sequence.loc[i]), gc(ref.sequence.loc[i])) for i in b]
-    cand = [(i, len(s), gc(s)) for i, s in zip(train.index, train.sequence)
-            if i not in set(b)]
-    e: list[str] = []
-    taken: set[str] = set()
-    for L, g in want:
-        best = None
-        for i, cl, cg in cand:
-            if i in taken:
-                continue
-            cost = abs(cl - L) / max(L, 1) + abs(cg - g)
-            if best is None or cost < best[0]:
-                best = (cost, i)
-        if best:
-            taken.add(best[1])
-            e.append(best[1])
+    e = matched_control(ref, train, set(b), b)
 
-    return {"A": [], "B": b, "C": c, "D": d, "E": e}
+    sets = {"A": [], "B": b, "C": c, "E": e}
+    sets.update(d)
+    # F and G are the controls for the threshold arms: the same count as the
+    # arm they control, drawn without regard to relatedness.  B's controls
+    # are C (uniform) and E (matched); D90's are F90 and G90, and so on.
+    #
+    # The controls for the threshold arms are drawn from the *whole* training
+    # set, and so may remove some of the same RNAs the arm removes.  They
+    # have to be: at 0.80 the arm takes 1,726 of 3,091, and only 1,365 are
+    # left, so a control that avoided the arm could not match its size and
+    # would stop being a control for size --- the one thing it is for.  What
+    # the overlap costs is not hidden: ``verify_removal_arms.py`` reports the
+    # share of the arm's removals that each control reproduces, and A-15
+    # marks the contrast unidentified when the arm is half the training set.
+    #
+    # B's controls keep the exclusion, because at 7.7% it is affordable: C
+    # and E can be the same size as B while removing no duplicate at all,
+    # which isolates the data-size term more cleanly than an overlapping
+    # control would.  Exclude where you can, measure where you cannot.
+    for arm in THRESHOLDS:
+        n = len(sets[arm])
+        suffix = arm[1:]
+        sets[f"F{suffix}"] = rng.sample(train_ids, min(n, len(train_ids)))
+        sets[f"G{suffix}"] = matched_control(ref, train, set(), sets[arm])
+    return sets
 
 
 def write_partition(path: Path, ref: pd.DataFrame, ids) -> None:
@@ -150,7 +207,7 @@ def run_arm(fold: int, arm: str, drop: list[str], tseed: int, rseed: int,
         "removed_share": round(share, 6), "n_train_used": len(keep),
         "n_test": len(test_ids), "epochs": epochs,
         "identified": share < 0.50,
-        "identity_threshold": IDENTITY_THRESHOLD if arm == "D" else "",
+        "identity_threshold": THRESHOLDS.get(arm, ""),
     }
     (wd / "run.json").write_text(json.dumps(meta, indent=2))
     if dry:

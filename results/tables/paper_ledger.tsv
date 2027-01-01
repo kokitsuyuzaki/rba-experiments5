@@ -1,0 +1,13 @@
+paper	citation	doi_or_id	screened	claims_extracted	data_obtained	condition_rebuilt	b1f_inserted	n_comparisons	paired_stats	tier	not_comparable	stop_reason	evidence	counts_as_quantitative
+BPfold	Zhu et al. 2025	10.1038/s41467-025-60048-1	True	True	True	True	True	7	True	C	False		master_audit.tsv;tier_d_audit.tsv	True
+MXfold2	Sato et al. 2021	10.1038/s41467-021-21194-4	True	True	True	True	True	32	True	C	False		claim_audit_A01_MXfold2.tsv	True
+UFold	Fu et al. 2022	10.1093/nar/gkab1074	True	True	True	True	True	16	True	C	False		claim_audit_A02_UFold.tsv	True
+Zablocki2025	Zablocki et al. 2025	10.1093/bib/bbaf137	True	True	True	True	True	5	True	C	False		master_audit.tsv	True
+sincFold2024	Bugnon et al. 2024	10.1093/bib/bbae271	True	True	True	True	True	3	True	C	False		master_audit.tsv	True
+TrioFold	2025	10.1093/bib/bbaf311	True	True	True	True	True	1	False	D	False		tier_d_audit.tsv	True
+ERNIE-RNA	Yin et al. 2025	10.1038/s41467-025-60572-0	True	True	True	False	False	0	False	D	True	scoring rule does not match: their RNAfold on TS0 is 0.492 against our 0.508 on the same 1,305 RNAs, and bpRNA-new differs in size (5,388 against 5,401)		False
+RNAret	2025	10.5281/zenodo.18313475	True	True	True	False	False	0	False	D	True	no anchor: the published table carries no thermodynamic method whose value we can reproduce, so the evaluation condition is not certified		False
+CNNfold	2022	PMC8812003	True	True	False	False	False	0	False	E	True	anchor rejected: their RNAfold on ArchiveII is 0.592 against our 0.581, and its RNAstralign baseline row is transcribed from the E2Efold series		False
+NTFold	2026	PMC12845834	True	True	False	False	False	0	False	E	True	anchor rejected: their RNAfold on ArchiveII is 0.631 against our 0.581		False
+SPOT-RNA	Singh et al. 2019	10.1038/s41467-019-13395-9	True	True	False	False	False	0	False	E	True	test sets TS1/TS2/TS3 are not held in a form that lets us rebuild the training set		False
+SPOT-RNA-2D	Singh et al. 2022	PMC9364379	True	True	False	False	False	0	False	E	True	different task: contact maps, not secondary structure		False

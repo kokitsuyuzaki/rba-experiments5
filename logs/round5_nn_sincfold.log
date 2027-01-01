@@ -1,0 +1,147 @@
+=== sincfold_ArchiveII_seqwise ===
+  sincfold_ArchiveII_seqwise_0: 773 queries x 2782 templates
+    200/773  2s  eta 6s
+    400/773  4s  eta 4s
+    600/773  6s  eta 2s
+  sincfold_ArchiveII_seqwise_0: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/sincfold_ArchiveII_seqwise_0.tsv.gz in 8s
+  sincfold_ArchiveII_seqwise_1: 772 queries x 2783 templates
+    200/772  2s  eta 7s
+    400/772  4s  eta 4s
+    600/772  6s  eta 2s
+  sincfold_ArchiveII_seqwise_1: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/sincfold_ArchiveII_seqwise_1.tsv.gz in 8s
+  sincfold_ArchiveII_seqwise_2: 773 queries x 2782 templates
+    200/773  2s  eta 6s
+    400/773  4s  eta 4s
+    600/773  6s  eta 2s
+  sincfold_ArchiveII_seqwise_2: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/sincfold_ArchiveII_seqwise_2.tsv.gz in 8s
+  sincfold_ArchiveII_seqwise_3: 773 queries x 2782 templates
+    200/773  2s  eta 7s
+    400/773  4s  eta 4s
+    600/773  6s  eta 2s
+  sincfold_ArchiveII_seqwise_3: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/sincfold_ArchiveII_seqwise_3.tsv.gz in 8s
+  sincfold_ArchiveII_seqwise_4: 773 queries x 2782 templates
+    200/773  2s  eta 6s
+    400/773  4s  eta 4s
+    600/773  6s  eta 2s
+  sincfold_ArchiveII_seqwise_4: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/sincfold_ArchiveII_seqwise_4.tsv.gz in 8s
+=== RNAstralign_kfold ===
+  RNAstralign_kfold_0: 4523 queries x 16280 templates
+    200/4523  8s  eta 163s
+    400/4523  15s  eta 150s
+    600/4523  21s  eta 139s
+    800/4523  26s  eta 121s
+    1000/4523  33s  eta 116s
+    1200/4523  40s  eta 110s
+    1400/4523  45s  eta 100s
+    1600/4523  52s  eta 94s
+    1800/4523  58s  eta 88s
+    2000/4523  65s  eta 82s
+    2200/4523  72s  eta 76s
+    2400/4523  79s  eta 70s
+    2600/4523  87s  eta 64s
+    2800/4523  93s  eta 57s
+    3000/4523  100s  eta 51s
+    3200/4523  108s  eta 45s
+    3400/4523  115s  eta 38s
+    3600/4523  122s  eta 31s
+    3800/4523  130s  eta 25s
+    4000/4523  137s  eta 18s
+    4200/4523  145s  eta 11s
+    4400/4523  159s  eta 4s
+  RNAstralign_kfold_0: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/RNAstralign_kfold_0.tsv.gz in 167s
+  RNAstralign_kfold_1: 4522 queries x 16281 templates
+    200/4522  8s  eta 165s
+    400/4522  15s  eta 152s
+    600/4522  21s  eta 140s
+    800/4522  26s  eta 122s
+    1000/4522  33s  eta 117s
+    1200/4522  40s  eta 110s
+    1400/4522  45s  eta 101s
+    1600/4522  52s  eta 94s
+    1800/4522  59s  eta 89s
+    2000/4522  66s  eta 83s
+    2200/4522  72s  eta 76s
+    2400/4522  79s  eta 70s
+    2600/4522  86s  eta 64s
+    2800/4522  94s  eta 58s
+    3000/4522  101s  eta 51s
+    3200/4522  108s  eta 45s
+    3400/4522  115s  eta 38s
+    3600/4522  122s  eta 31s
+    3800/4522  130s  eta 25s
+    4000/4522  137s  eta 18s
+    4200/4522  146s  eta 11s
+    4400/4522  159s  eta 4s
+  RNAstralign_kfold_1: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/RNAstralign_kfold_1.tsv.gz in 168s
+  RNAstralign_kfold_2: 4522 queries x 16281 templates
+    200/4522  8s  eta 164s
+    400/4522  15s  eta 150s
+    600/4522  21s  eta 138s
+    800/4522  26s  eta 121s
+    1000/4522  33s  eta 115s
+    1200/4522  40s  eta 109s
+    1400/4522  45s  eta 101s
+    1600/4522  51s  eta 93s
+    1800/4522  58s  eta 88s
+    2000/4522  65s  eta 82s
+    2200/4522  72s  eta 76s
+    2400/4522  79s  eta 70s
+    2600/4522  87s  eta 64s
+    2800/4522  93s  eta 57s
+    3000/4522  100s  eta 51s
+    3200/4522  108s  eta 45s
+    3400/4522  116s  eta 38s
+    3600/4522  122s  eta 31s
+    3800/4522  129s  eta 25s
+    4000/4522  137s  eta 18s
+    4200/4522  147s  eta 11s
+    4400/4522  158s  eta 4s
+  RNAstralign_kfold_2: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/RNAstralign_kfold_2.tsv.gz in 167s
+  RNAstralign_kfold_3: 4522 queries x 16281 templates
+    200/4522  8s  eta 165s
+    400/4522  15s  eta 151s
+    600/4522  21s  eta 138s
+    800/4522  26s  eta 122s
+    1000/4522  33s  eta 117s
+    1200/4522  40s  eta 110s
+    1400/4522  45s  eta 101s
+    1600/4522  52s  eta 95s
+    1800/4522  59s  eta 89s
+    2000/4522  66s  eta 83s
+    2200/4522  72s  eta 76s
+    2400/4522  80s  eta 70s
+    2600/4522  87s  eta 65s
+    2800/4522  94s  eta 58s
+    3000/4522  101s  eta 51s
+    3200/4522  109s  eta 45s
+    3400/4522  116s  eta 38s
+    3600/4522  123s  eta 31s
+    3800/4522  130s  eta 25s
+    4000/4522  138s  eta 18s
+    4200/4522  146s  eta 11s
+    4400/4522  160s  eta 4s
+  RNAstralign_kfold_3: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/RNAstralign_kfold_3.tsv.gz in 168s
+  RNAstralign_kfold_4: 4522 queries x 16281 templates
+    200/4522  7s  eta 162s
+    400/4522  15s  eta 151s
+    600/4522  21s  eta 135s
+    800/4522  26s  eta 121s
+    1000/4522  33s  eta 116s
+    1200/4522  40s  eta 110s
+    1400/4522  45s  eta 100s
+    1600/4522  52s  eta 94s
+    1800/4522  58s  eta 88s
+    2000/4522  65s  eta 82s
+    2200/4522  72s  eta 76s
+    2400/4522  80s  eta 71s
+    2600/4522  87s  eta 64s
+    2800/4522  94s  eta 58s
+    3000/4522  101s  eta 51s
+    3200/4522  108s  eta 45s
+    3400/4522  115s  eta 38s
+    3600/4522  122s  eta 31s
+    3800/4522  130s  eta 25s
+    4000/4522  136s  eta 18s
+    4200/4522  146s  eta 11s
+    4400/4522  160s  eta 4s
+  RNAstralign_kfold_4: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/RNAstralign_kfold_4.tsv.gz in 168s

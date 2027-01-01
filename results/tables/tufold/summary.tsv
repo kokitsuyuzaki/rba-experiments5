@@ -1,0 +1,25 @@
+setting	method	n	coverage	mean_f1	median_f1	ci_low	ci_high	excludes_zero	n_family_clusters
+tufold_fold1_150	B1	533	1.0	0.935277184	0.975609756				
+tufold_fold1_150	B1f	533	1.0	0.949199926	0.985074627				
+tufold_fold1_150	TU-Fold	533	1.0	0.975917621	1.0				
+tufold_fold1_150	B1f_minus_TU-Fold	533		-0.026717695		-0.031656487	-0.006485039	True	3.0
+tufold_fold1_500	B1	94	1.0	0.663612524	0.701680672				
+tufold_fold1_500	B1f	94	1.0	0.70545088	0.751631702				
+tufold_fold1_500	TU-Fold	94	1.0	0.728045509	0.753486943				
+tufold_fold1_500	B1f_minus_TU-Fold	94		-0.022594629		-0.050044428	0.044763932	False	6.0
+tufold_fold2_150	B1	533	1.0	0.935200363	0.975609756				
+tufold_fold2_150	B1f	533	1.0	0.948133223	0.984615385				
+tufold_fold2_150	TU-Fold	533	1.0	0.974713711	1.0				
+tufold_fold2_150	B1f_minus_TU-Fold	533		-0.026580488		-0.058270099	-0.022137471	True	3.0
+tufold_fold2_500	B1	94	1.0	0.704247249	0.744296625				
+tufold_fold2_500	B1f	94	1.0	0.745263252	0.785328777				
+tufold_fold2_500	TU-Fold	94	1.0	0.748815939	0.8				
+tufold_fold2_500	B1f_minus_TU-Fold	94		-0.003552688		-0.083341835	0.172398795	False	6.0
+tufold_fold3_150	B1	533	1.0	0.937880273	0.975609756				
+tufold_fold3_150	B1f	533	1.0	0.950292382	0.985074627				
+tufold_fold3_150	TU-Fold	533	1.0	0.977221969	1.0				
+tufold_fold3_150	B1f_minus_TU-Fold	533		-0.026929587		-0.054900177	-0.017788098	True	3.0
+tufold_fold3_500	B1	94	1.0	0.645590463	0.691576087				
+tufold_fold3_500	B1f	94	1.0	0.684419747	0.733428828				
+tufold_fold3_500	TU-Fold	94	1.0	0.72704421	0.790033085				
+tufold_fold3_500	B1f_minus_TU-Fold	94		-0.042624463		-0.108938557	0.122259281	False	6.0

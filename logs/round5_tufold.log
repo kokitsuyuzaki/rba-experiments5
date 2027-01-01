@@ -1,0 +1,53 @@
+  tufold_fold1_150: 533 test x 5063 train
+  tufold_fold1_150: baselines in 7s
+/data/conda/envs/rba5-ufold/lib/python3.11/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/home/ubuntu/rba-experiments5/scripts/audit/tufold_audit.py:163: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  net.load_state_dict(torch.load(wdir / "model_state_dict.pt", map_location=device))
+  tufold_fold1_500: 94 test x 5063 train
+  tufold_fold1_500: baselines in 4s
+  tufold_fold2_150: 533 test x 5063 train
+  tufold_fold2_150: baselines in 7s
+  tufold_fold2_500: 94 test x 5063 train
+  tufold_fold2_500: baselines in 4s
+  tufold_fold3_150: 533 test x 5063 train
+  tufold_fold3_150: baselines in 7s
+  tufold_fold3_500: 94 test x 5063 train
+  tufold_fold3_500: baselines in 4s
+/home/ubuntu/rba-experiments5/scripts/audit/tufold_audit.py:163: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  net.load_state_dict(torch.load(wdir / "model_state_dict.pt", map_location=device))
+wrote results/tables/tufold/per_sequence.tsv
+         setting            method   n coverage   mean_f1 median_f1    ci_low   ci_high excludes_zero  n_family_clusters
+tufold_fold1_150                B1 533      1.0  0.935277   0.97561       NaN       NaN           NaN                NaN
+tufold_fold1_150               B1f 533      1.0  0.949200  0.985075       NaN       NaN           NaN                NaN
+tufold_fold1_150           TU-Fold 533      1.0  0.975918       1.0       NaN       NaN           NaN                NaN
+tufold_fold1_150 B1f_minus_TU-Fold 533          -0.026718           -0.031656 -0.006485          True                3.0
+tufold_fold1_500                B1  94      1.0  0.663613  0.701681       NaN       NaN           NaN                NaN
+tufold_fold1_500               B1f  94      1.0  0.705451  0.751632       NaN       NaN           NaN                NaN
+tufold_fold1_500           TU-Fold  94      1.0  0.728046  0.753487       NaN       NaN           NaN                NaN
+tufold_fold1_500 B1f_minus_TU-Fold  94          -0.022595           -0.050044  0.044764         False                6.0
+tufold_fold2_150                B1 533      1.0  0.935200   0.97561       NaN       NaN           NaN                NaN
+tufold_fold2_150               B1f 533      1.0  0.948133  0.984615       NaN       NaN           NaN                NaN
+tufold_fold2_150           TU-Fold 533      1.0  0.974714       1.0       NaN       NaN           NaN                NaN
+tufold_fold2_150 B1f_minus_TU-Fold 533          -0.026580           -0.058270 -0.022137          True                3.0
+tufold_fold2_500                B1  94      1.0  0.704247  0.744297       NaN       NaN           NaN                NaN
+tufold_fold2_500               B1f  94      1.0  0.745263  0.785329       NaN       NaN           NaN                NaN
+tufold_fold2_500           TU-Fold  94      1.0  0.748816       0.8       NaN       NaN           NaN                NaN
+tufold_fold2_500 B1f_minus_TU-Fold  94          -0.003553           -0.083342  0.172399         False                6.0
+tufold_fold3_150                B1 533      1.0  0.937880   0.97561       NaN       NaN           NaN                NaN
+tufold_fold3_150               B1f 533      1.0  0.950292  0.985075       NaN       NaN           NaN                NaN
+tufold_fold3_150           TU-Fold 533      1.0  0.977222       1.0       NaN       NaN           NaN                NaN
+tufold_fold3_150 B1f_minus_TU-Fold 533          -0.026930           -0.054900 -0.017788          True                3.0
+tufold_fold3_500                B1  94      1.0  0.645590  0.691576       NaN       NaN           NaN                NaN
+tufold_fold3_500               B1f  94      1.0  0.684420  0.733429       NaN       NaN           NaN                NaN
+tufold_fold3_500           TU-Fold  94      1.0  0.727044  0.790033       NaN       NaN           NaN                NaN
+tufold_fold3_500 B1f_minus_TU-Fold  94          -0.042624           -0.108939  0.122259         False                6.0
+  run 1 on fold 1: 0.975918
+  run 2 on fold 1: 0.992610
+  run 3 on fold 1: 0.992791
+  run 1 on fold 2: 0.993092
+  run 2 on fold 2: 0.974714
+  run 3 on fold 2: 0.990579
+  run 1 on fold 3: 0.996082
+  run 2 on fold 3: 0.994600
+  run 3 on fold 3: 0.977222

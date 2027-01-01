@@ -1,0 +1,25 @@
+  ArchiveII_kfold_0: 3091 training RNAs x 773 test RNAs
+    1000/3091  3s  eta 6s
+    2000/3091  6s  eta 3s
+    3000/3091  8s  eta 0s
+  ArchiveII_kfold_0: wrote results/tables/neighbours/train_max_identity_ArchiveII_kfold_0.tsv.gz in 9s (>=0.80: 1726, ==1.0: 239)
+  ArchiveII_kfold_1: 3092 training RNAs x 772 test RNAs
+    1000/3092  3s  eta 6s
+    2000/3092  6s  eta 3s
+    3000/3092  8s  eta 0s
+  ArchiveII_kfold_1: wrote results/tables/neighbours/train_max_identity_ArchiveII_kfold_1.tsv.gz in 9s (>=0.80: 1773, ==1.0: 241)
+  ArchiveII_kfold_2: 3091 training RNAs x 773 test RNAs
+    1000/3091  3s  eta 6s
+    2000/3091  6s  eta 3s
+    3000/3091  9s  eta 0s
+  ArchiveII_kfold_2: wrote results/tables/neighbours/train_max_identity_ArchiveII_kfold_2.tsv.gz in 9s (>=0.80: 1722, ==1.0: 229)
+  ArchiveII_kfold_3: 3091 training RNAs x 773 test RNAs
+    1000/3091  3s  eta 6s
+    2000/3091  6s  eta 3s
+    3000/3091  8s  eta 0s
+  ArchiveII_kfold_3: wrote results/tables/neighbours/train_max_identity_ArchiveII_kfold_3.tsv.gz in 9s (>=0.80: 1725, ==1.0: 217)
+  ArchiveII_kfold_4: 3091 training RNAs x 773 test RNAs
+    1000/3091  3s  eta 6s
+    2000/3091  6s  eta 3s
+    3000/3091  8s  eta 0s
+  ArchiveII_kfold_4: wrote results/tables/neighbours/train_max_identity_ArchiveII_kfold_4.tsv.gz in 8s (>=0.80: 1777, ==1.0: 227)

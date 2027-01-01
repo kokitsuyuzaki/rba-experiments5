@@ -55,21 +55,32 @@ PRED = ROOT / "results" / "predictions" / "rnallm"
 OUT = ROOT / "results" / "tables" / "sincfold"
 
 #: Published prediction files and the reference data they score against.
-#: ``b1f_from`` names the setting whose 1-NN run supplies B1f, where the split
-#: has been shown identical; ``None`` means B1f comes from this setting's own
-#: run.
+#: ``b1f_from`` names the setting whose 1-NN run supplies B1f.
+#:
+#: Amendment A-21.  This used to point the two ArchiveII settings at
+#: rna-llm-folding's runs, on the grounds that the split files are the same.
+#: They are --- fold, partition and id agree row for row --- but the training
+#: *rule* is not: sincFold fits on ``train`` alone and rna-llm-folding on
+#: ``partition != "test"``.  The sequence-wise setting therefore has its own
+#: run now, with the validation partition out of the template pool; 391 of
+#: the 3,864 test RNAs had been served a template sincFold never trained on.
+#: The family-wise split has no valid partition, so there the two rules agree
+#: and the shared run is still correct.
 FILES = {
     "sincfold_ArchiveII_seqwise": {
         "results": "results/ArchiveII.csv",
         "dataset": "ArchiveII",
-        "b1f_from": "ArchiveII_kfold",
-        "note": "same split as rna-llm-folding ArchiveII_kfold",
+        "b1f_from": "sincfold_ArchiveII_seqwise",
+        "note": "same split as rna-llm-folding ArchiveII_kfold, "
+                "but trained on the train partition alone",
     },
     "sincfold_ArchiveII_famwise": {
         "results": "results/ArchiveII_famfold.csv",
         "dataset": "ArchiveII",
         "b1f_from": "ArchiveII_famfold",
-        "note": "same split as rna-llm-folding ArchiveII_famfold",
+        "note": "same split as rna-llm-folding ArchiveII_famfold; "
+                "that split has no valid partition, so both papers' "
+                "training rules select the same set",
     },
     "sincfold_RNAstralign": {
         "results": "results/RNAstralign.csv",
