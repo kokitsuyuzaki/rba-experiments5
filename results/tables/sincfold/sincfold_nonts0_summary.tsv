@@ -1,21 +1,13 @@
 setting	method	n	mean_f1	median_f1	note
-sincfold_ArchiveII_seqwise	B1f	3864	0.924668947	1.0	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	sincFold	3864	0.911324816	1.0	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	UFold	3864	0.85509567	0.933333333	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	REDfold	3864	0.829389338	0.97989899	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	MXfold2	3806	0.737672422	0.805970149	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	LinearPartition-C	3864	0.618335278	0.666666667	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	IPknot	3864	0.612144995	0.649461649	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	LinearFold-V	3864	0.61013768	0.648648649	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	LinearFold-C	3864	0.61013768	0.648648649	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	LinearPartition-V	3864	0.586550015	0.610503465	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	RNAfold	3864	0.580646487	0.590909091	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	ProbKnot	3864	0.576392371	0.593678653	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_seqwise	RNAstructure	3864	0.565066327	0.566419678	same split as rna-llm-folding ArchiveII_kfold
-sincfold_ArchiveII_famwise	LinearPartition-C	3864	0.618335278	0.666666667	same split as rna-llm-folding ArchiveII_famfold
-sincfold_ArchiveII_famwise	RNAfold	3864	0.580646487	0.590909091	same split as rna-llm-folding ArchiveII_famfold
-sincfold_ArchiveII_famwise	MXfold2	3864	0.523420683	0.524327168	same split as rna-llm-folding ArchiveII_famfold
-sincfold_ArchiveII_famwise	sincFold	3864	0.413938247	0.421052632	same split as rna-llm-folding ArchiveII_famfold
-sincfold_ArchiveII_famwise	UFold	3864	0.351483634	0.358974359	same split as rna-llm-folding ArchiveII_famfold
-sincfold_ArchiveII_famwise	REDfold	3864	0.348573581	0.346153846	same split as rna-llm-folding ArchiveII_famfold
-sincfold_ArchiveII_famwise	B1f	3864	0.025361305	0.0	same split as rna-llm-folding ArchiveII_famfold
+sincfold_RNAstralign	sincFold	22611	0.98589852	1.0	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	REDfold	21765	0.975995722	1.0	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	UFold	22611	0.96558948	1.0	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	MXfold2	22611	0.907904137	0.974358974	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	LinearFold-C	22611	0.712143245	0.771428571	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	LinearPartition-C	22611	0.711716608	0.769230769	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	IPknot	22611	0.696444384	0.741935484	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	ProbKnot	22601	0.636752696	0.686567164	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	RNAstructure	22610	0.636559936	0.695652174	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	LinearFold-V	22611	0.635001204	0.693333333	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	RNAfold	22608	0.634858744	0.693333333	sincFold's own 5-fold CV; a distinct test set
+sincfold_RNAstralign	LinearPartition-V	22611	0.633623387	0.684931507	sincFold's own 5-fold CV; a distinct test set
