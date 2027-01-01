@@ -162,7 +162,7 @@ def run_fold(setting: str, fold, jobs: int, force: bool) -> None:
         return
 
     cfg = rnallm.SETTINGS[setting]
-    ref = rnallm.load_sequences(cfg["dataset"])
+    ref = rnallm.load_sequences(cfg["dataset"], rnallm.setting_repo(setting))
     test_ids, train_ids = rnallm.split_ids(setting, fold)
 
     train = ref.loc[train_ids]

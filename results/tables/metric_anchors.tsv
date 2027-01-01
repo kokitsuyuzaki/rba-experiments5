@@ -1,0 +1,2 @@
+anchor_id	paper	benchmark	n	rule	published_rnafold_f1	our_rnafold_f1	delta	anchor_agrees	same_id_list	same_reference_pairs	verdict	source
+sincfold_ArchiveII	sincFold (Bugnon et al. 2024)	ArchiveII (3,864)	3864	f1_strict	0.580646	0.580646487	4.87e-07	True	True	True	condition certified: anchor agrees and the id list and reference pairs are the paper's own	rescored from results/ArchiveII.csv, method=RNAfold, f1_strict

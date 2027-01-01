@@ -86,7 +86,7 @@ def rfam_map() -> dict[str, tuple[str, str]]:
 def annotate(setting: str, rfam) -> pd.DataFrame:
     """Per test RNA: its ties to its own training set."""
     cfg = rnallm.SETTINGS[setting]
-    ref = rnallm.load_sequences(cfg["dataset"])
+    ref = rnallm.load_sequences(cfg["dataset"], rnallm.setting_repo(setting))
     rows = []
     for fold in cfg["folds"]:
         test_ids, train_ids = rnallm.split_ids(setting, fold)

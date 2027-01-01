@@ -9,3 +9,25 @@ wrote /data/rba5/ablation/runs/ablation_results.tsv
   E6_family_B            seed 1  ok           F=0.470792  20.2 min
   E6_family_C1_rseed1    seed 1  ok           F=0.521459  27.0 min
   E6_family_C2_rseed1    seed 1  ok           F=0.466748  22.6 min
+  E6_family_C2_rseed2    seed 1  ok           F=0.483791  22.2 min
+  E6_family_C2_rseed3    seed 1  ok           F=0.499246  20.9 min
+wrote /data/rba5/ablation/runs/ablation_results.tsv
+=== 2026-12-31T18:04:20+00:00 done: E6_family_B E6_family_C2_rseed1 E6_family_C2_rseed2 E6_family_C2_rseed3 E6_family_C1_rseed1 ===
+5 runs over 5 variants, 1 at a time, 3 epochs each
+  E7b_family_or_clan_B   seed 1  ok           F=0.486227  20.0 min
+  E7b_family_or_clan_C2_rseed1 seed 1  ok           F=0.511266  19.2 min
+  E7b_family_or_clan_C2_rseed2 seed 1  ok           F=0.504757  19.2 min
+  E7b_family_or_clan_C2_rseed3 seed 1  ok           F=0.506901  19.3 min
+  E7b_family_or_clan_C1_rseed1 seed 1  ok           F=0.523916  23.2 min
+wrote /data/rba5/ablation/runs/ablation_results.tsv
+=== 2026-12-31T19:54:21+00:00 done: E7b_family_or_clan_B E7b_family_or_clan_C2_rseed1 E7b_family_or_clan_C2_rseed2 E7b_family_or_clan_C2_rseed3 E7b_family_or_clan_C1_rseed1 ===
+4 runs over 4 variants, 1 at a time, 3 epochs each
+  E5_id60_B              seed 1  ok           F=0.487942  45.0 min
+  E5_id60_C2_rseed1      seed 1  ok           F=0.497633  31.2 min
+  E5_id60_C2_rseed2      seed 1  ok           F=0.496193  29.4 min
+  E5_id60_C2_rseed3      seed 1  ok           F=0.484326  36.9 min
+wrote /data/rba5/ablation/runs/ablation_results.tsv
+=== 2026-12-31T22:22:30+00:00 done: E5_id60_B E5_id60_C2_rseed1 E5_id60_C2_rseed2 E5_id60_C2_rseed3 ===
+4 runs over 4 variants, 1 at a time, 3 epochs each
+  E7_clan_B              seed 1  ok           F=0.486824  37.8 min
+  E7_clan_C2_rseed1      seed 1  ok           F=0.481408  37.6 min

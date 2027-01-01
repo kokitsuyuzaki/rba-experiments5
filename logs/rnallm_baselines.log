@@ -1,0 +1,97 @@
+######## ArchiveII_kfold Thu Dec 31 23:54:20 UTC 2026 ########
+=== ArchiveII_kfold ===
+  ArchiveII_kfold_0: 773 queries x 3091 templates
+    200/773  6s  eta 16s
+    400/773  10s  eta 10s
+    600/773  15s  eta 4s
+  ArchiveII_kfold_0: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_kfold_0.tsv.gz in 20s
+  ArchiveII_kfold_1: 772 queries x 3092 templates
+    200/772  5s  eta 15s
+    400/772  10s  eta 9s
+    600/772  15s  eta 4s
+  ArchiveII_kfold_1: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_kfold_1.tsv.gz in 20s
+  ArchiveII_kfold_2: 773 queries x 3091 templates
+    200/773  6s  eta 16s
+    400/773  11s  eta 10s
+    600/773  16s  eta 5s
+  ArchiveII_kfold_2: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_kfold_2.tsv.gz in 22s
+  ArchiveII_kfold_3: 773 queries x 3091 templates
+    200/773  6s  eta 18s
+    400/773  11s  eta 11s
+    600/773  16s  eta 5s
+  ArchiveII_kfold_3: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_kfold_3.tsv.gz in 21s
+  ArchiveII_kfold_4: 773 queries x 3091 templates
+    200/773  6s  eta 17s
+    400/773  12s  eta 11s
+    600/773  17s  eta 5s
+  ArchiveII_kfold_4: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_kfold_4.tsv.gz in 21s
+######## bpRNA_TS0 Thu Dec 31 23:56:05 UTC 2026 ########
+=== bpRNA_TS0 ===
+  bpRNA_TS0: 1305 queries x 12114 templates
+    200/1305  18s  eta 99s
+    400/1305  34s  eta 77s
+    600/1305  49s  eta 57s
+    800/1305  65s  eta 41s
+    1000/1305  81s  eta 25s
+    1200/1305  98s  eta 9s
+  bpRNA_TS0: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/bpRNA_TS0.tsv.gz in 106s
+######## ArchiveII_famfold Thu Dec 31 23:57:52 UTC 2026 ########
+=== ArchiveII_famfold ===
+  ArchiveII_famfold_5s: 1283 queries x 2581 templates
+    200/1283  5s  eta 26s
+    400/1283  9s  eta 20s
+    600/1283  13s  eta 15s
+    800/1283  18s  eta 11s
+    1000/1283  22s  eta 6s
+    1200/1283  27s  eta 2s
+  ArchiveII_famfold_5s: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_famfold_5s.tsv.gz in 29s
+  ArchiveII_famfold_16s: 66 queries x 3798 templates
+  ArchiveII_famfold_16s: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_famfold_16s.tsv.gz in 4s
+  ArchiveII_famfold_23s: 15 queries x 3849 templates
+  ArchiveII_famfold_23s: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_famfold_23s.tsv.gz in 1s
+  ArchiveII_famfold_grp1: 74 queries x 3790 templates
+  ArchiveII_famfold_grp1: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_famfold_grp1.tsv.gz in 4s
+  ArchiveII_famfold_RNaseP: 454 queries x 3410 templates
+    200/454  9s  eta 11s
+    400/454  17s  eta 2s
+  ArchiveII_famfold_RNaseP: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_famfold_RNaseP.tsv.gz in 20s
+  ArchiveII_famfold_srp: 918 queries x 2946 templates
+    200/918  6s  eta 22s
+    400/918  11s  eta 15s
+    600/918  17s  eta 9s
+    800/918  22s  eta 3s
+  ArchiveII_famfold_srp: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_famfold_srp.tsv.gz in 25s
+  ArchiveII_famfold_telomerase: 35 queries x 3829 templates
+  ArchiveII_famfold_telomerase: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_famfold_telomerase.tsv.gz in 3s
+  ArchiveII_famfold_tRNA: 557 queries x 3307 templates
+    200/557  5s  eta 9s
+    400/557  10s  eta 4s
+  ArchiveII_famfold_tRNA: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_famfold_tRNA.tsv.gz in 14s
+  ArchiveII_famfold_tmRNA: 462 queries x 3402 templates
+    200/462  9s  eta 12s
+    400/462  17s  eta 3s
+  ArchiveII_famfold_tmRNA: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/ArchiveII_famfold_tmRNA.tsv.gz in 20s
+######## bpRNA_new Thu Dec 31 23:59:54 UTC 2026 ########
+=== bpRNA_new ===
+  bpRNA_new: 5401 queries x 12114 templates
+    200/5401  16s  eta 419s
+    400/5401  31s  eta 392s
+    600/5401  46s  eta 364s
+    800/5401  61s  eta 349s
+    1000/5401  75s  eta 329s
+    1200/5401  90s  eta 314s
+    1400/5401  103s  eta 296s
+    1600/5401  118s  eta 280s
+    1800/5401  132s  eta 264s
+    2000/5401  147s  eta 249s
+    2200/5401  162s  eta 236s
+    2400/5401  176s  eta 220s
+    2600/5401  191s  eta 206s
+    2800/5401  205s  eta 191s
+    3000/5401  219s  eta 175s
+    3200/5401  234s  eta 161s
+    3400/5401  247s  eta 145s
+    3600/5401  260s  eta 130s
+    3800/5401  274s  eta 116s
+    4000/5401  290s  eta 102s
+    4200/5401  305s  eta 87s

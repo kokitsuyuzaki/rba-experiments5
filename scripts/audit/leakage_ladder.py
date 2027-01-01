@@ -92,7 +92,7 @@ def rfam_map() -> dict[str, tuple[str, str]]:
 
 def ladder_for(setting: str, fold, rfam: dict[str, tuple[str, str]]) -> dict:
     cfg = rnallm.SETTINGS[setting]
-    ref = rnallm.load_sequences(cfg["dataset"])
+    ref = rnallm.load_sequences(cfg["dataset"], rnallm.setting_repo(setting))
     test_ids, train_ids = rnallm.split_ids(setting, fold)
 
     train = ref.loc[train_ids]

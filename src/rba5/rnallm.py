@@ -66,10 +66,18 @@ FAMFOLDS = ["5s", "16s", "23s", "grp1", "RNaseP", "srp", "telomerase", "tRNA", "
 MATCHING_BRACKETS = [["(", ")"], ["[", "]"], ["{", "}"], ["<", ">"], ["A", "a"], ["B", "a"]]
 
 
-def repo_root() -> Path:
-    """Where the pinned checkout lives."""
+def repo_root(repo: str = "rna-llm-folding") -> Path:
+    """Where a pinned checkout lives.
+
+    Two sinc-lab repositories are audited with the same machinery because
+    they share a scoring function and a data format: ``rna-llm-folding``
+    (Zablocki et al. 2025) and ``sincFold`` (Bugnon et al. 2024, commit
+    8916bfbf05072e8bad038af4d72c5d4ec3f3180d).  Sharing the code does not
+    make them one audit; see ``results/tables/benchmark_registry.tsv`` for
+    which of their test sets are actually distinct.
+    """
     root = os.environ.get("RBA5_DATA_ROOT", "/data/rba5")
-    return Path(root) / "vendor" / "rna-llm-folding"
+    return Path(root) / "vendor" / repo
 
 
 # --------------------------------------------------------------------------
@@ -203,14 +211,17 @@ def as_pairs(cell) -> list[list[int]]:
 # Data access
 # --------------------------------------------------------------------------
 
-def load_sequences(dataset: str) -> pd.DataFrame:
-    """``ArchiveII``, ``PDB-RNA`` or ``bpRNA`` reference table, indexed by id."""
-    return pd.read_csv(repo_root() / "data" / f"{dataset}.csv", index_col="id")
+def load_sequences(dataset: str, repo: str = "rna-llm-folding") -> pd.DataFrame:
+    """``ArchiveII``, ``PDB-RNA``, ``bpRNA`` or ``RNAstralign``, indexed by id."""
+    return pd.read_csv(repo_root(repo) / "data" / f"{dataset}.csv", index_col="id")
 
 
-def load_splits(dataset: str, variant: str = "") -> pd.DataFrame:
+def load_splits(dataset: str, variant: str = "", repo: str = "rna-llm-folding") -> pd.DataFrame:
     """Split table.  ``variant`` is ``_kfold`` or ``_famfold`` for ArchiveII."""
-    return pd.read_csv(repo_root() / "data" / f"{dataset}{variant}_splits.csv")
+    df = pd.read_csv(repo_root(repo) / "data" / f"{dataset}{variant}_splits.csv")
+    # sincFold names the column ``fold_number`` where rna-llm-folding names it
+    # ``fold``; the contents are byte-identical for ArchiveII.
+    return df.rename(columns={"fold_number": "fold"})
 
 
 def resolve_preds(directory: Path | str) -> Path:
@@ -271,7 +282,24 @@ SETTINGS = {
         # run_bprna-new.py: same weights as the TS0 run, so the same training set.
         "train_rule": "partition in ('TR0', 'VL0')",
     },
+    # sincFold's own cross-validation on RNAstralign.  This is a genuinely
+    # different test set from anything in rna-llm-folding; sincFold's
+    # ArchiveII split files, by contrast, are byte-identical to
+    # rna-llm-folding's, so that benchmark is not independent evidence and is
+    # not re-run here.
+    "RNAstralign_kfold": {
+        "repo": "sincFold",
+        "dataset": "RNAstralign",
+        "variant": "",
+        "folds": [0, 1, 2, 3, 4],
+        "results": None,
+        "train_rule": "partition != 'test'",
+    },
 }
+
+
+def setting_repo(setting: str) -> str:
+    return SETTINGS[setting].get("repo", "rna-llm-folding")
 
 
 def split_ids(setting: str, fold=None) -> tuple[list[str], list[str]]:
@@ -283,8 +311,8 @@ def split_ids(setting: str, fold=None) -> tuple[list[str], list[str]]:
     which includes ``valid``.
     """
     cfg = SETTINGS[setting]
-    sp = load_splits(cfg["dataset"], cfg["variant"])
-    if setting in ("ArchiveII_kfold", "ArchiveII_famfold"):
+    sp = load_splits(cfg["dataset"], cfg["variant"], setting_repo(setting))
+    if setting in ("ArchiveII_kfold", "ArchiveII_famfold", "RNAstralign_kfold"):
         g = sp[sp.fold == fold]
         test = g[g.partition == "test"].id.tolist()
         train = g[g.partition != "test"].id.tolist()
