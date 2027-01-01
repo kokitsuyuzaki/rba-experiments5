@@ -1258,28 +1258,46 @@ one-hot's 0.531 there, and the published five-fold mean is 0.541. We report
 this before the contrasts because it is the condition on their being about
 the paper at all.
 
-Three of the four remaining arms have finished at training seed 1. Arm B,
-which drops the 239 training RNAs whose sequences occur in the test set,
-reaches **0.527**; arm C, dropping the same number uniformly at random,
-reaches **0.537**; arm D, dropping all 477 above 0.80 identity, reaches
-**0.510**. The estimands follow. The total drop A−B is **+0.013**, of which
-the data-size effect A−C accounts for **+0.004** and the duplicate-specific
-effect C−B for **+0.010**. Removing everything above 0.80 identity costs
-more than removing the exact duplicates alone --- A−D is **+0.031** --- which
-it must, since that arm removes twice as many training RNAs and the exact
-duplicates are among them.
+All fifteen runs --- five arms at three training seeds --- have finished. Arm
+means over the three seeds are 0.535 for A, **0.508** for B, 0.536 for C,
+0.507 for D and 0.522 for E.
 
-Two cautions travel with these four numbers. They are one training seed
-each, and the duplicate-specific effect, 0.010, is of the same size as the
-0.009 by which our arm A exceeds the published one-hot score on this fold;
-that gap is a difference between two runs of the same recipe, so a single
-seed does not separate C−B from run-to-run variation. Arms at training seeds
-2 and 3 were queued behind the MXfold2 ablation on the single GPU and several
-died when it took the device memory; they are re-queued to run once that
-batch ends. The matched control E has not produced a number at any seed for
-the same reason, so E−B is not reported here. We give C−B as the
-duplicate-specific effect and mark E−B as unfinished in @sec-unfinished
-rather than substitute one control for the other.
+Differencing those means would be the wrong summary, because an arm's spread
+across seeds is of the same size as the effects: arm B's three seeds span
+0.031. So the contrasts are paired where the pairing carries information ---
+per test RNA, all 773 of them fixed across every arm --- with each arm's
+per-RNA score taken as its mean over the three seeds, and the interval from
+the same family-clustered bootstrap used everywhere else in this paper
+(21 families; 43 of the 773 carry no Rfam assignment and resample as
+singletons).
+
+| contrast | estimand | difference | 95% CI |
+|---|---|---|---|
+| A−B | total drop | **+0.027** | [+0.015, +0.034] |
+| A−C | the effect of having less data | −0.001 | [−0.007, +0.003] |
+| C−B | duplicate-specific, random control | **+0.028** | [+0.017, +0.035] |
+| E−B | duplicate-specific, matched control | **+0.014** | [+0.007, +0.019] |
+| A−D | removing everything above 0.80 identity | **+0.028** | [+0.016, +0.037] |
+
+Removing the 239 duplicated training RNAs costs the model 0.027 F1, and
+removing 239 at random costs it nothing measurable: A−C is −0.001 with an
+interval spanning zero. The drop is therefore not a data-size effect. That is
+the cleanest result in this section, and it is also the narrowest: 0.027 is
+5% of the arm-A score, on one fold of one small model.
+
+The two controls do not agree on the size. Against the random control the
+duplicate-specific effect is +0.028, against the length- and GC-matched
+control +0.014 --- half as much, because arm E itself scores 0.522, below
+arm C's 0.536. Matching on length and GC removes training RNAs that resemble
+the test set in ways that matter beyond sequence identity, so E is not a pure
+control for relatedness; it removes some of the signal it was meant to hold
+fixed. We report both rather than choosing the larger, and read the pair as
+bounding the effect between roughly 0.014 and 0.028.
+
+The identity threshold in arm D removes 477 RNAs, twice as many, for the same
+0.028 --- removing the near-duplicates on top of the exact ones buys no
+further drop, which fits what @sec-overlap found about where the overlap
+actually sits.
 
 ## What removing the relatives costs {#sec-removal}
 
@@ -1603,13 +1621,10 @@ Stating this explicitly is part of the design.
 
 The retraining experiments are under way rather than absent. @sec-removal
 reports the MXfold2 condition that is complete, and @sec-retrain gives the
-design, the identifiability check and four of the fifteen ArchiveII one-hot
-runs: arms A through D at training seed 1, which give A−B, A−C and C−B. What
-is missing there is the matched control E, and with it E−B, and training
-seeds 2 and 3 for every arm; those runs share one GPU with the MXfold2
-ablation, which took the device memory out from under several of them, and
-have been re-queued to run after that batch. The remaining MXfold2 conditions
-are ahead of them in that queue.
+design, the identifiability check and all fifteen ArchiveII one-hot runs,
+which are complete. What remains unrun there is the same experiment on the
+other four folds: the contrasts are fold 0 only. The remaining MXfold2
+conditions are still training.
 
 We audited eight papers quantitatively where the round aimed at ten. The
 shortfall is real and we have not closed it by relaxing what counts as a

@@ -141,7 +141,9 @@ Europe PMC の `fullTextXML` は HTTP 500 を返す。
 | `results/tables/non_TS0_audit.tsv` | TS0 由来を除いた master_audit | 同上 |
 | `results/tables/benchmark_overlap.tsv` | ベンチマーク間の配列重複 (非対称) | `scripts/audit/benchmark_overlap.py` |
 | `results/tables/metric_anchors.tsv` | RNAfold アンカーによる評価条件の認定 | `scripts/audit/metric_anchor.py` |
-| `results/tables/ablation/archiveii_onehot_retrain.tsv` | one-hot 再学習 5 腕 (§3-4) | `scripts/ablation/archiveii_retrain.py` |
+| `results/tables/ablation/archiveii_onehot_retrain.tsv` | one-hot 再学習 5 腕 (§3-4)、run ごとの平均 F1 | `scripts/ablation/archiveii_retrain.py` |
+| `results/tables/ablation/archiveii_onehot_by_seed.tsv` | 同、腕 × 訓練 seed の平均 F1 | `scripts/ablation/archiveii_retrain_contrasts.py` |
+| `results/tables/ablation/archiveii_onehot_contrasts.tsv` | A−B / A−C / C−B / E−B / A−D、テスト RNA 単位で対応づけた family クラスタブートストラップ | `scripts/ablation/archiveii_retrain_contrasts.py` |
 
 検証用スクリプト (数値を作らず、既存の成果物を突き合わせる)。
 

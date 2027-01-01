@@ -283,9 +283,23 @@ rule figure11:
     shell: "{PY} scripts/figures/figure11_identity_curves.py"
 
 
+rule retrain_contrasts:
+    """The paired contrasts over the retraining arms.
+
+    Not wired to the arms themselves: those need a GPU and several hours, and
+    a missing arm should be a message rather than a silent re-run.
+    """
+    input: "results/tables/ablation/archiveii_onehot_retrain.tsv"
+    output:
+        "results/tables/ablation/archiveii_onehot_contrasts.tsv",
+        "results/tables/ablation/archiveii_onehot_by_seed.tsv",
+    shell: "{PY} scripts/ablation/archiveii_retrain_contrasts.py"
+
+
 rule round4:
     """Everything round 4 produces, in dependency order."""
     input:
+        "results/tables/ablation/archiveii_onehot_contrasts.tsv",
         "results/tables/master_audit.tsv",
         "results/tables/exact_overlap_by_setting.tsv",
         "results/tables/strata_audit.tsv",

@@ -288,33 +288,47 @@ def checks() -> list[tuple[str, str, list[str]]]:
                     f"{sum(oh0) / len(oh0):.3f}",
                     ["results/tables/rnallm/per_sequence_ArchiveII_kfold.tsv"]))
     # --- round 4: the retraining arms and the estimands they separate ------
-    # Read from the results file rather than from the arms' published values:
+    # Read from the results files rather than from the arms' published values:
     # the point of the check is that an arm re-run at another seed moves the
-    # manuscript too.  Only training seed 1 has finished, and only arms A-D;
-    # arm E is absent, so E-B is deliberately not pinned here (see
-    # docs/blockers.md, gpu_contention).
-    rt = {r["arm"]: r for r in tsv("results/tables/ablation/archiveii_onehot_retrain.tsv")
-          if r["fold"] == "0" and r["training_seed"] == "1" and r["mean_f1"]}
-    for arm, desc in (("B", "retraining with the duplicate sequences removed"),
+    # manuscripts too.  All fifteen runs are in, so all five arms and all five
+    # contrasts are pinned, each with both ends of its interval.
+    # The arm means are the mean over the three training seeds, which is what
+    # the text quotes; the contrasts come from the paired file, not from
+    # differencing these, because that is not how they are estimated.
+    seeded = [r for r in tsv("results/tables/ablation/archiveii_onehot_by_seed.tsv")]
+    by_arm: dict[str, list[float]] = {}
+    for r in seeded:
+        by_arm.setdefault(r["arm"], []).append(float(r["mean_f1"]))
+    for arm, desc in (("A", "the published fold retrained, three seeds"),
+                      ("B", "retraining with the duplicate sequences removed"),
                       ("C", "the same count removed at random"),
-                      ("D", "everything above 0.80 identity removed")):
-        if arm in rt:
-            out.append((desc, f"{float(rt[arm]['mean_f1']):.3f}",
-                        ["results/tables/ablation/archiveii_onehot_retrain.tsv"]))
-    if {"A", "B"} <= rt.keys():
-        a, b = float(rt["A"]["mean_f1"]), float(rt["B"]["mean_f1"])
-        out.append(("the total drop A-B", f"{a - b:.3f}",
-                    ["results/tables/ablation/archiveii_onehot_retrain.tsv"]))
-        if "C" in rt:
-            c = float(rt["C"]["mean_f1"])
-            out.append(("the data-size effect A-C", f"{a - c:.3f}",
-                        ["results/tables/ablation/archiveii_onehot_retrain.tsv"]))
-            out.append(("the duplicate-specific effect C-B", f"{c - b:.3f}",
-                        ["results/tables/ablation/archiveii_onehot_retrain.tsv"]))
-        if "D" in rt:
-            out.append(("what the identity threshold costs, A-D",
-                        f"{a - float(rt['D']['mean_f1']):.3f}",
-                        ["results/tables/ablation/archiveii_onehot_retrain.tsv"]))
+                      ("D", "everything above 0.80 identity removed"),
+                      ("E", "the length- and GC-matched control")):
+        if len(by_arm.get(arm, [])) == 3:
+            out.append((desc, f"{statistics.mean(by_arm[arm]):.3f}",
+                        ["results/tables/ablation/archiveii_onehot_by_seed.tsv"]))
+    ct = {r["contrast"]: r for r in
+          tsv("results/tables/ablation/archiveii_onehot_contrasts.tsv")}
+    for name, desc in (("A-B", "the total drop"),
+                       ("A-C", "the data-size effect, spanning zero"),
+                       ("C-B", "the duplicate-specific effect, random control"),
+                       ("E-B", "the same against the matched control"),
+                       ("A-D", "what the identity threshold costs")):
+        if name in ct:
+            r = ct[name]
+            out.append((desc, f"{abs(float(r['difference'])):.3f}",
+                        ["results/tables/ablation/archiveii_onehot_contrasts.tsv"]))
+            out.append(("  its interval, low", f"{float(r['ci_low']):+.3f}",
+                        ["results/tables/ablation/archiveii_onehot_contrasts.tsv"]))
+            out.append(("  its interval, high", f"{float(r['ci_high']):+.3f}",
+                        ["results/tables/ablation/archiveii_onehot_contrasts.tsv"]))
+    if "A-B" in ct:
+        out.append(("the families the retraining interval rests on",
+                    str(ct["A-B"]["n_family_clusters"]),
+                    ["results/tables/ablation/archiveii_onehot_contrasts.tsv"]))
+        out.append(("and the test RNAs with no Rfam assignment",
+                    str(ct["A-B"]["n_unknown_family"]),
+                    ["results/tables/ablation/archiveii_onehot_contrasts.tsv"]))
 
     # --- round 4: RNAstralign, the most redundant setting ------------------
     ov3 = {r["setting"]: r for r in tsv("results/tables/exact_overlap_by_setting.tsv")}
@@ -421,7 +435,11 @@ def check_table_numbering() -> int:
 def main() -> int:
     texts = {}
     for name in ("paper.qmd", "paper_ja.qmd"):
-        texts[name] = (ROOT / "manuscript" / name).read_text()
+        # The prose sets negative numbers with a typographic minus (U+2212),
+        # which is right in the text and wrong for a string comparison against
+        # a formatted float.  Normalising here rather than in each check keeps
+        # the checks written the way the numbers are computed.
+        texts[name] = (ROOT / "manuscript" / name).read_text().replace("\u2212", "-")
 
     bad = only_one = 0
     todo = checks()

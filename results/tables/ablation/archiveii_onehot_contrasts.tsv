@@ -1,0 +1,6 @@
+contrast	estimand	n_test	n_family_clusters	n_unknown_family	arm_minuend	arm_subtrahend	mean_f1_minuend	mean_f1_subtrahend	difference	ci_low	ci_high	excludes_zero	wins	losses	ties	diff_seed1	diff_seed2	diff_seed3
+A-B	total drop when the duplicates are removed	773	21	43	A	B	0.535323583	0.508029714	0.02729387	0.015385571	0.034397721	True	572	197	4	0.013377538	0.035644146	0.032859926
+A-C	the effect of simply having less data	773	21	43	A	C	0.535323583	0.535852734	-0.000529151	-0.006546093	0.003017757	False	377	394	2	0.003597242	-0.008515202	0.003330508
+C-B	duplicate-specific effect, against the random control	773	21	43	C	B	0.535852734	0.508029714	0.02782302	0.017273404	0.034655495	True	559	212	2	0.009780296	0.044159347	0.029529418
+E-B	duplicate-specific effect, against the matched control	773	21	43	E	B	0.521922395	0.508029714	0.013892682	0.007030417	0.018892701	True	496	273	4	-0.012949627	0.037625199	0.017002473
+A-D	the cost of removing everything above 0.80 identity	773	21	43	A	D	0.535323583	0.507496834	0.02782675	0.016250069	0.037076338	True	593	176	4	0.030705544	0.028048614	0.024726092
