@@ -117,6 +117,32 @@ Europe PMC の `fullTextXML` は HTTP 500 を返す。
 | `results/tables/removal_estimands.tsv` | 除去実験の 3 つの推定量 | `scripts/ablation/summarize_removal.py` |
 | `results/tables/tier_d_audit.tsv` | 公表集計値の監査 (アンカー判定を含む) | `scripts/audit/tier_d_audit.py` |
 
+### 第 4 ラウンドで追加した成果物
+
+| ファイル | 内容 | 生成スクリプト |
+|---|---|---|
+| `results/tables/rnallm/reproduction.tsv` | Zablocki 2025 の公開スコア表との一致 (35/35, 1e-9) | `scripts/audit/rnallm_reproduce.py` |
+| `results/tables/rnallm/row_order_check.tsv` | 原著の行順 zip が ID 結合と一致するかの検証 (119 件) | 同上 |
+| `results/tables/rnallm/per_sequence_<設定>.tsv` | 7 手法 × 5 設定の配列別 F1 | 同上 |
+| `results/predictions/rnallm/<設定>.tsv.gz` | B1 / B1f / B_exact の配列別予測と最近傍 | `scripts/audit/rnallm_baselines.py` |
+| `results/predictions/bpfold/<テスト集合>.tsv.gz` | 同上、BPfold の 12,783 本の鋳型に対して | `scripts/audit/bpfold_baselines.py` |
+| `results/tables/bpfold/bpfold_rescored.tsv` | BPfold 公開予測の再採点 (5 テスト集合) | `scripts/audit/bpfold_tier_c.py` |
+| `results/tables/sincfold/per_sequence_*.tsv` | sincFold 公開予測の再採点 (12 / 6 / 12 手法) | `scripts/audit/sincfold_nonts0.py` |
+| `results/tables/exact_overlap_audit.tsv` | OV0–OV8 の fold 別集計 | `scripts/audit/leakage_ladder.py` |
+| `results/tables/exact_overlap_by_setting.tsv` | 同、設定別の合計 | 同上 + `leakage_ladder_bpfold.py` |
+| `results/tables/exact_dictionary_baseline.tsv` | `B_exact` の被覆率と被覆部分の F1 | `scripts/audit/rnallm_strata.py` |
+| `results/tables/strata_audit.tsv` | 固定予測の層別再評価 (層 A–G) | 同上 |
+| `results/tables/split_change_paired.tsv` | ランダム CV 対 family CV の対応のある差 | 同上 |
+| `results/tables/split_change_by_family.tsv` | 同、family 別 | 同上 |
+| `results/tables/master_audit.tsv` | 設定 × 手法の成績・順位・B1f との差 | `scripts/audit/build_master_tables.py` |
+| `results/tables/benchmark_registry.tsv` | 評価設定の台帳 (重複テスト集合の明示を含む) | 同上 |
+| `results/tables/rank_reversals.tsv` | 首位が入れ替わった比較のみ | 同上 |
+| `results/tables/paper_level_summary.tsv` | 9 種類の勝敗集計と 5 つの感度分析 | 同上 |
+| `results/tables/non_TS0_audit.tsv` | TS0 由来を除いた master_audit | 同上 |
+| `results/tables/benchmark_overlap.tsv` | ベンチマーク間の配列重複 (非対称) | `scripts/audit/benchmark_overlap.py` |
+| `results/tables/metric_anchors.tsv` | RNAfold アンカーによる評価条件の認定 | `scripts/audit/metric_anchor.py` |
+| `results/tables/ablation/archiveii_onehot_retrain.tsv` | one-hot 再学習 5 腕 (§3-4) | `scripts/ablation/archiveii_retrain.py` |
+
 検証用スクリプト (数値を作らず、既存の成果物を突き合わせる)。
 
 | スクリプト | 何を検証するか |
@@ -131,6 +157,9 @@ Europe PMC の `fullTextXML` は HTTP 500 を返す。
 | Rfam 12.2 seed alignment | `https://ftp.ebi.ac.uk/pub/databases/Rfam/12.2/Rfam.seed.gz` (2016-12-15) | 2026-12-31 |
 | Rfam 12.2 clan 情報 | `https://ftp.ebi.ac.uk/pub/databases/Rfam/12.2/Rfam12.2.claninfo` | 2026-12-31 |
 | sincFold 公開予測・分割 | `github.com/sinc-lab/sincFold` commit `8916bfb` | 2026-12-31 |
+| rna-llm-folding (Zablocki 2025) | `github.com/sinc-lab/rna-llm-folding` commit `278f5e3a9fe2551fca8819e6eb78b2785144f689` | 2027-01-01 |
+| BPfold 公開予測 | `github.com/heqin-zhu/BPfold` release v0.2 `BPfold_test_results.tar.gz` | 2027-01-01 |
+| BPfold データ・訓練索引 | 同 release `BPfold_data.tar.gz` (`data_index.yaml`) | 2027-01-01 |
 | RNAret データセット | Zenodo 18313475 `dataset.tar.gz` | 2026-12-31 |
 
 bpRNA の Rfam 由来構造の生成手順は原著 (PMC6009582) の記述による。
