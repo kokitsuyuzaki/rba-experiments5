@@ -32,3 +32,7 @@ wrote /data/rba5/ablation/runs/ablation_results.tsv
   E7_clan_B              seed 1  ok           F=0.486824  37.8 min
   E7_clan_C2_rseed1      seed 1  ok           F=0.481408  37.6 min
   E7_clan_C2_rseed2      seed 1  ok           F=0.497085  28.4 min
+  E7_clan_C2_rseed3      seed 1  ok           F=0.501084  50.6 min
+wrote /data/rba5/ablation/runs/ablation_results.tsv
+=== 2027-01-01T01:04:52+00:00 done: E7_clan_B E7_clan_C2_rseed1 E7_clan_C2_rseed2 E7_clan_C2_rseed3 ===
+2 runs over 2 variants, 1 at a time, 3 epochs each

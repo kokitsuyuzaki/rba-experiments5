@@ -436,8 +436,18 @@ structures. Measured against the 12,783 structures BPfold actually trains on
 --- **46 of the 116 RNAs in its PDB test set, 39.7%, occur verbatim in its
 training set**, 23 with the identical structure, and the lookup baseline scores
 0.955 where it answers. Its archiveII evaluation is 22.4% duplicated, 890 of
-3,966. Its Rfam 12.3--14.10 set is only 2.1% duplicated, and of those 227 just
-6 share the structure, so 221 are one sequence under two annotations.
+3,966, where the lookup scores 0.919 with 412 answers exact. Its Rfam
+12.3--14.10 set is only 2.1% duplicated, and of those 227 just 6 share the
+structure, so 221 are one sequence under two annotations.
+
+Those 221 are worth a second look, because they bound how much the OV3 rung
+means. If a sequence carrying two different annotated structures meant two
+genuinely different foldings, the lookup would score near zero on them; it
+scores **0.844**. The disagreements are mostly at the edges of helices rather
+than wholesale, so a non-identical annotation of an identical sequence is
+still a near-complete answer. OV3 counts annotation differences, not
+independent structures, and we do not read it as evidence that the reference
+is unreliable.
 
 The benchmarks are not independent of each other either, which matters for
 anyone counting wins across them. Measured on exact sequence rather than on

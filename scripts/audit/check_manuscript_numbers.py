@@ -261,6 +261,19 @@ def checks() -> list[tuple[str, str, list[str]]]:
         out.append(("the baseline's best family under the family split",
                     f"{max(b1f_fam):.3f}",
                     ["results/tables/split_change_by_family.tsv"]))
+    # --- round 4: BPfold's own duplicated sets -----------------------------
+    dic2 = {r["setting"]: r for r in tsv("results/tables/exact_dictionary_baseline.tsv")}
+    for setting, desc in (
+            ("bpfold_archiveII", "the lookup on BPfold's archiveII duplicates"),
+            ("bpfold_Rfam12.3-14.10",
+             "what it scores where the same sequence carries a different annotation")):
+        if setting in dic2 and dic2[setting]["mean_f1_on_covered"]:
+            out.append((desc, f"{float(dic2[setting]['mean_f1_on_covered']):.3f}",
+                        ["results/tables/exact_dictionary_baseline.tsv"]))
+    if "bpfold_archiveII" in dic2:
+        out.append(("its exact answers there",
+                    str(int(dic2["bpfold_archiveII"]["perfect_on_covered"])),
+                    ["results/tables/exact_dictionary_baseline.tsv"]))
     return out
 
 

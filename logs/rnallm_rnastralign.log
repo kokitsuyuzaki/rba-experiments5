@@ -61,3 +61,32 @@
     2200/4522  553s  eta 583s
     2400/4522  616s  eta 545s
     2600/4522  680s  eta 503s
+    2800/4522  744s  eta 458s
+    3000/4522  806s  eta 409s
+    3200/4522  869s  eta 359s
+    3400/4522  933s  eta 308s
+    3600/4522  994s  eta 255s
+    3800/4522  1060s  eta 201s
+    4000/4522  1129s  eta 147s
+    4200/4522  1198s  eta 92s
+    4400/4522  1287s  eta 36s
+  RNAstralign_kfold_2: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/RNAstralign_kfold_2.tsv.gz in 1349s
+  RNAstralign_kfold_3: 4522 queries x 18089 templates
+    200/4522  47s  eta 1015s
+    400/4522  94s  eta 971s
+    600/4522  140s  eta 917s
+    800/4522  187s  eta 871s
+    1000/4522  233s  eta 822s
+    1200/4522  278s  eta 770s
+    1400/4522  322s  eta 718s
+    1600/4522  369s  eta 674s
+    1800/4522  417s  eta 631s
+    2000/4522  467s  eta 589s
+    2200/4522  518s  eta 547s
+    2400/4522  570s  eta 504s
+    2600/4522  623s  eta 461s
+    2800/4522  674s  eta 415s
+    3000/4522  726s  eta 368s
+    3200/4522  779s  eta 322s
+    3400/4522  833s  eta 275s
+    3600/4522  884s  eta 226s

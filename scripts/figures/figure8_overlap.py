@@ -52,6 +52,15 @@ LABEL = {
 }
 
 
+#: The nested bars in panel (a) show a subset of a set, not two categories,
+#: so they are one hue at two lightnesses rather than two hues.  The house
+#: orange against the house red measured OKLab dE 9.4 at normal vision --- 
+#: below the 15 floor --- and 3.2 to 4.2 under deuteranopia, protanopia and
+#: tritanopia, all below the 6 floor; these two measure 30.5 and 26.2, and
+#: their luminance ratio of 3.35:1 keeps them apart in greyscale print too.
+OUTER = "#f9a867"
+INNER = "#a8380a"
+
 def read(path):
     with open(path) as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
@@ -90,10 +99,10 @@ def main() -> int:
 
     # --- left: nested overlap shares -------------------------------------
     axl.barh([y + 0.0 for y in ypos], [r["ov1_share"] for r in rows],
-             height=0.62, color=viz.SERIES["orange"], zorder=3,
+             height=0.62, color=OUTER, zorder=3,
              label="identical sequence in training")
     axl.barh([y + 0.0 for y in ypos], [r["ov2_share"] for r in rows],
-             height=0.34, color=viz.SERIES["red"], zorder=4,
+             height=0.34, color=INNER, zorder=4,
              label="identical sequence and structure")
     axl.set_yticks(list(ypos), labels)
     axl.invert_yaxis()

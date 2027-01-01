@@ -56,3 +56,11 @@
     Rfam12.3-14.10 7500/10791  1357s  eta 595s
     Rfam12.3-14.10 8000/10791  1470s  eta 513s
     Rfam12.3-14.10 8500/10791  1585s  eta 427s
+    Rfam12.3-14.10 9000/10791  1698s  eta 338s
+    Rfam12.3-14.10 9500/10791  1813s  eta 246s
+    Rfam12.3-14.10 10000/10791  1927s  eta 152s
+    Rfam12.3-14.10 10500/10791  2031s  eta 56s
+  B1f: n=10791 abstained=0 mean F1=0.193072
+  B_exact: n=227 abstained=10564 mean F1=0.843997
+  wrote /home/ubuntu/rba-experiments5/results/predictions/bpfold/Rfam12.3-14.10.tsv.gz
+BPFOLD_BASELINES_DONE
