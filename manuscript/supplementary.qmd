@@ -146,6 +146,56 @@ further 33. Its augmentation is X2 combined with pseudo-label transfer, not
 X1: the test sequences' nucleotides entered training and their reference
 structures did not. No audited paper is X5.
 
+# The overlap ladder {#sec-ov}
+
+The plan's `L1`--`L10` keep their meanings; round 4's rungs are added with
+their own prefix so that no existing number changes meaning
+(`docs/amendments.md` A-16).
+
+| code | rung | relation to the plan's codes |
+|:--|:--|:--|
+| OV0 | the same identifier is in training | new |
+| OV1 | a training RNA has an identical sequence | L1 |
+| OV2 | identical sequence *and* identical pairs | sub-type of L1 |
+| OV3 | identical sequence, different pairs | sub-type of L1 |
+| OV4 | maximum identity to training $\ge$ 0.90 | L2, thresholded |
+| OV5 | maximum identity $\ge$ 0.80 | L2, thresholded |
+| OV6 | maximum identity $\ge$ 0.70 | L2, thresholded |
+| OV7 | a training RNA is in the same Rfam family | L4 |
+| OV8 | a training RNA is in the same Rfam clan | L5 |
+| OV9 | a correct pair traces to a shared consensus column | A-13 |
+
+: The rungs are not mutually exclusive and are never summed into one leakage
+score. OV2 and OV3 partition OV1. {tbl-colwidths="[8,46,46]"}
+
+Counts for every audited setting, each measured against **that setting's own
+training set**:
+
+| evaluation setting | n | OV1 | OV2 | OV3 | OV4 | OV5 | OV6 | OV7 | OV8 |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| PDB test (BPfold) | 116 | 46 | 23 | 23 | 51 | 54 | 61 | 0 | 0 |
+| archiveII 3,966 (BPfold) | 3,966 | 890 | 412 | 478 | 0 | 0 | 0 | 3923 | 3966 |
+| ArchiveII, random 5-fold | 3,864 | 692 | 664 | 28 | 2398 | 2961 | 3396 | 3863 | 3864 |
+| Rfam 12.3-14.10 (BPfold) | 10,791 | 227 | 6 | 221 | 0 | 0 | 0 | 86 | 3846 |
+| ArchiveII, leave-one-family-out | 3,864 | 0 | 0 | 0 | 0 | 0 | 0 | 214 | 1231 |
+| PDB-RNA | 62 | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
+| bpRNA TS0 (BPfold) | 1,305 | 0 | 0 | 0 | 0 | 10 | 704 | 1214 | 1302 |
+| bpRNA-new | 5,401 | 0 | 0 | 0 | 0 | 0 | 0 | 101 | 5070 |
+| bpRNA TS0 | 1,305 | 0 | 0 | 0 | 0 | 9 | 702 | 1214 | 1302 |
+| bpRNA-new (BPfold) | 5,401 | 0 | 0 | 0 | 0 | 0 | 0 | 101 | 5070 |
+
+: Train-test overlap by setting. Identity is from the exhaustive
+Needleman--Wunsch search, so the thresholded rungs are exact rather than
+estimated. A zero is a result, not a missing value: both family-wise splits
+and bpRNA-new were built to have none.
+
+Leave-one-family-out by ArchiveII's nine labels does not remove Rfam family
+sharing: 214 of 3,864 test RNAs still have a same-family training RNA and
+1,231 share a clan. On bpRNA-new the separation runs the other way --- no
+test RNA reaches 70% identity to training while 93.9% share a clan --- which
+is about as clean a dissociation of sequence similarity from family
+membership as the data offer.
+
 # Data and code
 
 Everything above is generated from `results/` by the scripts named. The
