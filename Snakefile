@@ -27,6 +27,10 @@ FIGURES = [
     "results/figures/figure4_similarity.pdf",
     "results/figures/figure6_pair_decomposition.pdf",
     "results/figures/figure7_augmentation.pdf",
+    "results/figures/figure8_overlap.pdf",
+    "results/figures/figure9_split_change.pdf",
+    "results/figures/figure10_benchmark_overlap.pdf",
+    "results/figures/figure11_identity_curves.pdf",
 ]
 
 
@@ -174,6 +178,130 @@ rule tables:
         "results/tables/benchmark_exposure.tsv",
     output: TABLES
     shell: "{PY} scripts/figures/make_manuscript_tables.py"
+
+
+# --------------------------------------------------- round 4: published suites
+#
+# These rules reproduce round 4 end to end.  They are ordered by what they
+# need rather than by when they were written: every baseline run needs the
+# vendored repository under $RBA5_DATA_ROOT, and everything downstream needs
+# the per-sequence predictions those runs write.
+#
+# The two baseline rules are the expensive ones --- an exhaustive
+# Needleman-Wunsch of every test RNA against every training RNA --- and both
+# are resumable, skipping any (setting, fold) whose prediction file exists.
+# Deleting one file re-runs that piece alone.
+
+
+rule rnallm_reproduce:
+    output:
+        "results/tables/rnallm/reproduction.tsv",
+        "results/tables/rnallm/row_order_check.tsv",
+    shell: "{PY} scripts/audit/rnallm_reproduce.py"
+
+
+rule rnallm_baselines:
+    output: directory("results/predictions/rnallm")
+    shell: "{PY} scripts/audit/rnallm_baselines.py"
+
+
+rule bpfold_tier_c:
+    output: "results/tables/bpfold/bpfold_rescored.tsv"
+    shell: "{PY} scripts/audit/bpfold_tier_c.py"
+
+
+rule bpfold_baselines:
+    output: directory("results/predictions/bpfold")
+    shell: "{PY} scripts/audit/bpfold_baselines.py"
+
+
+rule sincfold_nonts0:
+    output: "results/tables/sincfold/sincfold_nonts0.tsv"
+    shell: "{PY} scripts/audit/sincfold_nonts0.py"
+
+
+rule overlap_ladder:
+    input: "results/predictions/rnallm", "results/predictions/bpfold"
+    output:
+        "results/tables/exact_overlap_audit.tsv",
+        "results/tables/exact_overlap_by_setting.tsv",
+    shell:
+        "{PY} scripts/audit/leakage_ladder.py && "
+        "{PY} scripts/audit/leakage_ladder_bpfold.py"
+
+
+rule strata:
+    input: "results/predictions/rnallm", "results/tables/rnallm/reproduction.tsv"
+    output:
+        "results/tables/strata_audit.tsv",
+        "results/tables/exact_dictionary_baseline.tsv",
+        "results/tables/split_change_paired.tsv",
+        "results/tables/split_change_by_family.tsv",
+    shell: "{PY} scripts/audit/rnallm_strata.py"
+
+
+rule master_tables:
+    input:
+        "results/tables/rnallm/reproduction.tsv",
+        "results/tables/bpfold/bpfold_rescored.tsv",
+        "results/tables/sincfold/sincfold_nonts0.tsv",
+        "results/predictions/rnallm",
+        "results/predictions/bpfold",
+    output:
+        "results/tables/master_audit.tsv",
+        "results/tables/benchmark_registry.tsv",
+        "results/tables/rank_reversals.tsv",
+        "results/tables/paper_level_summary.tsv",
+        "results/tables/non_TS0_audit.tsv",
+    shell: "{PY} scripts/audit/build_master_tables.py"
+
+
+rule figure8:
+    input: "results/tables/exact_overlap_by_setting.tsv",
+           "results/tables/exact_dictionary_baseline.tsv"
+    output: "results/figures/figure8_overlap.pdf"
+    shell: "{PY} scripts/figures/figure8_overlap.py"
+
+
+rule figure9:
+    input: "results/tables/split_change_paired.tsv",
+           "results/tables/split_change_by_family.tsv"
+    output: "results/figures/figure9_split_change.pdf"
+    shell: "{PY} scripts/figures/figure9_split_change.py"
+
+
+rule figure10:
+    output:
+        "results/figures/figure10_benchmark_overlap.pdf",
+        "results/tables/benchmark_overlap.tsv",
+    shell: "{PY} scripts/audit/benchmark_overlap.py"
+
+
+rule figure11:
+    input: "results/predictions/rnallm"
+    output: "results/figures/figure11_identity_curves.pdf"
+    shell: "{PY} scripts/figures/figure11_identity_curves.py"
+
+
+rule round4:
+    """Everything round 4 produces, in dependency order."""
+    input:
+        "results/tables/master_audit.tsv",
+        "results/tables/exact_overlap_by_setting.tsv",
+        "results/tables/strata_audit.tsv",
+        "results/figures/figure8_overlap.pdf",
+        "results/figures/figure9_split_change.pdf",
+        "results/figures/figure10_benchmark_overlap.pdf",
+        "results/figures/figure11_identity_curves.pdf",
+
+
+rule verify:
+    """The checks that read the outputs rather than produce them."""
+    shell:
+        "cd {workflow.basedir} && "
+        "{PY} scripts/audit/verify_overlap_counts.py && "
+        "{PY} scripts/ablation/verify_removal_arms.py && "
+        "{PY} scripts/audit/check_manuscript_numbers.py"
 
 
 rule versions:
