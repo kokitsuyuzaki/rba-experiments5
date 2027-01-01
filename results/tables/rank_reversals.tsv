@@ -6,5 +6,9 @@ bpRNA_TS0	Zablocki2025	bpRNA TS0	bpRNA	True		ERNIE-RNA	0.627818383	0.74687288	0.
 bpRNA_new	Zablocki2025	bpRNA-new	bpRNA-new	False		ERNIE-RNA	0.601044385	0.034336694	-0.566708	-0.610157	-0.519866	494	lead_retained_supported
 sincfold_ArchiveII_seqwise	sincFold2024	ArchiveII sequence-wise CV	ArchiveII	False	ArchiveII_kfold	sincFold	0.911324816	0.924668947	0.013344	0.001726	0.03788	23	supported_flip
 sincfold_ArchiveII_famwise	sincFold2024	ArchiveII family-wise CV	ArchiveII	False	ArchiveII_famfold	LinearPartition-C	0.618335278	0.025361305	-0.592974	-0.661371	-0.478953	23	lead_retained_supported
+sincfold_RNAstralign	sincFold2024	RNAstralign 5-fold CV	RNAstralign	False		sincFold	0.98589852	0.982112418	-0.003786	-0.007772	0.021633	7	lead_retained_unsupported
 bpfold_bpRNA	BPfold	bpRNA TS0	bpRNA	True		BPfold	0.657498135	0.747998202	0.0905	0.063311	0.121373	586	supported_flip
+bpfold_archiveII	BPfold	archiveII (3,966 build)	ArchiveII	False		BPfold	0.820081362	0.827741091	0.00766	-0.027885	0.044886	25	numeric_flip
+bpfold_bpRNAnew	BPfold	bpRNA-new	bpRNA-new	False		BPfold	0.647022379	0.036801008	-0.610221	-0.643377	-0.578846	494	lead_retained_supported
+bpfold_Rfam12.3-14.10	BPfold	Rfam 12.3-14.10 new families	Rfam	False		BPfold	0.688668302	0.193071547	-0.495597	-0.519486	-0.47389	6800	lead_retained_supported
 bpfold_PDB_test	BPfold	PDB test (TS1+TS2+TS3)	PDB	False		BPfold	0.75930935	0.517863525	-0.241446	-0.304234	-0.180927	116	lead_retained_supported

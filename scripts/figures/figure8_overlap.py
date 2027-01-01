@@ -39,6 +39,7 @@ from rba5 import viz  # noqa: E402
 
 #: Shorter names for the axis; the registry keeps the full ones.
 LABEL = {
+    "RNAstralign_kfold": "RNAstralign, 5-fold",
     "ArchiveII_kfold": "ArchiveII, random 5-fold",
     "ArchiveII_famfold": "ArchiveII, leave-one-family-out",
     "PDB-RNA": "PDB-RNA",

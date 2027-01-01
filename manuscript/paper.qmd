@@ -449,6 +449,23 @@ still a near-complete answer. OV3 counts annotation differences, not
 independent structures, and we do not read it as evidence that the reference
 is unreliable.
 
+The largest share of all is on the benchmark where everything scores near
+the ceiling. RNAStrAlign's published 5-fold cross-validation holds 22,611
+RNAs, and **6,951 of them --- 30.7% --- have a byte-identical sequence in
+their own fold's training set**, 6,931 with the identical reference
+structure; 19,122, or 84.6%, sit at or above 90% identity to training. The
+lookup baseline answers for that 30.7% and scores **0.999** there, with 6,914
+of its 6,951 answers exactly right.
+
+That is the context for the setting's headline. sincFold reports 0.986 on
+RNAStrAlign and the retrieval baseline reaches 0.982, a difference of 0.004
+with an interval spanning zero. We do not read this as the baseline matching
+a deep model; we read it as a benchmark on which neither result separates
+from copying, because a third of it is already in the training set and
+five-sixths of it is a near-duplicate. The baseline is still at 0.975 after
+the exact matches are removed and 0.925 below 90% identity, so the redundancy
+goes well past the part that a duplicate check would catch.
+
 The benchmarks are not independent of each other either, which matters for
 anyone counting wins across them. Measured on exact sequence rather than on
 identifiers --- the collections name the same molecule incompatibly ---

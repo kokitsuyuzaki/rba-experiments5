@@ -287,6 +287,39 @@ def checks() -> list[tuple[str, str, list[str]]]:
         out.append(("and on the fold the ablation retrains",
                     f"{sum(oh0) / len(oh0):.3f}",
                     ["results/tables/rnallm/per_sequence_ArchiveII_kfold.tsv"]))
+    # --- round 4: RNAstralign, the most redundant setting ------------------
+    ov3 = {r["setting"]: r for r in tsv("results/tables/exact_overlap_by_setting.tsv")}
+    if "RNAstralign_kfold" in ov3:
+        r = ov3["RNAstralign_kfold"]
+        out.append(("RNAstralign test RNAs with an identical training sequence",
+                    f"{int(r['OV1']):,}", ["results/tables/exact_overlap_by_setting.tsv"]))
+        out.append(("the share that is, the largest of all",
+                    f"{float(r['OV1_share']) * 100:.1f}%",
+                    ["results/tables/exact_overlap_by_setting.tsv"]))
+        out.append(("and those sharing the structure as well",
+                    f"{int(r['OV2']):,}", ["results/tables/exact_overlap_by_setting.tsv"]))
+        out.append(("those at 90% identity or above",
+                    f"{int(r['OV4']):,}", ["results/tables/exact_overlap_by_setting.tsv"]))
+        out.append(("which is this share of the benchmark",
+                    f"{int(r['OV4']) / int(r['n_test']) * 100:.1f}%",
+                    ["results/tables/exact_overlap_by_setting.tsv"]))
+    dic3 = {r["setting"]: r for r in tsv("results/tables/exact_dictionary_baseline.tsv")}
+    if "RNAstralign_kfold" in dic3:
+        r = dic3["RNAstralign_kfold"]
+        out.append(("what a lookup scores on RNAstralign where it answers",
+                    f"{float(r['mean_f1_on_covered']):.3f}",
+                    ["results/tables/exact_dictionary_baseline.tsv"]))
+        out.append(("its answers there that are exactly right",
+                    f"{int(r['perfect_on_covered']):,}",
+                    ["results/tables/exact_dictionary_baseline.tsv"]))
+    st2 = {(r["stratum"], r["method"]): r
+           for r in tsv("results/tables/strata_audit.tsv")
+           if r["setting"] == "RNAstralign_kfold"}
+    for stratum, desc in (("B", "the baseline there once exact matches are dropped"),
+                          ("C", "and below 90% identity")):
+        if (stratum, "B1f") in st2:
+            out.append((desc, f"{float(st2[(stratum, 'B1f')]['mean_f1']):.3f}",
+                        ["results/tables/strata_audit.tsv"]))
     return out
 
 

@@ -6,7 +6,7 @@ bpRNA_TS0	Zablocki2025	C	bpRNA TS0	bpRNA	f1_strict	1305	True		True	True
 bpRNA_new	Zablocki2025	C	bpRNA-new	bpRNA-new	f1_strict	5401	False		True	True
 sincfold_ArchiveII_seqwise	sincFold2024	C	ArchiveII sequence-wise CV	ArchiveII	f1_strict	3864	False	ArchiveII_kfold	True	True
 sincfold_ArchiveII_famwise	sincFold2024	C	ArchiveII family-wise CV	ArchiveII	f1_strict	3864	False	ArchiveII_famfold	True	True
-sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	22611	False		True	False
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	22611	False		True	True
 bpfold_bpRNA	BPfold	C	bpRNA TS0	bpRNA	f1_strict	1305	True		True	True
 bpfold_archiveII	BPfold	C	archiveII (3,966 build)	ArchiveII	f1_strict	3966	False		True	True
 bpfold_bpRNAnew	BPfold	C	bpRNA-new	bpRNA-new	f1_strict	5401	False		True	True

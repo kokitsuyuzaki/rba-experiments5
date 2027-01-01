@@ -59,9 +59,32 @@ sincfold_ArchiveII_famwise	sincFold2024	C	ArchiveII family-wise CV	ArchiveII	f1_
 sincfold_ArchiveII_famwise	sincFold2024	C	ArchiveII family-wise CV	ArchiveII	f1_strict	False	ArchiveII_famfold	REDfold	False	3864	0.348573581	0.346153846	6	LinearPartition-C	0.618335278									
 sincfold_ArchiveII_famwise	sincFold2024	C	ArchiveII family-wise CV	ArchiveII	f1_strict	False	ArchiveII_famfold	B1f	True	3864	0.025361305	0.0	7	LinearPartition-C	0.618335278	-0.592974	-0.661371	-0.478953	True	23.0	28.0	3737.0	99.0	lead_retained_supported
 sincfold_ArchiveII_famwise	sincFold2024	C	ArchiveII family-wise CV	ArchiveII	f1_strict	False	ArchiveII_famfold	B1	True	3864	0.020441995	0.0		LinearPartition-C	0.618335278									
-bpfold_archiveII	BPfold	C	archiveII (3,966 build)	ArchiveII	f1_strict	False		BPfold	False	3966	0.820081362	0.882352941	1.0	BPfold	0.820081362									
-bpfold_bpRNAnew	BPfold	C	bpRNA-new	bpRNA-new	f1_strict	False		BPfold	False	5401	0.647022379	0.682926829	1.0	BPfold	0.647022379									
-bpfold_Rfam12.3-14.10	BPfold	C	Rfam 12.3-14.10 new families	Rfam	f1_strict	False		BPfold	False	10791	0.688668302	0.736842105	1.0	BPfold	0.688668302									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		B_exact	True	6951	0.999097282	1.0		sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		sincFold	False	22611	0.98589852	1.0	1	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		B1f	True	22611	0.982112418	1.0	2	sincFold	0.98589852	-0.003786	-0.007772	0.021633	False	7.0	1629.0	4009.0	16973.0	lead_retained_unsupported
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		B1	True	22611	0.979442918	1.0		sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		REDfold	False	21765	0.975995722	1.0	3	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		UFold	False	22611	0.96558948	1.0	4	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		MXfold2	False	22611	0.907904137	0.974358974	5	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		LinearFold-C	False	22611	0.712143245	0.771428571	6	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		LinearPartition-C	False	22611	0.711716608	0.769230769	7	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		IPknot	False	22611	0.696444384	0.741935484	8	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		ProbKnot	False	22601	0.636752696	0.686567164	9	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		RNAstructure	False	22610	0.636559936	0.695652174	10	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		LinearFold-V	False	22611	0.635001204	0.693333333	11	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		RNAfold	False	22608	0.634858744	0.693333333	12	sincFold	0.98589852									
+sincfold_RNAstralign	sincFold2024	C	RNAstralign 5-fold CV	RNAstralign	f1_strict	False		LinearPartition-V	False	22611	0.633623387	0.684931507	13	sincFold	0.98589852									
+bpfold_archiveII	BPfold	C	archiveII (3,966 build)	ArchiveII	f1_strict	False		B_exact	True	890	0.918694866	0.981308411		BPfold	0.820081362									
+bpfold_archiveII	BPfold	C	archiveII (3,966 build)	ArchiveII	f1_strict	False		B1f	True	3966	0.827741091	0.939393939	1	BPfold	0.820081362	0.00766	-0.027885	0.044886	False	25.0	2164.0	1597.0	205.0	numeric_flip
+bpfold_archiveII	BPfold	C	archiveII (3,966 build)	ArchiveII	f1_strict	False		BPfold	False	3966	0.820081362	0.882352941	2	BPfold	0.820081362									
+bpfold_archiveII	BPfold	C	archiveII (3,966 build)	ArchiveII	f1_strict	False		B1	True	3966	0.814608508	0.914285714		BPfold	0.820081362									
+bpfold_bpRNAnew	BPfold	C	bpRNA-new	bpRNA-new	f1_strict	False		BPfold	False	5401	0.647022379	0.682926829	1	BPfold	0.647022379									
+bpfold_bpRNAnew	BPfold	C	bpRNA-new	bpRNA-new	f1_strict	False		B1f	True	5401	0.036801008	0.0	2	BPfold	0.647022379	-0.610221	-0.643377	-0.578846	True	494.0	33.0	5265.0	103.0	lead_retained_supported
+bpfold_bpRNAnew	BPfold	C	bpRNA-new	bpRNA-new	f1_strict	False		B1	True	5401	0.030787843	0.0		BPfold	0.647022379									
+bpfold_Rfam12.3-14.10	BPfold	C	Rfam 12.3-14.10 new families	Rfam	f1_strict	False		B_exact	True	227	0.843996687	0.852941176		BPfold	0.688668302									
+bpfold_Rfam12.3-14.10	BPfold	C	Rfam 12.3-14.10 new families	Rfam	f1_strict	False		BPfold	False	10791	0.688668302	0.736842105	1	BPfold	0.688668302									
+bpfold_Rfam12.3-14.10	BPfold	C	Rfam 12.3-14.10 new families	Rfam	f1_strict	False		B1f	True	10791	0.193071547	0.0	2	BPfold	0.688668302	-0.495597	-0.519486	-0.47389	True	6800.0	1353.0	9239.0	199.0	lead_retained_supported
+bpfold_Rfam12.3-14.10	BPfold	C	Rfam 12.3-14.10 new families	Rfam	f1_strict	False		B1	True	10791	0.183628229	0.0		BPfold	0.688668302									
 bpfold_PDB_test	BPfold	C	PDB test (TS1+TS2+TS3)	PDB	f1_strict	False		B_exact	True	46	0.954532726	0.980887126		BPfold	0.75930935									
 bpfold_PDB_test	BPfold	C	PDB test (TS1+TS2+TS3)	PDB	f1_strict	False		BPfold	False	116	0.75930935	0.817243473	1	BPfold	0.75930935									
 bpfold_PDB_test	BPfold	C	PDB test (TS1+TS2+TS3)	PDB	f1_strict	False		B1	True	116	0.534706992	0.745779543		BPfold	0.75930935									

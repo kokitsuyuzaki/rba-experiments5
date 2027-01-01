@@ -130,10 +130,21 @@ def keep_mask(ann: pd.DataFrame, kind) -> pd.Series:
 
 
 def method_scores(setting: str) -> pd.DataFrame:
-    """Per-sequence F1 for every published method and every baseline."""
-    pub = pd.read_csv(OUT / f"per_sequence_{setting}.tsv", sep="\t")
-    pub = pub[["id", "llm", "f1"]].rename(columns={"id": "rna_id", "llm": "method"})
-    frames = [pub]
+    """Per-sequence F1 for every published method and every baseline.
+
+    The published frame is optional.  RNAstralign's published methods are
+    rescored from sincFold's repository rather than from this one, so the
+    file is absent here; the baselines alone are still enough for the
+    dictionary-coverage part, which asks only what a verbatim lookup
+    answers and is not a comparison with anybody.
+    """
+    frames = []
+    pub_path = OUT / f"per_sequence_{setting}.tsv"
+    if pub_path.exists():
+        pub = pd.read_csv(pub_path, sep="\t")
+        pub = pub[["id", "llm", "f1"]].rename(
+            columns={"id": "rna_id", "llm": "method"})
+        frames.append(pub)
     for fold in rnallm.SETTINGS[setting]["folds"]:
         tag = setting + ("" if fold is None else f"_{fold}")
         p = PRED / f"{tag}.tsv.gz"
@@ -162,12 +173,18 @@ def main() -> int:
     per_setting_scores = {}
 
     for setting in args.settings:
-        if not (OUT / f"per_sequence_{setting}.tsv").exists():
-            print(f"skip {setting}: no rescored predictions yet")
-            continue
+        has_published = (OUT / f"per_sequence_{setting}.tsv").exists()
         ann = annotate(setting, rfam)
         sc = method_scores(setting)
-        per_setting_scores[setting] = (ann, sc)
+        if sc.empty:
+            print(f"skip {setting}: no predictions of any kind yet")
+            continue
+        if has_published:
+            per_setting_scores[setting] = (ann, sc)
+        else:
+            print(f"  (published methods for {setting} are rescored from "
+                  "sincFold's repository, so only the lookup baseline is "
+                  "reported here)")
         print(f"\n=== {setting} ===")
 
         # ---- B_exact coverage (§3-1) ------------------------------------

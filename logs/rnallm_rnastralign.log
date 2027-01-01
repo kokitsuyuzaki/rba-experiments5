@@ -101,3 +101,22 @@
     600/4522  144s  eta 943s
     800/4522  191s  eta 887s
     1000/4522  237s  eta 833s
+    1200/4522  286s  eta 792s
+    1400/4522  335s  eta 747s
+    1600/4522  383s  eta 699s
+    1800/4522  431s  eta 651s
+    2000/4522  482s  eta 607s
+    2200/4522  532s  eta 562s
+    2400/4522  586s  eta 518s
+    2600/4522  636s  eta 470s
+    2800/4522  687s  eta 422s
+    3000/4522  736s  eta 373s
+    3200/4522  789s  eta 326s
+    3400/4522  839s  eta 277s
+    3600/4522  892s  eta 228s
+    3800/4522  945s  eta 180s
+    4000/4522  998s  eta 130s
+    4200/4522  1062s  eta 81s
+    4400/4522  1153s  eta 32s
+  RNAstralign_kfold_4: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/RNAstralign_kfold_4.tsv.gz in 1220s
+RNASTRALIGN_DONE

@@ -4,6 +4,7 @@ ArchiveII_famfold	3864	0	0.0			0
 PDB-RNA	62	0	0.0			0
 bpRNA_TS0	1305	0	0.0			0
 bpRNA_new	5401	0	0.0			0
+RNAstralign_kfold	22611	6951	0.307417	0.999097282	1.0	6914
 bpfold_bpRNA	1305	0	0.0			0
 bpfold_archiveII	3966	890	0.224407	0.918694866	0.981308411	412
 bpfold_bpRNAnew	5401	0	0.0			0

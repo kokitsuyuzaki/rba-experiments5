@@ -1,5 +1,6 @@
 setting	label	n_test	ov1_share	ov2_share	coverage	dict_f1
 bpfold_PDB_test	PDB test (BPfold)	116	0.396552	0.198276	0.396552	0.954532726
+RNAstralign_kfold	RNAstralign, 5-fold	22611	0.307417	0.306532	0.307417	0.999097282
 bpfold_archiveII	archiveII 3,966 (BPfold)	3966	0.224407	0.103883	0.224407	0.918694866
 ArchiveII_kfold	ArchiveII, random 5-fold	3864	0.179089	0.171843	0.179089	0.991178766
 bpfold_Rfam12.3-14.10	Rfam 12.3-14.10 (BPfold)	10791	0.021036	0.000556	0.021036	0.843996687
