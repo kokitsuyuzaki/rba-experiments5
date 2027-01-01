@@ -118,6 +118,43 @@ excluded from descriptive reporting: a published table can be read carefully
 without a paired interval attached to it, and three of the six Tier D tables
 take our baseline because their published thermodynamic value matches ours.
 
+## Certifying a condition
+
+A Tier C or D comparison is only meaningful if our scoring rule is the one the
+paper used, so each condition must be certified before its numbers are used.
+Three routes are accepted and they are not equally strong.
+
+The strongest is a direct reproduction: we recompute the paper's own published
+score table from its own released predictions and require agreement. This
+settles the rule, the identifier list and the reference structures at once.
+It certifies the 35 method-by-setting means of the language-model benchmark,
+which agree to within $10^{-9}$ across five settings and 14,496 test RNAs, and
+BPfold's five test sets, which reproduce exactly.
+
+The second is a thermodynamic anchor: we run RNAfold ourselves on the
+condition's own sequences and require the published RNAfold row to match.
+RNAfold is deterministic and parameter-free here, so a match fingerprints the
+scoring rule. It is necessary but not sufficient --- it cannot detect a
+different identifier list scored by the same rule --- so we record agreement
+on the identifier list and the reference pairs in separate columns of
+`results/tables/metric_anchors.tsv` rather than folding them into one verdict.
+This is how sincFold's ArchiveII condition is certified: published 0.580646,
+ours 0.580646487.
+
+The third applies where a paper publishes no scalar at all. sincFold's
+RNAstralign results are plotted rather than tabulated, so there is nothing to
+anchor against. The condition is nonetheless certified, because we are not
+guessing at a rule: we rescore the repository's own per-sequence predictions
+with the scoring function copied verbatim from that repository, against the
+reference structures in the file its own notebook reads. The sibling ArchiveII
+condition, which uses the identical code path and *does* have a published
+scalar, certifies the rule. We record the distinction rather than let the two
+look alike, since the third route cannot catch a rule that differs between two
+tables of one paper.
+
+Five tables failed certification and were excluded; `docs/blockers.md` B-09
+gives each with its measured anchor.
+
 A paper sits at the highest tier its released material allows, and only once.
 sincFold was at Tier D in an earlier round; when its released per-sequence
 predictions were found it moved to Tier C and its Tier D row was marked
