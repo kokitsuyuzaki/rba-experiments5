@@ -1139,6 +1139,33 @@ testing by the plan --- and that is precisely the point: a 0.007 margin with no
 interval on either side is not evidence that one method is better than the
 other.
 
+## Where the crossover falls {#sec-crossover}
+
+Binning each test RNA by its maximum identity to its own training set puts
+the two previous sections on one axis (@fig-curves). In every setting the
+baseline's curve is the steeper one and the two cross: below the crossing the
+published method leads, above it the baseline does. On ArchiveII the crossing
+is near 70% identity and 2,398 of the 3,864 test RNAs sit above 90%; on bpRNA
+TS0 it is near 60%, with 702 of 1,305 above 70%.
+
+One panel breaks the pattern, and it is the instructive one. On bpRNA-new the
+baseline is flat at 0.01--0.04 across every bin, including the 4,523 RNAs with
+50--60% identity to training, where on TS0 the same identity band yields 0.374.
+Identity to *something* is not the same as identity to a homologue: bpRNA-new
+is built to exclude the test RNAs' families, so its nearest training sequences
+are matches of the alignment rather than relatives, and copying their pairs
+transfers nothing. A similarity threshold is therefore not a sufficient
+description of how exposed a benchmark is --- which is the practical reason
+the overlap ladder reports family and clan sharing separately from identity,
+and why on bpRNA-new no test RNA reaches 70% identity while 93.9% share a clan.
+
+![Mean F against maximum identity to the setting's own training set, for the
+1-NN baseline and for each setting's leading published method, with the
+number of test RNAs in each bin. The curves cross in three of the four
+settings. On bpRNA-new, built to exclude the test families, identity to a
+non-homologue buys the baseline
+nothing.](../results/figures/figure11_identity_curves.pdf){#fig-curves width=100%}
+
 ## Removing the duplicates from training, not from the test set {#sec-retrain}
 
 Stratifying a fixed prediction set tells us how much of a published score was
