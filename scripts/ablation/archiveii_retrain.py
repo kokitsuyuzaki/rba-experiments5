@@ -161,7 +161,16 @@ def run_arm(fold: int, arm: str, drop: list[str], tseed: int, rseed: int,
         print(f"  {tag}: already trained, reusing")
     else:
         t0 = time.time()
-        env = dict(os.environ, PYTHONHASHSEED=str(tseed), RBA5_TRAIN_SEED=str(tseed))
+        # Cap the thread pools.  Left alone, torch takes every core for its
+        # CPU operators and this one process reaches ~900% while another
+        # project is using the same machine; the run is GPU-bound anyway, so
+        # the cap costs little and leaves the box usable.
+        env = dict(
+            os.environ,
+            PYTHONHASHSEED=str(tseed), RBA5_TRAIN_SEED=str(tseed),
+            OMP_NUM_THREADS="4", MKL_NUM_THREADS="4",
+            OPENBLAS_NUM_THREADS="4", NUMEXPR_NUM_THREADS="4",
+        )
         for script, extra in (("train_model.py", ["--max_epochs", str(epochs)]),
                               ("test_model.py", [])):
             cmd = [TRAIN_PYTHON, f"src/{script}", "--emb", "one-hot_ArchiveII",
