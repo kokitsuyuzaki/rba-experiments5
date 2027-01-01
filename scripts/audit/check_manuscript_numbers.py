@@ -246,6 +246,21 @@ def checks() -> list[tuple[str, str, list[str]]]:
         n_no_family = int(st[0]["n"])
         out.append(("ArchiveII test RNAs with a same-family training RNA",
                     f"{3864 - n_no_family:,}", ["results/tables/strata_audit.tsv"]))
+    # --- round 4: the split contrast family by family ----------------------
+    fam = tsv("results/tables/split_change_by_family.tsv")
+    for method, desc in (("B1f", "the baseline's per-family fall"),
+                         ("ERNIE-RNA", "ERNIE-RNA's per-family fall")):
+        drops = [float(r["drop"]) for r in fam if r["method"] == method]
+        if drops:
+            out.append((desc + ", smallest", f"{min(drops):.3f}",
+                        ["results/tables/split_change_by_family.tsv"]))
+            out.append((desc + ", largest", f"{max(drops):.3f}",
+                        ["results/tables/split_change_by_family.tsv"]))
+    b1f_fam = [float(r["family_cv_f1"]) for r in fam if r["method"] == "B1f"]
+    if b1f_fam:
+        out.append(("the baseline's best family under the family split",
+                    f"{max(b1f_fam):.3f}",
+                    ["results/tables/split_change_by_family.tsv"]))
     return out
 
 

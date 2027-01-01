@@ -503,6 +503,15 @@ fall between 0.29 and 0.45. The retrieval baseline is the most split-sensitive
 method in the comparison and the two strongest language models are the most
 robust. That ordering is a result in their favour and we report it as one.
 
+The contrast is not carried by one or two families. Broken out by ArchiveII's
+nine labels, the baseline falls by between 0.679 (grp1) and 0.962 (5s) and
+ERNIE-RNA by between 0.120 (tRNA) and 0.259 (telomerase); there is no family
+in which the ordering reverses, and none in which the baseline's fall is
+smaller than any model's. Under the family split the baseline is at or below
+0.064 in every family --- copying a structure from an unrelated RNA is not a
+weak strategy but an empty one --- while ERNIE-RNA ranges from 0.151 on
+telomerase to 0.841 on tRNA.
+
 The two splits differ in training-set size as well as in family overlap --- a
 leave-one-family-out fold removes a whole family, which for the large families
 is most of the data --- so this is the cost of moving a fixed test set between
