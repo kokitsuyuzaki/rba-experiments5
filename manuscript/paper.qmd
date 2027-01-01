@@ -372,7 +372,7 @@ RNAstralign. Its ArchiveII split files are byte-identical to Zablocki's ---
 same folds, same sequences, same reference pairs --- so the nineteen method
 columns the two papers jointly provide are nineteen methods on *one* test set.
 We count audited papers and distinct test sets in separate columns throughout
-(@tbl-registry) precisely so that this cannot read as replication.
+(Table 5) precisely so that this cannot read as replication.
 
 | paper | evaluation setting | n | source collection | same test set as |
 |---|---|---|---|---|
@@ -390,9 +390,11 @@ We count audited papers and distinct test sets in separate columns throughout
 | BPfold | Rfam 12.3-14.10 new families | 10,791 | Rfam | --- |
 | BPfold | PDB test (TS1+TS2+TS3) | 116 | PDB | --- |
 
-: Every evaluation setting audited with per-sequence predictions. Thirteen
-settings rest on ten distinct test sets drawn from five source collections;
-the last column names the setting an entry duplicates. {#tbl-registry}
+: {tbl-colwidths="[16,32,10,20,22]"}
+
+**Table 5.** Every evaluation setting audited with per-sequence predictions.
+Thirteen settings rest on ten distinct test sets drawn from five source
+collections; the last column names the setting an entry duplicates.
 
 Across these settings the baseline wins four comparisons and loses four, and
 the pattern in the losses is more informative than the wins. On ArchiveII's
@@ -1030,7 +1032,10 @@ great deal:
 | `ufold_train_alldata.pt` | 0.9023 | 0.7756 | 0.7310 |
 | published | 0.91 | 0.654 | --- |
 
-: Scores of UFold's two released checkpoints under its own evaluation script. {tbl-colwidths="[34,22,22,22]"}
+: {tbl-colwidths="[34,22,22,22]"}
+
+**Table 6.** Scores of UFold's two released checkpoints under its own
+evaluation script.
 
 The first is what the released `ufold_test.py` selects for these sets and it
 reproduces both published rows. The second is what `ufold_predict.py` uses,
