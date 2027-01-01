@@ -1,6 +1,6 @@
 scope	n_papers_audited	n_settings	n_distinct_testsets	n_distinct_source_collections	1_beat_the_proposed_method	2_beat_the_best_published_score	n_settings_with_b1f	3_reversed_the_published_leader	4_statistically_supported_reversal	5_won_on_at_least_one_setting	6_won_on_every_setting	7_won_outside_TS0	8_won_on_unseen_family_settings	9_won_on_PDB_derived_structures
-all settings	3	13	11	6	5	5	13	5	4	1	0	3	0	0
-TS0 excluded	3	11	9	5	3	3	11	3	2	1	0	3	0	0
-ArchiveII excluded	3	8	8	5	2	2	8	2	2	1	0	0	0	0
-all bpRNA-derived excluded	3	9	7	4	3	3	9	3	2	1	0	3	0	0
-duplicate test sets excluded	3	11	11	6	4	4	11	4	3	1	0	2	0	0
+all settings	3	13	11	6	5	5	13	5	4	3	0	3	0	0
+TS0 excluded	3	11	9	5	3	3	11	3	2	3	0	3	0	0
+ArchiveII excluded	3	8	8	5	2	2	8	2	2	2	0	0	0	0
+all bpRNA-derived excluded	3	9	7	4	3	3	9	3	2	3	0	3	0	0
+duplicate test sets excluded	3	11	11	6	4	4	11	4	3	2	0	2	0	0

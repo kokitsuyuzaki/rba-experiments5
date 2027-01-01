@@ -393,7 +393,7 @@ We count audited papers and distinct test sets in separate columns throughout
 : {tbl-colwidths="[16,32,10,20,22]"}
 
 Table 5. Every evaluation setting audited with per-sequence predictions.
-Thirteen settings rest on ten distinct test sets drawn from five source
+Thirteen settings rest on eleven distinct test sets drawn from six source
 collections; the last column names the setting an entry duplicates.
 
 Across these settings the baseline wins four comparisons and loses four, and
@@ -473,7 +473,7 @@ bpRNA-new shares 4,105 of its 5,401 sequences, 76%, with BPfold's Rfam
 12.3--14.10 set; the 3,864-RNA ArchiveII build is wholly contained in the
 3,966-RNA one; ArchiveII shares 1,885 distinct sequences with RNAstralign; and
 34 of PDB-RNA's 62 RNAs are in BPfold's PDB test set (@fig-bench-overlap).
-Thirteen evaluation settings rest on ten distinct test sets drawn from five
+Thirteen evaluation settings rest on eleven distinct test sets drawn from six
 source collections, and the registry counts the three separately.
 
 ![Share of each row's distinct sequences that also occur in the column.

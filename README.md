@@ -16,8 +16,8 @@ cheapest thing a benchmark ought to contain.
 
 ## Where it stands
 
-Eight papers audited quantitatively, over thirteen evaluation settings on ten
-distinct test sets drawn from five source collections. It is not the ten papers
+Eight papers audited quantitatively, over thirteen evaluation settings on eleven
+distinct test sets drawn from six source collections. It is not the ten papers
 the round asked for, and the comparison conditions were not loosened to make it
 ten — every table that could not be entered is in `docs/blockers.md` with the
 reason and the measured anchor that rejected it.
@@ -30,8 +30,15 @@ The results point both ways, and both are reported.
   structure too. A verbatim-lookup baseline with no model, no energy function
   and no alignment scores **0.991** there. Under the leave-one-family-out split
   of the same 3,864 RNAs both counts are 0.
-- The largest share is on **experimental structures**: 46 of the 116 RNAs in
-  BPfold's PDB test set (39.7%) occur verbatim in its training set.
+- The largest share is on **RNAStrAlign**, the benchmark where everything
+  scores near the ceiling: 6,951 of its 22,611 test RNAs (30.7%) have a
+  byte-identical training sequence and 84.6% sit at or above 90% identity. A
+  lookup answers for that 30.7% at **0.999**, 6,914 of 6,951 answers exact.
+  sincFold reports 0.986 there and the baseline reaches 0.982 — which we read
+  not as a baseline matching a deep model but as a benchmark on which neither
+  result separates from copying.
+- Among **experimental structures**: 46 of the 116 RNAs in BPfold's PDB test
+  set (39.7%) occur verbatim in its training set.
 - **Benchmarks are not independent of each other.** bpRNA-new shares 76% of its
   sequences with Rfam 12.3–14.10; the two ArchiveII builds are nested.
 - 1-NN structure transfer leads all nineteen published method columns on
@@ -40,9 +47,10 @@ The results point both ways, and both are reported.
   split it falls to 0.025 while ERNIE-RNA holds 0.722; it is the most
   split-sensitive method in the comparison and the strongest language models
   are the most robust. On both PDB-derived benchmarks the deep models lead.
-- Excluding TS0, and then excluding duplicate test sets, the baseline's wins
-  collapse from four settings to one. That is a weaker result than the previous
-  round's, and it is stated as one.
+- Across the thirteen settings the baseline reverses the published leader in
+  five and the reversal is statistically supported in four. Excluding TS0 that
+  falls to two; excluding duplicate test sets, three. All three papers are
+  beaten on at least one of their own settings and **none on all of them**.
 - **Which one wins is set by the benchmark, not by the method.** Binning test
   RNAs by maximum identity to their own training set, the baseline's curve is
   the steeper one everywhere and the two cross: near 70% identity on ArchiveII,

@@ -303,8 +303,14 @@ def main() -> int:
             "3_reversed_the_published_leader": int((rv.verdict.isin(
                 ["numeric_flip", "supported_flip"])).sum()),
             "4_statistically_supported_reversal": int((rv.verdict == "supported_flip").sum()),
-            "5_won_on_at_least_one_setting": int((rv.b1f_minus_leader > 0).any()),
-            "6_won_on_every_setting": int(len(rv) > 0 and (rv.b1f_minus_leader > 0).all()),
+            # Counted per paper, like every other tally in this row.  These
+            # two read `.any()` and `.all()` over the pooled settings, which
+            # returned a 0/1 flag sitting in a column of counts: with flips
+            # in all three papers it printed 1.
+            "5_won_on_at_least_one_setting": int(
+                rv.groupby("paper").b1f_minus_leader.apply(lambda x: (x > 0).any()).sum()),
+            "6_won_on_every_setting": int(
+                rv.groupby("paper").b1f_minus_leader.apply(lambda x: (x > 0).all()).sum()),
             "7_won_outside_TS0": int((rv[~rv.ts0_derived].b1f_minus_leader > 0).sum()),
             "8_won_on_unseen_family_settings": int((rv[rv.setting.str.contains(
                 "famfold|famwise")].b1f_minus_leader > 0).sum()),
