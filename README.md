@@ -16,27 +16,33 @@ cheapest thing a benchmark ought to contain.
 
 ## Where it stands
 
-Seven papers investigated; the baseline could be inserted under the original
-conditions in five of them, over ten evaluation tables. It is not ten papers,
-and the comparison conditions were not loosened to make it ten — every table
-that could not be entered is in `docs/blockers.md` with the reason.
+Eight papers audited quantitatively, over thirteen evaluation settings on ten
+distinct test sets drawn from five source collections. It is not the ten papers
+the round asked for, and the comparison conditions were not loosened to make it
+ten — every table that could not be entered is in `docs/blockers.md` with the
+reason and the measured anchor that rejected it.
 
 The results point both ways, and both are reported.
 
-- On **bpRNA TS0** the baseline reaches 0.734 and passes every method in
-  sincFold's, UFold's and BPfold's tables. Against sincFold, the one table
-  where per-sequence values were published and a paired test is possible, the
-  margin is +0.103 [+0.076, +0.132] over 586 family clusters.
-- On **bpRNA-new**, the cross-family set, the same baseline collapses to 0.035
-  and every method in TrioFold's table is far above it. BPfold keeps its
-  ArchiveII lead too. A trained model does something a copy cannot.
-- **Copying a random relative** scores 0.637 on the TS0 RNAs that have one,
-  beating RNAfold and tying MXfold2 — so much of the score is family
-  membership rather than retrieval. Picking the *nearest* relative adds
-  +0.171 [+0.137, +0.202] where there is a choice to make.
-- About **a quarter** of the baseline's correct pairs can be traced to a single
-  Rfam consensus column shared by template and test RNA. That figure errs in
-  both directions and is not a bound either way.
+- **Some published benchmarks can be solved by lookup.** Under ArchiveII's
+  random 5-fold split, 692 of 3,864 test RNAs (17.9%) have a byte-identical
+  sequence in their own training set and 664 (17.2%) share the reference
+  structure too. A verbatim-lookup baseline with no model, no energy function
+  and no alignment scores **0.991** there. Under the leave-one-family-out split
+  of the same 3,864 RNAs both counts are 0.
+- The largest share is on **experimental structures**: 46 of the 116 RNAs in
+  BPfold's PDB test set (39.7%) occur verbatim in its training set.
+- **Benchmarks are not independent of each other.** bpRNA-new shares 76% of its
+  sequences with Rfam 12.3–14.10; the two ArchiveII builds are nested.
+- 1-NN structure transfer leads all nineteen published method columns on
+  ArchiveII's random split (0.925) and on bpRNA TS0 (0.747 against 0.628).
+- **It loses badly where it should.** On the same 3,864 RNAs under a family
+  split it falls to 0.025 while ERNIE-RNA holds 0.722; it is the most
+  split-sensitive method in the comparison and the strongest language models
+  are the most robust. On both PDB-derived benchmarks the deep models lead.
+- Excluding TS0, and then excluding duplicate test sets, the baseline's wins
+  collapse from four settings to one. That is a weaker result than the previous
+  round's, and it is stated as one.
 
 Two scripts check the work rather than produce it:
 `scripts/audit/check_manuscript_numbers.py` ties every figure in the

@@ -172,6 +172,70 @@ def checks() -> list[tuple[str, str, list[str]]]:
                 out.append(("and inside a long helix",
                             f"{float(r['unique_recovery']):.3f}",
                             ["results/tables/unique_pairs_by_type_bpRNAnew.tsv"]))
+    # --- round 4: the overlap audit --------------------------------------
+    ov = {r["setting"]: r for r in tsv("results/tables/exact_overlap_by_setting.tsv")}
+    k = ov["ArchiveII_kfold"]
+    out.append(("ArchiveII test RNAs with an identical training sequence",
+                f"{int(k['OV1']):,}", ["results/tables/exact_overlap_by_setting.tsv"]))
+    out.append(("and those sharing the structure too",
+                f"{int(k['OV2']):,}", ["results/tables/exact_overlap_by_setting.tsv"]))
+    out.append(("the share that is",
+                f"{float(k['OV1_share']) * 100:.1f}%",
+                ["results/tables/exact_overlap_by_setting.tsv"]))
+    out.append(("the share sharing the structure",
+                f"{float(k['OV2_share']) * 100:.1f}%",
+                ["results/tables/exact_overlap_by_setting.tsv"]))
+    if "bpfold_PDB_test" in ov:
+        p4 = ov["bpfold_PDB_test"]
+        out.append(("BPfold PDB test RNAs found verbatim in its training set",
+                    str(int(p4["OV1"])), ["results/tables/exact_overlap_by_setting.tsv"]))
+        out.append(("the share that is, the largest anywhere here",
+                    f"{float(p4['OV1_share']) * 100:.1f}%",
+                    ["results/tables/exact_overlap_by_setting.tsv"]))
+
+    # --- round 4: the dictionary baseline --------------------------------
+    dic = {r["setting"]: r for r in tsv("results/tables/exact_dictionary_baseline.tsv")}
+    d = dic["ArchiveII_kfold"]
+    out.append(("what a verbatim lookup scores where it answers",
+                f"{float(d['mean_f1_on_covered']):.3f}",
+                ["results/tables/exact_dictionary_baseline.tsv"]))
+    out.append(("its answers that are exactly right",
+                str(int(d["perfect_on_covered"])),
+                ["results/tables/exact_dictionary_baseline.tsv"]))
+    if "bpfold_PDB_test" in dic:
+        out.append(("what it scores on BPfold's PDB test set",
+                    f"{float(dic['bpfold_PDB_test']['mean_f1_on_covered']):.3f}",
+                    ["results/tables/exact_dictionary_baseline.tsv"]))
+
+    # --- round 4: the paired split contrast ------------------------------
+    sp = {r["method"]: r for r in tsv("results/tables/split_change_paired.tsv")}
+    for method, desc in (("B1f", "the baseline's drop between the two splits"),
+                         ("ERNIE-RNA", "ERNIE-RNA's drop, the smallest"),
+                         ("RiNALMo", "RiNALMo's drop")):
+        if method in sp:
+            out.append((desc, f"{float(sp[method]['drop']):.3f}",
+                        ["results/tables/split_change_paired.tsv"]))
+    out.append(("what the baseline falls to under the family split",
+                f"{float(sp['B1f']['family_cv_f1']):.3f}",
+                ["results/tables/split_change_paired.tsv"]))
+
+    # --- round 4: the master audit ---------------------------------------
+    ma = [r for r in tsv("results/tables/master_audit.tsv") if r["method"] == "B1f"]
+    by = {r["setting"]: r for r in ma}
+    for setting, desc in (("ArchiveII_kfold", "the baseline on ArchiveII's random split"),
+                          ("bpRNA_TS0", "the baseline on bpRNA TS0"),
+                          ("PDB-RNA", "the baseline on PDB-RNA")):
+        if setting in by:
+            out.append((desc, f"{float(by[setting]['mean_f1']):.3f}",
+                        ["results/tables/master_audit.tsv"]))
+
+    # --- round 4: cross-benchmark overlap --------------------------------
+    bo = tsv("results/tables/benchmark_overlap.tsv")
+    for r in bo:
+        if r["row_set"].startswith("bpRNA-new") and r["col_set"].startswith("Rfam"):
+            out.append(("what bpRNA-new shares with Rfam 12.3-14.10",
+                        f"{float(r['share_of_row_in_col']) * 100:.0f}%",
+                        ["results/tables/benchmark_overlap.tsv"]))
     return out
 
 

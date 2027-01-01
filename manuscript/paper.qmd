@@ -417,6 +417,21 @@ training set**, 23 with the identical structure, and the lookup baseline scores
 3,966. Its Rfam 12.3--14.10 set is only 2.1% duplicated, and of those 227 just
 6 share the structure, so 221 are one sequence under two annotations.
 
+The benchmarks are not independent of each other either, which matters for
+anyone counting wins across them. Measured on exact sequence rather than on
+identifiers --- the collections name the same molecule incompatibly ---
+bpRNA-new shares 4,105 of its 5,401 sequences, 76%, with BPfold's Rfam
+12.3--14.10 set; the 3,864-RNA ArchiveII build is wholly contained in the
+3,966-RNA one; ArchiveII shares 1,885 distinct sequences with RNAstralign; and
+34 of PDB-RNA's 62 RNAs are in BPfold's PDB test set (@fig-bench-overlap).
+Thirteen evaluation settings rest on ten distinct test sets drawn from five
+source collections, and the registry counts the three separately.
+
+![Share of each row's distinct sequences that also occur in the column.
+Asymmetric by design: a symmetric index would hide a small set being wholly
+contained in a large
+one.](../results/figures/figure10_benchmark_overlap.pdf){#fig-bench-overlap width=92%}
+
 Three settings have no duplication at all: both family-wise splits, and
 bpRNA-new. @fig-overlap keeps them in, because a zero is the result for a split
 built to avoid the problem, and dropping them would turn a figure about

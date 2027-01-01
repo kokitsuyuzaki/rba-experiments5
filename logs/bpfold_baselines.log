@@ -39,3 +39,4 @@
   wrote /home/ubuntu/rba-experiments5/results/predictions/bpfold/bpRNAnew.tsv.gz
 
 === bpfold_Rfam12.3-14.10: 10791 queries x 12783 templates ===
+    Rfam12.3-14.10 500/10791  86s  eta 1776s
