@@ -90,3 +90,11 @@
     3200/4522  779s  eta 322s
     3400/4522  833s  eta 275s
     3600/4522  884s  eta 226s
+    3800/4522  934s  eta 177s
+    4000/4522  993s  eta 130s
+    4200/4522  1048s  eta 80s
+    4400/4522  1140s  eta 32s
+  RNAstralign_kfold_3: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/RNAstralign_kfold_3.tsv.gz in 1203s
+  RNAstralign_kfold_4: 4522 queries x 18089 templates
+    200/4522  51s  eta 1098s
+    400/4522  97s  eta 998s

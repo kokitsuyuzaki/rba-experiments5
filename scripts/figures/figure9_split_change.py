@@ -49,7 +49,12 @@ UNTRAINED = {"RNAfold", "RNAstructure", "LinearFold-C", "LinearFold-V",
 ROLE_OF = {
     "B1f": viz.ROLE["transfer"],
     "B1": viz.ROLE["transfer"],
-    "B_exact": viz.SERIES["red"],
+    # A deep step of the transfer orange rather than the house red: red
+    # against that orange measures OKLab dE 9.4 at normal vision and 3.2
+    # under tritanopia, so the three baselines were not separable.
+    # B_exact is a retrieval method, so staying in the transfer hue is the
+    # honest grouping as well as the legible one.
+    "B_exact": "#8c2f08",
 }
 
 

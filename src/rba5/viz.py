@@ -27,7 +27,12 @@ SERIES = {
     "yellow": "#f2a600",
     "magenta": "#ee7fac",
     "green": "#008a17",
-    "violet": "#6a4ce2",
+    # Re-stepped from #6a4ce2, which measured OKLab dE 12.4 against the
+    # blue at normal vision and 1.6 under deuteranopia: the two were one
+    # colour for a deuteranope, and they carry "model" and
+    # "retrieval or fold" in figures 3, 4 and 7.  This step is 34.9 and
+    # 27.3.  scripts/figures/check_figure_colours.py re-measures it.
+    "violet": "#3b2f99",
     "red": "#ec4647",
 }
 SLOTS = list(SERIES.values())

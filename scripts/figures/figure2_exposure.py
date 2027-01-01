@@ -25,7 +25,7 @@ import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "src"))
 
-from rba5.viz import INK, INK_SECONDARY, ROLE, SERIES, panel_letter, use_style  # noqa: E402
+from rba5.viz import INK, INK_SECONDARY, ROLE, SEQUENTIAL, SERIES, panel_letter, use_style  # noqa: E402
 
 # label -> (neighbour table, prediction table, subset file or None)
 SOURCES = {
@@ -90,9 +90,9 @@ def main() -> None:
                          for l in labels])
     labelled = np.array([ex.loc[l, "L1s_same_sequence_and_structure"] / ex.loc[l, "n_test"]
                          for l in labels])
-    ax.barh(y, verbatim, height=0.46, color=SERIES["yellow"], linewidth=0,
+    ax.barh(y, verbatim, height=0.46, color=SEQUENTIAL[2], linewidth=0,
             label="sequence also in training")
-    ax.barh(y, labelled, height=0.26, color=SERIES["red"], linewidth=0,
+    ax.barh(y, labelled, height=0.26, color=SEQUENTIAL[6], linewidth=0,
             label="and its reference structure")
     for yi, (l, v) in enumerate(zip(labels, verbatim)):
         count = int(ex.loc[l, "L1_verbatim_in_training"])

@@ -7,3 +7,6 @@
   arm E: removes   239 (7.7%)
 
 -- fold 0 arm A train seed 1
+   mean F1 = 0.540283762
+
+-- fold 0 arm B train seed 1

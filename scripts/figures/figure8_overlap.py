@@ -52,14 +52,19 @@ LABEL = {
 }
 
 
-#: The nested bars in panel (a) show a subset of a set, not two categories,
-#: so they are one hue at two lightnesses rather than two hues.  The house
-#: orange against the house red measured OKLab dE 9.4 at normal vision --- 
-#: below the 15 floor --- and 3.2 to 4.2 under deuteranopia, protanopia and
-#: tritanopia, all below the 6 floor; these two measure 30.5 and 26.2, and
-#: their luminance ratio of 3.35:1 keeps them apart in greyscale print too.
-OUTER = "#f9a867"
-INNER = "#a8380a"
+#: Overlap share is a magnitude, not a category, so panel (a)'s nested bars
+#: are two steps of the house sequential ramp --- the same blue ramp figure
+#: 10 uses for the same quantity.  They were the house orange against the
+#: house red, which measures OKLab dE 9.4 at normal vision, below the 15
+#: floor, and 3.2 to 4.2 under deuteranopia, protanopia and tritanopia, all
+#: below the 6 floor; these two are 35.7 and 33.7 apart.
+#:
+#: Panel (b)'s coverage dot takes the outer bar's colour because it plots
+#: the same number, and the diamond beside it takes the transfer orange
+#: because what it measures is a retrieval score.
+#: ``scripts/figures/check_figure_colours.py`` re-measures all of this.
+OUTER = viz.SEQUENTIAL[2]
+INNER = viz.SEQUENTIAL[6]
 
 def read(path):
     with open(path) as fh:
@@ -118,10 +123,10 @@ def main() -> int:
     for y, r in zip(ypos, rows):
         axr.plot([0, r["coverage"]], [y, y], color=viz.GRID, lw=1.4, zorder=2,
                  solid_capstyle="butt")
-        axr.plot([r["coverage"]], [y], "o", ms=5.0, color=viz.SERIES["orange"],
+        axr.plot([r["coverage"]], [y], "o", ms=5.0, color=OUTER,
                  zorder=4, label="coverage" if y == 0 else None)
         if r["coverage"] > 0 and r["dict_f1"] == r["dict_f1"]:
-            axr.plot([r["dict_f1"]], [y], "D", ms=4.6, color=viz.SERIES["violet"],
+            axr.plot([r["dict_f1"]], [y], "D", ms=4.6, color=viz.ROLE["transfer"],
                      zorder=4, label="F1 where it answers" if y == 0 else None)
     axr.set_yticks(list(ypos), ["" for _ in labels])
     axr.invert_yaxis()
