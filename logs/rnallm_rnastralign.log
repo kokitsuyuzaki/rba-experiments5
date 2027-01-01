@@ -49,3 +49,4 @@
   RNAstralign_kfold_1: wrote /home/ubuntu/rba-experiments5/results/predictions/rnallm/RNAstralign_kfold_1.tsv.gz in 1085s
   RNAstralign_kfold_2: 4522 queries x 18089 templates
     200/4522  46s  eta 1002s
+    400/4522  99s  eta 1018s

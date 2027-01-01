@@ -43,13 +43,29 @@ The results point both ways, and both are reported.
 - Excluding TS0, and then excluding duplicate test sets, the baseline's wins
   collapse from four settings to one. That is a weaker result than the previous
   round's, and it is stated as one.
+- **Which one wins is set by the benchmark, not by the method.** Binning test
+  RNAs by maximum identity to their own training set, the baseline's curve is
+  the steeper one everywhere and the two cross: near 70% identity on ArchiveII,
+  near 60% on bpRNA TS0 and PDB-RNA. 2,398 of ArchiveII's 3,864 test RNAs sit
+  above 90%, and 3,863 of them have a same-Rfam-family RNA in training — one
+  RNA in the benchmark is evaluated without a same-family relative.
+- **Identity is not the whole story, and this is the part a threshold misses.**
+  On bpRNA-new the baseline is flat at 0.01–0.04 including the 4,523 RNAs at
+  50–60% identity, where the same band on TS0 gives 0.374. bpRNA-new excludes
+  the test families, so its nearest training sequences are alignment matches
+  rather than relatives. No test RNA there reaches 70% identity while 93.9%
+  share a clan.
 
-Two scripts check the work rather than produce it:
-`scripts/audit/check_manuscript_numbers.py` ties every figure in the
-manuscripts to the file it came from and holds the English and Japanese
-together, and `scripts/ablation/verify_removal_arms.py` confirms the ablation's
-arms differ as their definitions say, without importing the code that built
-them.
+Three scripts check the work rather than produce it:
+`scripts/audit/check_manuscript_numbers.py` ties all 48 figures in the
+manuscripts to the files they came from and holds the English and Japanese
+together; `scripts/audit/verify_overlap_counts.py` recounts the train-test
+overlap from the raw splits without importing the ladder that produced it;
+and `scripts/ablation/verify_removal_arms.py` confirms the ablation's arms
+differ as their definitions say, without importing the code that built them.
+The second of these found a disagreement on its first run and the
+verification was the thing at fault — which is the point of writing it by a
+different route.
 
 - `docs/analysis_plan.md` — conditions, scoring rules, claim-audit decision
   rules and primary endpoints, fixed before the results
