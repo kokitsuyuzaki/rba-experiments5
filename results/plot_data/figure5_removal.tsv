@@ -1,3 +1,6 @@
 condition	label	n_removed	n_train_removal	f_full	f_removal	n_runs_removal	f_random	n_runs_random	control_arm	n_removal_seeds	sd_random	total_drop	cost_of_less_data	cost_of_losing_relatives	f_random_C1	n_runs_random_C1	cost_of_losing_relatives_C1	identified
-E4_id70	≥ 70% identity	1399	9415	0.534918	0.523201	1	0.524852	3	C2	3	0.003482	0.011717	0.010066	0.001651	0.526438	1	0.003237	True
-E6_family	same Rfam family	6776	4038	0.534918	0.470792	1	0.466748	1	C2	1		0.064126	0.06817	-0.004044	0.521459	1	0.050667	False
+E4_id70	≥ 70% identity	1399	9415	0.533751	0.517264	3	0.520025	9	C2	3	0.006011	0.016487	0.013726	0.002761	0.528642	3	0.011379	True
+E5_id60	≥ 60% identity	4669	6145	0.533751	0.487942	1	0.492717	3	C2	3	0.007303	0.045809	0.041034	0.004775		0		True
+E6_family	same Rfam family	6776	4038	0.533751	0.470792	1	0.483262	3	C2	3	0.016255	0.062959	0.050489	0.01247	0.521459	1	0.050667	False
+E7b_family_or_clan	same family or clan	7203	3611	0.533751	0.486227	1	0.507641	3	C2	3	0.003317	0.047524	0.02611	0.021414	0.523916	1	0.037689	False
+E7_clan	same Rfam clan	4215	6599	0.533751	0.486824	1	0.493192	3	C2	3	0.0104	0.046927	0.040559	0.006368	0.525177	1	0.038353	True

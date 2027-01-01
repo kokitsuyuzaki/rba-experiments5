@@ -7,3 +7,88 @@
   E4_id70_C2_rseed2      seed 2  ok           F=0.51833  65.8 min
   E4_id70_C2_rseed2      seed 3  ok           F=0.516488  61.3 min
   E4_id70_C2_rseed3      seed 2  ok           F=0.519828  77.1 min
+  E4_id70_C2_rseed3      seed 3  ok           F=0.51269  49.6 min
+  E4_id70_C1_rseed1      seed 2  ok           F=0.529239  37.7 min
+  E4_id70_C1_rseed1      seed 3  ok           F=0.53025  38.2 min
+  E0_full                seed 2  ok           F=0.530846  43.2 min
+  E0_full                seed 3  ok           F=0.535489  43.6 min
+wrote /data/rba5/ablation/runs/ablation_results.tsv
+=== 2027-01-01T17:30:39+00:00 E4 seeds done; E7_clan next ===
+5 runs over 5 variants, 1 at a time, 3 epochs each
+  E7_clan_B              seed 1  ok           F=0.486824  0.0 min
+  E7_clan_C2_rseed1      seed 1  ok           F=0.481408  0.0 min
+  E7_clan_C2_rseed2      seed 1  ok           F=0.497085  0.0 min
+  E7_clan_C2_rseed3      seed 1  ok           F=0.501084  0.0 min
+  E7_clan_C1_rseed1      seed 1  ok           F=0.525177  27.5 min
+wrote /data/rba5/ablation/runs/ablation_results.tsv
+=== 2027-01-01T17:59:12+00:00 done ===
+full training set (arm A): F = 0.533751 over 3 run(s)
+
+E3_id80  (6 of 10814 removed)
+  A  full                0.533751
+  C2 matched random   0.534517  (1 run(s))
+  C1 uniform random   --        not run
+  B  relatives removed 0.539878  (1 run(s))
+    total drop        A - B  = -0.006127
+    data-size effect  A - C2 = -0.000766
+    relative removal  C2 - B = -0.005361
+
+E4_id70  (1399 of 10814 removed)
+  A  full                0.533751
+  C2 matched random   0.520025  (9 run(s), sd 0.006011)
+  C1 uniform random   0.528642  (3 run(s), sd 0.001975)
+  B  relatives removed 0.517264  (3 run(s), sd 0.010165)
+    total drop        A - B  = +0.016487
+    data-size effect  A - C2 = +0.013726
+    relative removal  C2 - B = +0.002761
+    sensitivity       C1 - B = +0.011378
+    the two controls disagree by 0.0086, against a total drop of +0.0165: they are not interchangeable, which is itself the symptom
+    the control arm's own spread is at least as large as this gap: not resolved by the runs in hand
+
+E5_id60  (4669 of 10814 removed)
+  A  full                0.533751
+  C2 matched random   0.492717  (3 run(s), sd 0.007303)
+  C1 uniform random   --        not run
+  B  relatives removed 0.487942  (1 run(s))
+    total drop        A - B  = +0.045809
+    data-size effect  A - C2 = +0.041034
+    relative removal  C2 - B = +0.004775
+    the control arm's own spread is at least as large as this gap: not resolved by the runs in hand
+
+E6_family  (6776 of 10814 removed)
+  A  full                0.533751
+  C2 matched random   0.483262  (3 run(s), sd 0.016255)
+  C1 uniform random   0.521459  (1 run(s))
+  B  relatives removed 0.470792  (1 run(s))
+    total drop        A - B  = +0.062959
+    data-size effect  A - C2 = +0.050489
+    relative removal  C2 - B = +0.012470
+    sensitivity       C1 - B = +0.050667
+    the removal set is 63% of the training data, so a same-sized control removes most of the relatives too: C2 - B is not the cost of losing relatives here, and more seeds would not make it so
+    the two controls disagree by 0.0382, against a total drop of +0.0630: they are not interchangeable, which is itself the symptom
+    the control arm's own spread is at least as large as this gap: not resolved by the runs in hand
+
+E7b_family_or_clan  (7203 of 10814 removed)
+  A  full                0.533751
+  C2 matched random   0.507641  (3 run(s), sd 0.003317)
+  C1 uniform random   0.523916  (1 run(s))
+  B  relatives removed 0.486227  (1 run(s))
+    total drop        A - B  = +0.047524
+    data-size effect  A - C2 = +0.026110
+    relative removal  C2 - B = +0.021414
+    sensitivity       C1 - B = +0.037689
+    the removal set is 67% of the training data, so a same-sized control removes most of the relatives too: C2 - B is not the cost of losing relatives here, and more seeds would not make it so
+
+E7_clan  (4215 of 10814 removed)
+  A  full                0.533751
+  C2 matched random   0.493192  (3 run(s), sd 0.0104)
+  C1 uniform random   0.525177  (1 run(s))
+  B  relatives removed 0.486824  (1 run(s))
+    total drop        A - B  = +0.046927
+    data-size effect  A - C2 = +0.040559
+    relative removal  C2 - B = +0.006368
+    sensitivity       C1 - B = +0.038353
+    the two controls disagree by 0.0320, against a total drop of +0.0469: they are not interchangeable, which is itself the symptom
+    the control arm's own spread is at least as large as this gap: not resolved by the runs in hand
+
+wrote results/tables/removal_estimands.tsv

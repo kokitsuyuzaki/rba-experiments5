@@ -1,3 +1,7 @@
 condition	n_removed	f_A_full	n_runs_A	f_B_removed	n_runs_B	sd_B	f_C2_matched	n_runs_C2	sd_C2	n_removal_seeds_C2	f_C1_uniform	n_runs_C1	sd_C1	total_drop_A_minus_B	data_size_effect_A_minus_C2	relative_removal_C2_minus_B	sensitivity_C1_minus_B	gap_exceeds_control_sd	removed_share_of_training	estimand_identified	controls_disagree
-E4_id70	1399	0.534918	1	0.523201	1		0.524852	3	0.003482	3	0.526438	1		0.011717	0.010066	0.001651	0.003237	False	0.1294	yes	
-E6_family	6776	0.534918	1	0.470792	1		0.466748	1		1	0.521459	1		0.064126	0.06817	-0.004044	0.050667		0.6266	no: B removes most of the training set	0.054711
+E3_id80	6	0.533751	3	0.539878	1		0.534517	1		1				-0.006127	-0.000766	-0.005361			0.0006	yes	
+E4_id70	1399	0.533751	3	0.517264	3	0.010165	0.520025	9	0.006011	3	0.528642	3	0.001975	0.016487	0.013726	0.002761	0.011378	False	0.1294	yes	0.008617
+E5_id60	4669	0.533751	3	0.487942	1		0.492717	3	0.007303	3				0.045809	0.041034	0.004775		False	0.4318	yes	
+E6_family	6776	0.533751	3	0.470792	1		0.483262	3	0.016255	3	0.521459	1		0.062959	0.050489	0.01247	0.050667	False	0.6266	no: B removes most of the training set	0.038197
+E7b_family_or_clan	7203	0.533751	3	0.486227	1		0.507641	3	0.003317	3	0.523916	1		0.047524	0.02611	0.021414	0.037689	True	0.6661	no: B removes most of the training set	
+E7_clan	4215	0.533751	3	0.486824	1		0.493192	3	0.0104	3	0.525177	1		0.046927	0.040559	0.006368	0.038353	False	0.3898	yes	0.031985

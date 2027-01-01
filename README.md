@@ -57,6 +57,16 @@ The results point both ways, and both are reported.
   near 60% on bpRNA TS0 and PDB-RNA. 2,398 of ArchiveII's 3,864 test RNAs sit
   above 90%, and 3,863 of them have a same-Rfam-family RNA in training — one
   RNA in the benchmark is evaluated without a same-family relative.
+- **Retraining separates the two explanations.** Removing the 239 duplicated
+  training RNAs from ArchiveII's fold 0 costs the one-hot model 0.027 F1
+  [0.015, 0.034]; removing 239 at random costs nothing measurable (−0.001,
+  interval spanning zero), so the drop is not a data-size effect. In the
+  MXfold2 series the answer goes the other way: across the four identified
+  conditions the relative-specific term is 0.003–0.006 against a data-size
+  term of 0.014–0.041, and a condition that removes six RNAs of 10,814 still
+  moves 0.006, which is the noise floor those estimates sit under. Removing
+  exact duplicates and removing relatives are different operations with
+  different answers.
 - **Identity is not the whole story, and this is the part a threshold misses.**
   On bpRNA-new the baseline is flat at 0.01–0.04 including the 4,523 RNAs at
   50–60% identity, where the same band on TS0 gives 0.374. bpRNA-new excludes
@@ -65,7 +75,7 @@ The results point both ways, and both are reported.
   share a clan.
 
 Four scripts check the work rather than produce it:
-`scripts/audit/check_manuscript_numbers.py` ties all 48 figures in the
+`scripts/audit/check_manuscript_numbers.py` ties all 96 figures in the
 manuscripts to the files they came from and holds the English and Japanese
 together; `scripts/audit/verify_overlap_counts.py` recounts the train-test
 overlap from the raw splits without importing the ladder that produced it;

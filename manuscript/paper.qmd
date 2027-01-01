@@ -1311,27 +1311,47 @@ training RNAs, matched on source database, length decile and GC bin but
 chosen without regard to relatedness, and a second control that removes them
 uniformly at random. The three levels then separate the two costs.
 
-For the one condition now complete --- every training RNA at 70% identity or
-more to TS0 removed, 1,399 of 10,814 --- the full training set scores 0.5349,
-the matched control 0.5249 over three removal seeds, and the removal arm
-0.5232. The total drop is 0.0117, of which 0.0101 is the cost of having less
-data and **0.0017 the cost of losing the relatives themselves**. The uniform
-control gives 0.0032 for the same quantity.
+All six conditions have now run. The full training set scores 0.5338 over
+three training seeds, and the six removal arms land as follows.
 
-We are not reading that 0.0017 as an effect. The matched control's own spread
-across removal seeds is 0.0035, larger than the gap it is supposed to resolve,
-so the runs in hand do not separate removing relatives from removing data at
-this threshold. What can be said is bounded differently and is still worth
-saying: at 70% identity the drop is dominated by the loss of data, and any
-relative-specific component is small enough that three control runs cannot see
-it.
+| condition | removed | share | total drop A−B | less data A−C2 | relatives C2−B | identified |
+|---|---|---|---|---|---|---|
+| E3, 80% identity | 6 | 0.1% | −0.0061 | −0.0008 | −0.0054 | yes |
+| E4, 70% identity | 1,399 | 12.9% | +0.0165 | +0.0137 | **+0.0028** | yes |
+| E5, 60% identity | 4,669 | 43.2% | +0.0458 | +0.0410 | **+0.0048** | yes |
+| E7, clan | 4,215 | 39.0% | +0.0469 | +0.0406 | **+0.0064** | yes |
+| E6, family | 6,776 | 62.7% | +0.0630 | +0.0505 | +0.0125 | no |
+| E7b, family or clan | 7,203 | 66.6% | +0.0475 | +0.0261 | +0.0214 | no |
+
+The primary condition, E4, is the one with the full seed budget: three
+training seeds on the full and removal arms, and nine control runs over three
+removal seeds. The full set scores 0.5338, the matched control 0.5200, the
+removal arm 0.5173. The total drop is 0.0165, of which 0.0137 is the cost of
+having less data and **0.0028 the cost of losing the relatives themselves**.
+The uniform control puts the same quantity at 0.0114.
+
+We are not reading that 0.0028 as an effect. The matched control's own spread
+is 0.0060, larger than the gap it is meant to resolve, and the two controls
+disagree by 0.0086 --- three times the effect they bracket. The same pattern
+holds across the identified conditions: the relative-specific term is 0.003 to
+0.006 while the data-size term runs from 0.014 to 0.041, so removing the
+relatives is, in this series, overwhelmingly a story about removing data.
+
+E3 fixes the scale that makes those small numbers readable. It removes six
+training RNAs of 10,814 --- effectively nothing --- and its arms still differ
+by 0.0061, in the wrong direction. That is the noise floor of a three-epoch
+MXfold2 run, and every relative-specific estimate in the identified conditions
+sits at or below it. The honest statement is not "the effect is 0.003" but
+"this design cannot see an effect this small", and E3 is how we know which of
+the two we are looking at.
 
 ![**What removing the relatives costs, and where that question stops being
 answerable.** (a) Each condition's relative-removal arm against its matched
-random control, with the full training set as the dashed line. At the family
-level the control lands *below* the arm it controls for, which is not a result
-about removal but the design failing: the control removes 67.7% of the same
-relatives. (b) The drop split into the cost of having less data and the cost
+random control, with the full training set as the dashed line. The gap
+between the two marks is what a reader would call the cost of losing the
+relatives; at the family level it is not that, because the control removes
+67.7% of the same relatives. (b) The drop split into the cost of having less
+data and the cost
 of losing the relatives, where that split exists. The family condition removes
 63% of the training set, so no same-sized control can isolate the second term,
 and its total drop is shown undivided rather than split into a difference
@@ -1339,7 +1359,7 @@ between two arms that barely
 differ.](../results/figures/figure5_removal.pdf){#fig-removal width=100%}
 
 Removing whole families does something larger and something instructive. There
-6,776 of 10,814 training RNAs go and the total drop is 0.064, five times the
+6,776 of 10,814 training RNAs go and the total drop is 0.063, four times the
 drop at 70% identity. But the contrast that would attribute it cannot be
 computed, and the reason is arithmetic rather than noise. When the removal set
 is 63% of the training data, a same-sized control removes about 63% of the
@@ -1351,7 +1371,7 @@ relatives, and no number of seeds would make it so.
 
 @fig-removal shows both. The runs show the symptom as well as the arithmetic predicts it: the two
 controls, which remove the same count and neither of which targets relatives,
-land 0.055 apart --- against a total drop of 0.064. Controls that are not
+land 0.038 apart --- against a total drop of 0.063. Controls that are not
 interchangeable are not controls. We therefore report the total drop at the
 family level and decline to decompose it, and we flag the condition in the
 output rather than printing a difference that invites the reading. The
@@ -1362,11 +1382,14 @@ given.
 
 Two further limits belong with these numbers. The budget is three epochs for
 every arm, which is well short of the schedule that produced the released
-checkpoint, so 0.5349 sits below the 0.5748 we measure from the authors'
+checkpoint, so 0.5338 sits below the 0.5748 we measure from the authors'
 weights; the series measures relative drops from its own baseline, not absolute
-agreement with the paper. And all arms so far use one training seed with the
-removal seed varied, so the spread quoted is over removal seeds, not over
-training noise.
+agreement with the paper. And the seed budget is uneven by design, following
+amendment A-15: E4, the one condition whose control can separate the two
+costs, has three training seeds on every arm and three removal seeds on its
+control, while the unidentified conditions have one training seed with the
+removal seed varied. Spreads quoted for those are over removal seeds, not
+over training noise.
 
 # Discussion
 

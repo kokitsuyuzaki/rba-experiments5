@@ -102,6 +102,28 @@ def checks() -> list[tuple[str, str, list[str]]]:
         out.append(("the control arm's spread it is compared against",
                     f"{float(r['sd_C2']):.4f}",
                     ["results/tables/removal_estimands.tsv"]))
+        out.append(("and the gap between the two controls",
+                    f"{float(r['controls_disagree']):.4f}",
+                    ["results/tables/removal_estimands.tsv"]))
+        out.append(("the uniform control's answer for the same quantity",
+                    f"{float(r['sensitivity_C1_minus_B']):.4f}",
+                    ["results/tables/removal_estimands.tsv"]))
+        out.append(("the full training set, three seeds",
+                    f"{float(r['f_A_full']):.4f}",
+                    ["results/tables/removal_estimands.tsv"]))
+    # The conditions whose contrast is not identified, and the one that
+    # measures the noise floor: quoted in the text, so pinned here.
+    rm = {r["condition"]: r for r in tsv("results/tables/removal_estimands.tsv")}
+    for cond, desc in (("E6_family", "the family-level total drop, reported undivided"),
+                       ("E3_id80", "the noise floor: six RNAs removed and the arms "
+                                   "still differ by this")):
+        if cond in rm and rm[cond]["total_drop_A_minus_B"]:
+            out.append((desc, f"{abs(float(rm[cond]['total_drop_A_minus_B'])):.4f}",
+                        ["results/tables/removal_estimands.tsv"]))
+    if "E6_family" in rm and rm["E6_family"]["controls_disagree"]:
+        out.append(("how far apart the two family-level controls land",
+                    f"{float(rm['E6_family']['controls_disagree']):.3f}",
+                    ["results/tables/removal_estimands.tsv"]))
 
     # --- unique pair contrasts -------------------------------------------
     for r in tsv("results/tables/unique_pairs_contrasts_bpRNAnew.tsv"):
