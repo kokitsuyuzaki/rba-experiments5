@@ -31,3 +31,11 @@
     bpRNAnew 2500/5401  313s  eta 363s
     bpRNAnew 3000/5401  384s  eta 307s
     bpRNAnew 3500/5401  451s  eta 245s
+    bpRNAnew 4000/5401  519s  eta 182s
+    bpRNAnew 4500/5401  585s  eta 117s
+    bpRNAnew 5000/5401  650s  eta 52s
+  B1f: n=5401 abstained=0 mean F1=0.036801
+  B_exact: n=0 abstained=5401 
+  wrote /home/ubuntu/rba-experiments5/results/predictions/bpfold/bpRNAnew.tsv.gz
+
+=== bpfold_Rfam12.3-14.10: 10791 queries x 12783 templates ===
