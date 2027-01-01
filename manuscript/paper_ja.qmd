@@ -357,6 +357,25 @@ Zablocki のものと**バイト単位で同一**であり --- fold も配列も
 これが追試と読まれないよう、本文では監査した論文数と
 異なるテスト集合数を常に別の列で数える (@tbl-registry)。
 
+| 論文 | 評価設定 | n | 元データ集合 | 同一テスト集合 |
+|---|---|---|---|---|
+| Zablocki 2025 | ArchiveII random 5-fold CV | 3,864 | ArchiveII | --- |
+| Zablocki 2025 | ArchiveII leave-one-family-out CV | 3,864 | ArchiveII | --- |
+| Zablocki 2025 | PDB-RNA held-out test | 62 | PDB | --- |
+| Zablocki 2025 | bpRNA TS0 | 1,305 | bpRNA | --- |
+| Zablocki 2025 | bpRNA-new | 5,401 | bpRNA-new | --- |
+| sincFold | ArchiveII sequence-wise CV | 3,864 | ArchiveII | ArchiveII_kfold |
+| sincFold | ArchiveII family-wise CV | 3,864 | ArchiveII | ArchiveII_famfold |
+| sincFold | RNAstralign 5-fold CV | 22,611 | RNAstralign | --- |
+| BPfold | bpRNA TS0 | 1,305 | bpRNA | --- |
+| BPfold | archiveII (3,966 build) | 3,966 | ArchiveII | --- |
+| BPfold | bpRNA-new | 5,401 | bpRNA-new | --- |
+| BPfold | Rfam 12.3-14.10 new families | 10,791 | Rfam | --- |
+| BPfold | PDB test (TS1+TS2+TS3) | 116 | PDB | --- |
+
+: 配列別予測を用いて監査した全評価設定。13 の設定が 10 の異なるテスト集合、
+5 つの元データ集合に由来する。最終列は、その設定が重複している相手を示す。 {#tbl-registry}
+
 これらの設定を通じて、ベースラインは 4 勝 4 敗であり、
 敗北のパターンのほうが勝利より多くを語る。
 ArchiveII のランダム分割では 0.925 に達し、公表最高値 0.885 を、

@@ -40,3 +40,5 @@
 
 === bpfold_Rfam12.3-14.10: 10791 queries x 12783 templates ===
     Rfam12.3-14.10 500/10791  86s  eta 1776s
+    Rfam12.3-14.10 1000/10791  164s  eta 1607s
+    Rfam12.3-14.10 1500/10791  243s  eta 1505s

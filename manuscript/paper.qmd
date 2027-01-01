@@ -374,6 +374,26 @@ columns the two papers jointly provide are nineteen methods on *one* test set.
 We count audited papers and distinct test sets in separate columns throughout
 (@tbl-registry) precisely so that this cannot read as replication.
 
+| paper | evaluation setting | n | source collection | same test set as |
+|---|---|---|---|---|
+| Zablocki 2025 | ArchiveII random 5-fold CV | 3,864 | ArchiveII | --- |
+| Zablocki 2025 | ArchiveII leave-one-family-out CV | 3,864 | ArchiveII | --- |
+| Zablocki 2025 | PDB-RNA held-out test | 62 | PDB | --- |
+| Zablocki 2025 | bpRNA TS0 | 1,305 | bpRNA | --- |
+| Zablocki 2025 | bpRNA-new | 5,401 | bpRNA-new | --- |
+| sincFold | ArchiveII sequence-wise CV | 3,864 | ArchiveII | ArchiveII_kfold |
+| sincFold | ArchiveII family-wise CV | 3,864 | ArchiveII | ArchiveII_famfold |
+| sincFold | RNAstralign 5-fold CV | 22,611 | RNAstralign | --- |
+| BPfold | bpRNA TS0 | 1,305 | bpRNA | --- |
+| BPfold | archiveII (3,966 build) | 3,966 | ArchiveII | --- |
+| BPfold | bpRNA-new | 5,401 | bpRNA-new | --- |
+| BPfold | Rfam 12.3-14.10 new families | 10,791 | Rfam | --- |
+| BPfold | PDB test (TS1+TS2+TS3) | 116 | PDB | --- |
+
+: Every evaluation setting audited with per-sequence predictions. Thirteen
+settings rest on ten distinct test sets drawn from five source collections;
+the last column names the setting an entry duplicates. {#tbl-registry}
+
 Across these settings the baseline wins four comparisons and loses four, and
 the pattern in the losses is more informative than the wins. On ArchiveII's
 random split it reaches 0.925 against the best published 0.885, and against
