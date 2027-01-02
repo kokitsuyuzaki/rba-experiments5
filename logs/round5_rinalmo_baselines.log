@@ -1,0 +1,48 @@
+5s: 1283 test x 2324 train
+  B1f mean 0.036793 (RiNALMo rule) / 0.019217 (strict), mean identity 0.4910, 16s
+16s: 67 test x 3419 train
+  B1f mean 0.019124 (RiNALMo rule) / 0.011064 (strict), mean identity 0.4713, 2s
+23s: 15 test x 3465 train
+  B1f mean 0.012215 (RiNALMo rule) / 0.003486 (strict), mean identity 0.4743, 1s
+grp1: 74 test x 3412 train
+  B1f mean 0.028077 (RiNALMo rule) / 0.015423 (strict), mean identity 0.4657, 3s
+srp: 918 test x 2653 train
+  B1f mean 0.044100 (RiNALMo rule) / 0.023760 (strict), mean identity 0.4827, 15s
+telomerase: 35 test x 3447 train
+  B1f mean 0.018362 (RiNALMo rule) / 0.010472 (strict), mean identity 0.4655, 2s
+tmRNA: 462 test x 3063 train
+  B1f mean 0.031246 (RiNALMo rule) / 0.020859 (strict), mean identity 0.4689, 12s
+tRNA: 557 test x 2978 train
+  B1f mean 0.090919 (RiNALMo rule) / 0.058229 (strict), mean identity 0.4819, 8s
+RNaseP: 454 test x 3070 train
+  B1f mean 0.020703 (RiNALMo rule) / 0.011941 (strict), mean identity 0.4736, 11s
+pooled over families:
+  B1       n=  3865 coverage=1.000 RiNALMo-rule mean 0.042544 strict 0.020077
+  B1f      n=  3865 coverage=1.000 RiNALMo-rule mean 0.043040 strict 0.024906
+  B_exact  n=     0 coverage=0.000 RiNALMo-rule mean nan strict nan
+wrote results/tables/rinalmo/baselines_famfold.tsv
+Traceback (most recent call last):
+  File "/data/conda/envs/rba5-py/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/data/conda/envs/rba5-py/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/data/conda/envs/rba5-py/lib/python3.11/multiprocessing/pool.py", line 109, in worker
+    initializer(*initargs)
+  File "/home/ubuntu/rba-experiments5/scripts/audit/rinalmo_baselines.py", line 50, in _init
+    {k: v["pairs"] for k, v in train.items()})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: build_templates() missing 1 required positional argument: 'pairs'
+Process ForkPoolWorker-24280:
+Traceback (most recent call last):
+  File "/data/conda/envs/rba5-py/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/data/conda/envs/rba5-py/lib/python3.11/multiprocessing/process.py", line 108, in run
+
+[trimmed by scripts/audit note, 2027-01-02]
+The run above produced every result at 00:05 and then entered a
+multiprocessing worker-respawn loop: the pool initializer raised the
+TypeError shown, Python restarted the worker, and it raised again.
+That traceback repeated 1817298 times and took the raw log to 1.30 GB,
+which is why only the head is kept here. The loop wrote no results
+and changed none; results/tables/rinalmo/baselines_famfold.tsv and
+results/predictions/rinalmo/ are from 00:05, before it began.

@@ -13,3 +13,18 @@
 === 2027-01-02T01:04:17+00:00 fetching rinalmo_giga_ss_archiveII-tRNA_ft.pt
 === 2027-01-02T01:40:09+00:00 rinalmo_giga_ss_archiveII-tRNA_ft.pt done (2604816198 bytes)
 === 2027-01-02T01:40:09+00:00 fetching rinalmo_giga_ss_archiveII-telomerase_ft.pt
+=== 2027-01-02T02:04:30+00:00 rinalmo_giga_ss_archiveII-telomerase_ft.pt done (2604818910 bytes)
+=== 2027-01-02T02:04:30+00:00 fetching rinalmo_giga_ss_archiveII-tmRNA_ft.pt
+=== 2027-01-02T02:31:09+00:00 rinalmo_giga_ss_archiveII-tmRNA_ft.pt done (2604816650 bytes)
+=== 2027-01-02T02:31:09+00:00 RiNALMo checkpoints finished
+total 25437716
+-rw-rw-r-- 1 ubuntu ubuntu 2604815746 Jan  1 23:59 rinalmo_giga_ss_archiveII-16s_ft.pt
+-rw-rw-r-- 1 ubuntu ubuntu 2604815746 Jan  2 00:19 rinalmo_giga_ss_archiveII-23s_ft.pt
+-rw-rw-r-- 1 ubuntu ubuntu 2604815294 Jan  1 23:44 rinalmo_giga_ss_archiveII-5s_ft.pt
+-rw-rw-r-- 1 ubuntu ubuntu 2604817102 Jan  2 00:33 rinalmo_giga_ss_archiveII-RNaseP_ft.pt
+-rw-rw-r-- 1 ubuntu ubuntu 2604816198 Jan  2 00:49 rinalmo_giga_ss_archiveII-grp1_ft.pt
+-rw-rw-r-- 1 ubuntu ubuntu 2604815746 Jan  2 01:04 rinalmo_giga_ss_archiveII-srp_ft.pt
+-rw-rw-r-- 1 ubuntu ubuntu 2604816198 Jan  2 01:40 rinalmo_giga_ss_archiveII-tRNA_ft.pt
+-rw-rw-r-- 1 ubuntu ubuntu 2604818910 Jan  2 02:04 rinalmo_giga_ss_archiveII-telomerase_ft.pt
+-rw-rw-r-- 1 ubuntu ubuntu 2604816650 Jan  2 02:31 rinalmo_giga_ss_archiveII-tmRNA_ft.pt
+-rw-rw-r-- 1 ubuntu ubuntu 2604809354 Dec 31 16:30 rinalmo_giga_ss_bprna_ft.pt

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Refuse to commit a file GitHub will reject, or one large enough to be a
+# runaway log rather than a result.  GitHub's hard limit is 100 MB; 16 MB is
+# well under it and above anything this project legitimately commits (the
+# largest tracked file is a 1.9 MB table).
+#
+# Override for a file that really belongs in git:  git commit --no-verify
+limit=16777216
+fail=0
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+    [ -f "$f" ] || continue
+    size=$(wc -c < "$f")
+    if [ "$size" -gt "$limit" ]; then
+        printf '%s is %s MB, over the %s MB limit\n' \
+            "$f" "$((size / 1048576))" "$((limit / 1048576))" >&2
+        fail=1
+    fi
+done
+if [ "$fail" -ne 0 ]; then
+    echo "" >&2
+    echo "Commit refused.  If the file is a log, trim it; if it is data, it" >&2
+    echo "belongs under \$RBA5_DATA_ROOT.  To override: git commit --no-verify" >&2
+    exit 1
+fi

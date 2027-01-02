@@ -12,3 +12,9 @@ data/
 manuscript/*.pdf
 manuscript/*_files/
 manuscript/.quarto/
+
+# A job whose worker pool respawns on a failing initializer writes the same
+# traceback until the disk fills: one such log reached 1.30 GB and was only
+# caught when GitHub refused the push.  Logs are kept in git because they are
+# the record of what ran, so rather than ignore them wholesale there is a
+# pre-commit hook (scripts/hooks/pre-commit) that refuses any file over 16 MB.

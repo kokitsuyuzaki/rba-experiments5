@@ -26,3 +26,24 @@
 2027-01-02T01:39:38 start    p3_fold0_F_tseed2 (attempt 1)
 2027-01-02T01:47:22 done     p3_fold0_F_tseed2 in 7.7 min
 2027-01-02T01:47:24 start    p3_fold0_F_tseed3 (attempt 1)
+2027-01-02T01:54:03 done     p3_fold0_F_tseed3 in 6.6 min
+2027-01-02T01:54:05 start    p3_fold0_G_tseed1 (attempt 1)
+2027-01-02T02:01:45 done     p3_fold0_G_tseed1 in 7.7 min
+2027-01-02T02:01:48 start    p3_fold0_G_tseed2 (attempt 1)
+2027-01-02T02:12:30 done     p3_fold0_G_tseed2 in 10.7 min
+2027-01-02T02:12:33 gpu      p3_fold0_G_tseed3: 12.8 GiB free, needs 16.0; waiting 180s (waited 0 min)
+2027-01-02T02:15:36 gpu      p3_fold0_G_tseed3: 12.8 GiB free, needs 16.0; waiting 180s (waited 3 min)
+2027-01-02T02:18:40 gpu      p3_fold0_G_tseed3: 12.8 GiB free, needs 16.0; waiting 180s (waited 6 min)
+2027-01-02T02:21:43 gpu      p3_fold0_G_tseed3: 12.8 GiB free, needs 16.0; waiting 180s (waited 9 min)
+2027-01-02T02:24:46 gpu      p3_fold0_G_tseed3: 12.8 GiB free, needs 16.0; waiting 180s (waited 12 min)
+2027-01-02T02:27:49 gpu      p3_fold0_G_tseed3: 12.8 GiB free, needs 16.0; waiting 180s (waited 15 min)
+2027-01-02T02:30:53 gpu      p3_fold0_G_tseed3: 12.8 GiB free, needs 16.0; waiting 180s (waited 18 min)
+2027-01-02T02:33:56 gpu      p3_fold0_G_tseed3: 12.8 GiB free, needs 16.0; waiting 180s (waited 21 min)
+2027-01-02T02:37:00 gpu      p3_fold0_G_tseed3: 13.3 GiB free, needs 16.0; waiting 180s (waited 24 min)
+2027-01-02T02:40:03 start    p3_fold0_G_tseed3 (attempt 1)
+2027-01-02T02:51:19 done     p3_fold0_G_tseed3 in 11.3 min
+2027-01-02T02:51:23 start    p3_fold0_D70_tseed1 (attempt 1)
+2027-01-02T02:58:45 done     p3_fold0_D70_tseed1 in 7.4 min
+2027-01-02T02:58:48 start    p3_fold0_F70_tseed1 (attempt 1)
+2027-01-02T03:04:39 done     p3_fold0_F70_tseed1 in 5.8 min
+2027-01-02T03:04:42 start    p3_fold0_G70_tseed1 (attempt 1)
