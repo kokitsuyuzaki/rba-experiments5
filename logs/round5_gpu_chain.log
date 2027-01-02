@@ -1,0 +1,10 @@
+=== 2027-01-02T00:32:38+00:00 P3: the ArchiveII retraining grid
+2027-01-02T00:32:38 queue p3_archiveii.tsv: 49 jobs, concurrency 1
+2027-01-02T00:32:38 skip     p3_fold0_D90_tseed1 (already done)
+2027-01-02T00:32:40 skip     p3_fold0_D90_tseed2 (already done)
+2027-01-02T00:32:42 skip     p3_fold0_D90_tseed3 (already done)
+2027-01-02T00:32:44 skip     p3_fold0_F90_tseed1 (already done)
+2027-01-02T00:32:48 gpu      p3_fold0_F90_tseed2: 15.8 GiB free, needs 16.0; waiting 180s (waited 0 min)
+2027-01-02T00:35:50 start    p3_fold0_F90_tseed2 (attempt 1)
+2027-01-02T00:35:53 done     p3_fold0_F90_tseed2 in 0.1 min
+2027-01-02T00:35:55 start    p3_fold0_F90_tseed3 (attempt 1)
