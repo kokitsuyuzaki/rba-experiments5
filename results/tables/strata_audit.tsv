@@ -306,20 +306,33 @@ bpRNA_new	G	no same-Rfam-clan training RNA	RNABERT	331	11	0.353682475	0.37209302
 bpRNA_new	G	no same-Rfam-clan training RNA	RNAErnie	331	11	0.436631133	0.444444444	-0.371887	-0.395729	-0.290603	True	8.0	319.0	4.0
 bpRNA_new	G	no same-Rfam-clan training RNA	RiNALMo	331	11	0.513715942	0.52173913	-0.448971	-0.509553	-0.364957	True	6.0	323.0	2.0
 bpRNA_new	G	no same-Rfam-clan training RNA	one-hot	331	11	0.416245377	0.421052632	-0.351501	-0.394936	-0.290148	True	14.0	314.0	3.0
-RNAstralign_kfold	A	all test RNAs	B1	22611	2	0.979442918	1.0	0.002669	0.002623	0.032383	True	3128.0	834.0	18649.0
-RNAstralign_kfold	A	all test RNAs	B1f	22611	2	0.982112418	1.0							
-RNAstralign_kfold	A	all test RNAs	B_exact	6951	1	0.999097282	1.0	-0.001248	-0.001248	-0.001248	True	0.0	219.0	6732.0
-RNAstralign_kfold	B	no identical training sequence	B1	15660	2	0.970718941	1.0	0.004409	0.004346	0.032383	True	3128.0	615.0	11917.0
-RNAstralign_kfold	B	no identical training sequence	B1f	15660	2	0.975127481	1.0							
-RNAstralign_kfold	C	max identity < 0.90	B1	3489	2	0.909598628	0.972972973	0.015402	0.015221	0.035025	True	1646.0	137.0	1706.0
-RNAstralign_kfold	C	max identity < 0.90	B1f	3489	2	0.925001067	0.977777778							
-RNAstralign_kfold	D	max identity < 0.80	B1	1035	2	0.794528213	0.86407767	0.030558	0.030267	0.05349	True	743.0	52.0	240.0
-RNAstralign_kfold	D	max identity < 0.80	B1f	1035	2	0.825086508	0.894736842							
-RNAstralign_kfold	E	max identity < 0.70	B1	348	2	0.613770795	0.613038278	0.046425	0.046123	0.056654	True	297.0	12.0	39.0
-RNAstralign_kfold	E	max identity < 0.70	B1f	348	2	0.660196193	0.677248677							
-RNAstralign_kfold	F	no same-Rfam-family training RNA	B1	22576	1	0.97975807	1.0	0.002623	0.002623	0.002623	True	3095.0	834.0	18647.0
-RNAstralign_kfold	F	no same-Rfam-family training RNA	B1f	22576	1	0.982381504	1.0							
-RNAstralign_kfold	F	no same-Rfam-family training RNA	B_exact	6951	1	0.999097282	1.0	-0.001248	-0.001248	-0.001248	True	0.0	219.0	6732.0
-RNAstralign_kfold	G	no same-Rfam-clan training RNA	B1	22576	1	0.97975807	1.0	0.002623	0.002623	0.002623	True	3095.0	834.0	18647.0
-RNAstralign_kfold	G	no same-Rfam-clan training RNA	B1f	22576	1	0.982381504	1.0							
-RNAstralign_kfold	G	no same-Rfam-clan training RNA	B_exact	6951	1	0.999097282	1.0	-0.001248	-0.001248	-0.001248	True	0.0	219.0	6732.0
+sincfold_ArchiveII_seqwise	A	all test RNAs	B1	3864	23	0.909984647	0.985915493	0.012114	0.008312	0.019842	True	1483.0	0.0	2381.0
+sincfold_ArchiveII_seqwise	A	all test RNAs	B1f	3864	23	0.922099142	1.0							
+sincfold_ArchiveII_seqwise	A	all test RNAs	B_exact	651	14	0.990623205	1.0	0.0	0.0	0.0	False	0.0	0.0	651.0
+sincfold_ArchiveII_seqwise	B	no identical training sequence	B1	3213	23	0.893646116	0.976744186	0.014569	0.010023	0.023247	True	1483.0	0.0	1730.0
+sincfold_ArchiveII_seqwise	B	no identical training sequence	B1f	3213	23	0.908215181	0.985221675							
+sincfold_ArchiveII_seqwise	C	max identity < 0.90	B1	1521	23	0.800617887	0.889867841	0.027037	0.019872	0.036668	True	1084.0	0.0	437.0
+sincfold_ArchiveII_seqwise	C	max identity < 0.90	B1f	1521	23	0.827654648	0.91943128							
+sincfold_ArchiveII_seqwise	D	max identity < 0.80	B1	966	23	0.725503216	0.788305591	0.03559	0.026698	0.045702	True	781.0	0.0	185.0
+sincfold_ArchiveII_seqwise	D	max identity < 0.80	B1f	966	23	0.761093557	0.827457893							
+sincfold_ArchiveII_seqwise	E	max identity < 0.70	B1	499	23	0.586061988	0.613065327	0.046018	0.038729	0.054507	True	439.0	0.0	60.0
+sincfold_ArchiveII_seqwise	E	max identity < 0.70	B1f	499	23	0.632079985	0.674846626							
+sincfold_ArchiveII_seqwise	F	no same-Rfam-family training RNA	B1	2	2	0.23454806	0.23454806	0.060995	0.054196	0.067793	True	2.0	0.0	0.0
+sincfold_ArchiveII_seqwise	F	no same-Rfam-family training RNA	B1f	2	2	0.295542636	0.295542636							
+RNAstralign_kfold	A	all test RNAs	B1	22611	2	0.978780655	1.0	0.002802	0.002755	0.033195	True	3239.0	834.0	18538.0
+RNAstralign_kfold	A	all test RNAs	B1f	22611	2	0.981582299	1.0							
+RNAstralign_kfold	A	all test RNAs	B_exact	6654	1	0.999186345	1.0	-0.001276	-0.001276	-0.001276	True	0.0	213.0	6441.0
+RNAstralign_kfold	B	no identical training sequence	B1	15957	2	0.970271571	1.0	0.004502	0.004439	0.033195	True	3239.0	621.0	12097.0
+RNAstralign_kfold	B	no identical training sequence	B1f	15957	2	0.974773405	1.0							
+RNAstralign_kfold	C	max identity < 0.90	B1	3704	2	0.910944084	0.974358974	0.01515	0.014969	0.035914	True	1737.0	143.0	1824.0
+RNAstralign_kfold	C	max identity < 0.90	B1f	3704	2	0.926094484	0.977777778							
+RNAstralign_kfold	D	max identity < 0.80	B1	1107	2	0.799538724	0.870967742	0.029852	0.029553	0.055035	True	781.0	54.0	272.0
+RNAstralign_kfold	D	max identity < 0.80	B1f	1107	2	0.829390928	0.901960784							
+RNAstralign_kfold	E	max identity < 0.70	B1	370	2	0.618310112	0.616902834	0.046372	0.046038	0.05841	True	318.0	12.0	40.0
+RNAstralign_kfold	E	max identity < 0.70	B1f	370	2	0.664682228	0.677704798							
+RNAstralign_kfold	F	no same-Rfam-family training RNA	B1	22576	1	0.979101284	1.0	0.002755	0.002755	0.002755	True	3206.0	834.0	18536.0
+RNAstralign_kfold	F	no same-Rfam-family training RNA	B1f	22576	1	0.981855808	1.0							
+RNAstralign_kfold	F	no same-Rfam-family training RNA	B_exact	6654	1	0.999186345	1.0	-0.001276	-0.001276	-0.001276	True	0.0	213.0	6441.0
+RNAstralign_kfold	G	no same-Rfam-clan training RNA	B1	22576	1	0.979101284	1.0	0.002755	0.002755	0.002755	True	3206.0	834.0	18536.0
+RNAstralign_kfold	G	no same-Rfam-clan training RNA	B1f	22576	1	0.981855808	1.0							
+RNAstralign_kfold	G	no same-Rfam-clan training RNA	B_exact	6654	1	0.999186345	1.0	-0.001276	-0.001276	-0.001276	True	0.0	213.0	6441.0

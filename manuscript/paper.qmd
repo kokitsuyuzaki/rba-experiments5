@@ -398,10 +398,12 @@ collections; the last column names the setting an entry duplicates.
 
 Across these settings the baseline wins four comparisons and loses four, and
 the pattern in the losses is more informative than the wins. On ArchiveII's
-random split it reaches 0.925 against the best published 0.885, and against
-sincFold's own 0.911. On bpRNA TS0 it reaches 0.747 against 0.628. But on
-PDB-RNA it scores 0.350 against RiNALMo's 0.394, and the family-wise settings
-are a rout in the other direction: 0.025 against ERNIE-RNA's 0.722.
+random split it reaches 0.922 against sincFold's own 0.911 --- a margin of
+0.011 whose family-clustered interval, [-0.001, +0.035], now includes zero,
+so we record it as a numeric lead and not a supported one. On bpRNA TS0 it
+reaches 0.747 against 0.628. But on PDB-RNA it scores 0.350 against
+RiNALMo's 0.394, and the family-wise settings are a rout in the other
+direction: 0.025 against ERNIE-RNA's 0.722.
 
 ## What a benchmark shares with its own training set {#sec-overlap}
 
@@ -415,6 +417,12 @@ byte-identical sequence in their own fold's training set**, and 664 of them,
 family-out split of the same 3,864 RNAs the counts are 0 and 0. We reproduced
 these four numbers through two independently written code paths before looking
 at any performance figure, and neither was adjusted to reach them.
+
+The counts above are for a model trained on everything that is not the test
+partition, which is the rna-llm-folding protocol. sincFold trains on the
+train partition alone, and under its rule the same split gives 651 and 623
+(@sec-corrections). Both are properties of the same benchmark; which one
+applies depends on who is being audited.
 
 The 28 that differ between the two counts are a finding in their own right:
 the same sequence carries two different annotated structures in the same
@@ -451,19 +459,28 @@ is unreliable.
 
 The largest share of all is on the benchmark where everything scores near
 the ceiling. RNAStrAlign's published 5-fold cross-validation holds 22,611
-RNAs, and **6,951 of them --- 30.7% --- have a byte-identical sequence in
-their own fold's training set**, 6,931 with the identical reference
-structure; 19,122, or 84.6%, sit at or above 90% identity to training. The
-lookup baseline answers for that 30.7% and scores **0.999** there, with 6,914
-of its 6,951 answers exactly right.
+RNAs, and **6,654 of them --- 29.4% --- have a byte-identical sequence in
+their own fold's training set**, 6,634 with the identical reference
+structure; 18,907, or 83.6%, sit at or above 90% identity to training. The
+lookup baseline answers for that 29.4% and scores **0.999** there, with 6,620
+of its 6,654 answers exactly right.
+
+These counts are smaller than the ones we reported previously, and the
+reason is a correction to our own work rather than to anyone else's. We had
+taken the template pool to be everything that is not the test partition,
+which is right for a paper that trains that way and wrong for sincFold,
+which fits on the train partition alone and uses the validation partition
+only to choose a checkpoint. Restoring that distinction removes 297 exact
+matches here and 41 on ArchiveII, and moves the baseline by -0.0005 and
+-0.0026 respectively (amendment A-21; @sec-corrections).
 
 That is the context for the setting's headline. sincFold reports 0.986 on
 RNAStrAlign and the retrieval baseline reaches 0.982, a difference of 0.004
 with an interval spanning zero. We do not read this as the baseline matching
 a deep model; we read it as a benchmark on which neither result separates
-from copying, because a third of it is already in the training set and
+from copying, because nearly a third of it is already in the training set and
 five-sixths of it is a near-duplicate. The baseline is still at 0.975 after
-the exact matches are removed and 0.925 below 90% identity, so the redundancy
+the exact matches are removed and 0.926 below 90% identity, so the redundancy
 goes well past the part that a duplicate check would catch.
 
 The benchmarks are not independent of each other either, which matters for
@@ -1602,6 +1619,37 @@ from scratch, so neither is Tier A. An earlier version of this manuscript
 called MXfold2 Tier A and UFold Tier C, conflating what the authors released
 with what we ran. The retraining in @sec-removal is Tier A work, but it is our
 own ablation rather than a reproduction of a published number.
+
+## Corrections to our own work {#sec-corrections}
+
+Three errors in our earlier analysis were found and fixed, and one of them
+moved a conclusion of ours in the direction that costs us a result.
+
+We had taken two papers' shared ArchiveII split file to license a shared
+baseline. The file is shared; the training rule is not. sincFold fits on the
+train partition and uses the validation partition only to select a
+checkpoint, so 391 of 3,864 test RNAs had been offered a template the model
+never trained on, and 2,241 of 22,611 on RNAStrAlign. Correcting it lowers
+the baseline by 0.0026 and 0.0005 and removes 41 and 297 exact matches.
+Its consequence is the downgrade in @sec-llmbench: with the corrected
+baseline, the margin over sincFold on ArchiveII's sequence-wise split is
++0.011 with a family-clustered interval of [-0.001, +0.035]. It no longer
+excludes zero. Under the median --- not this paper's rule, but worth
+recording --- both sit at 1.000 and the benchmark is saturated.
+
+We had defined removal of close relatives as a property of the test RNA's
+chosen neighbour rather than of the training RNA, which left behind every
+relative that lost a tie-break. Under the correct definition, removing
+everything within 0.80 identity of any test RNA takes 1,726 of 3,091
+training RNAs on fold 0 rather than 477 --- 56% of the fold, past the point
+where a same-size control can separate the loss of relatives from the loss
+of data. The affected arm's results are withdrawn rather than reinterpreted,
+and the threshold at which the contrast is still identified is 0.90, at 39%.
+
+We had aggregated every paper by the mean. Four of the audited papers rank
+by the mean and one, Zablocki et al., ranks by the median. Each paper's own
+statistic is now the primary analysis and the uniform mean is reported
+beside it.
 
 ## Independent checking {#sec-checking}
 
