@@ -1,3 +1,98 @@
 2027-01-01T23:43:33 queue p3_archiveii.tsv: 49 jobs, concurrency 2
 2027-01-01T23:43:33 start    p3_fold0_D90_tseed1 (attempt 1)
 2027-01-01T23:43:35 start    p3_fold0_D90_tseed2 (attempt 1)
+2027-01-01T23:57:34 done     p3_fold0_D90_tseed1 in 14.0 min
+2027-01-01T23:57:34 start    p3_fold0_D90_tseed3 (attempt 1)
+2027-01-01T23:57:39 done     p3_fold0_D90_tseed2 in 14.1 min
+2027-01-01T23:57:39 start    p3_fold0_F90_tseed1 (attempt 1)
+2027-01-01T23:57:47 done     p3_fold0_F90_tseed1 in 0.1 min
+2027-01-01T23:57:47 start    p3_fold0_F90_tseed2 (attempt 1)
+2027-01-01T23:57:54 done     p3_fold0_F90_tseed2 in 0.1 min
+2027-01-01T23:57:54 start    p3_fold0_F90_tseed3 (attempt 1)
+2027-01-01T23:58:02 done     p3_fold0_F90_tseed3 in 0.1 min
+2027-01-01T23:58:02 start    p3_fold0_G90_tseed1 (attempt 1)
+2027-01-01T23:58:09 done     p3_fold0_G90_tseed1 in 0.1 min
+2027-01-01T23:58:09 start    p3_fold0_G90_tseed2 (attempt 1)
+2027-01-01T23:58:17 done     p3_fold0_G90_tseed2 in 0.1 min
+2027-01-01T23:58:17 start    p3_fold0_G90_tseed3 (attempt 1)
+2027-01-01T23:58:24 done     p3_fold0_G90_tseed3 in 0.1 min
+2027-01-01T23:58:24 start    p3_fold0_D_tseed1 (attempt 1)
+2027-01-01T23:58:32 done     p3_fold0_D_tseed1 in 0.1 min
+2027-01-01T23:58:32 start    p3_fold0_D_tseed2 (attempt 1)
+2027-01-01T23:58:39 done     p3_fold0_D_tseed2 in 0.1 min
+2027-01-01T23:58:39 start    p3_fold0_D_tseed3 (attempt 1)
+2027-01-01T23:58:47 done     p3_fold0_D_tseed3 in 0.1 min
+2027-01-01T23:58:47 start    p3_fold0_F_tseed1 (attempt 1)
+2027-01-01T23:58:54 done     p3_fold0_F_tseed1 in 0.1 min
+2027-01-01T23:58:54 start    p3_fold0_F_tseed2 (attempt 1)
+2027-01-01T23:59:01 done     p3_fold0_F_tseed2 in 0.1 min
+2027-01-01T23:59:01 start    p3_fold0_F_tseed3 (attempt 1)
+2027-01-01T23:59:09 done     p3_fold0_F_tseed3 in 0.1 min
+2027-01-01T23:59:09 start    p3_fold0_G_tseed1 (attempt 1)
+2027-01-01T23:59:16 done     p3_fold0_G_tseed1 in 0.1 min
+2027-01-01T23:59:16 start    p3_fold0_G_tseed2 (attempt 1)
+2027-01-01T23:59:23 done     p3_fold0_G_tseed2 in 0.1 min
+2027-01-01T23:59:23 start    p3_fold0_G_tseed3 (attempt 1)
+2027-01-01T23:59:31 done     p3_fold0_G_tseed3 in 0.1 min
+2027-01-01T23:59:31 start    p3_fold0_D70_tseed1 (attempt 1)
+2027-01-01T23:59:38 done     p3_fold0_D70_tseed1 in 0.1 min
+2027-01-01T23:59:38 start    p3_fold0_F70_tseed1 (attempt 1)
+2027-01-01T23:59:45 done     p3_fold0_F70_tseed1 in 0.1 min
+2027-01-01T23:59:45 start    p3_fold0_G70_tseed1 (attempt 1)
+2027-01-01T23:59:53 done     p3_fold0_G70_tseed1 in 0.1 min
+2027-01-01T23:59:53 start    p3_fold1_A_tseed1 (attempt 1)
+2027-01-02T00:00:00 done     p3_fold1_A_tseed1 in 0.1 min
+2027-01-02T00:00:00 start    p3_fold1_B_tseed1 (attempt 1)
+2027-01-02T00:00:08 done     p3_fold1_B_tseed1 in 0.1 min
+2027-01-02T00:00:08 start    p3_fold1_C_tseed1 (attempt 1)
+2027-01-02T00:00:16 done     p3_fold1_C_tseed1 in 0.1 min
+2027-01-02T00:00:16 start    p3_fold1_E_tseed1 (attempt 1)
+2027-01-02T00:00:23 done     p3_fold1_E_tseed1 in 0.1 min
+2027-01-02T00:00:23 start    p3_fold1_D90_tseed1 (attempt 1)
+2027-01-02T00:00:31 done     p3_fold1_D90_tseed1 in 0.1 min
+2027-01-02T00:00:31 start    p3_fold1_F90_tseed1 (attempt 1)
+2027-01-02T00:00:39 done     p3_fold1_F90_tseed1 in 0.1 min
+2027-01-02T00:00:39 start    p3_fold1_G90_tseed1 (attempt 1)
+2027-01-02T00:00:47 done     p3_fold1_G90_tseed1 in 0.1 min
+2027-01-02T00:00:47 start    p3_fold2_A_tseed1 (attempt 1)
+2027-01-02T00:00:55 done     p3_fold2_A_tseed1 in 0.1 min
+2027-01-02T00:00:55 start    p3_fold2_B_tseed1 (attempt 1)
+2027-01-02T00:01:04 done     p3_fold2_B_tseed1 in 0.1 min
+2027-01-02T00:01:04 start    p3_fold2_C_tseed1 (attempt 1)
+2027-01-02T00:01:12 done     p3_fold2_C_tseed1 in 0.1 min
+2027-01-02T00:01:12 start    p3_fold2_E_tseed1 (attempt 1)
+2027-01-02T00:01:20 done     p3_fold2_E_tseed1 in 0.1 min
+2027-01-02T00:01:20 start    p3_fold2_D90_tseed1 (attempt 1)
+2027-01-02T00:01:28 done     p3_fold2_D90_tseed1 in 0.1 min
+2027-01-02T00:01:28 start    p3_fold2_F90_tseed1 (attempt 1)
+2027-01-02T00:01:36 done     p3_fold2_F90_tseed1 in 0.1 min
+2027-01-02T00:01:36 start    p3_fold2_G90_tseed1 (attempt 1)
+2027-01-02T00:01:44 done     p3_fold2_G90_tseed1 in 0.1 min
+2027-01-02T00:01:44 start    p3_fold3_A_tseed1 (attempt 1)
+2027-01-02T00:01:52 done     p3_fold3_A_tseed1 in 0.1 min
+2027-01-02T00:01:52 start    p3_fold3_B_tseed1 (attempt 1)
+2027-01-02T00:02:01 done     p3_fold3_B_tseed1 in 0.1 min
+2027-01-02T00:02:01 start    p3_fold3_C_tseed1 (attempt 1)
+2027-01-02T00:02:09 done     p3_fold3_C_tseed1 in 0.1 min
+2027-01-02T00:02:09 start    p3_fold3_E_tseed1 (attempt 1)
+2027-01-02T00:02:17 done     p3_fold3_E_tseed1 in 0.1 min
+2027-01-02T00:02:17 start    p3_fold3_D90_tseed1 (attempt 1)
+2027-01-02T00:02:25 done     p3_fold3_D90_tseed1 in 0.1 min
+2027-01-02T00:02:25 start    p3_fold3_F90_tseed1 (attempt 1)
+2027-01-02T00:02:33 done     p3_fold3_F90_tseed1 in 0.1 min
+2027-01-02T00:02:33 start    p3_fold3_G90_tseed1 (attempt 1)
+2027-01-02T00:02:43 done     p3_fold3_G90_tseed1 in 0.2 min
+2027-01-02T00:02:43 start    p3_fold4_A_tseed1 (attempt 1)
+2027-01-02T00:02:54 done     p3_fold4_A_tseed1 in 0.2 min
+2027-01-02T00:02:54 start    p3_fold4_B_tseed1 (attempt 1)
+2027-01-02T00:03:03 done     p3_fold4_B_tseed1 in 0.2 min
+2027-01-02T00:03:03 start    p3_fold4_C_tseed1 (attempt 1)
+2027-01-02T00:03:15 done     p3_fold4_C_tseed1 in 0.2 min
+2027-01-02T00:03:15 start    p3_fold4_E_tseed1 (attempt 1)
+2027-01-02T00:03:26 done     p3_fold4_E_tseed1 in 0.2 min
+2027-01-02T00:03:26 start    p3_fold4_D90_tseed1 (attempt 1)
+2027-01-02T00:03:37 done     p3_fold4_D90_tseed1 in 0.2 min
+2027-01-02T00:03:37 start    p3_fold4_F90_tseed1 (attempt 1)
+2027-01-02T00:03:47 done     p3_fold4_F90_tseed1 in 0.2 min
+2027-01-02T00:03:47 start    p3_fold4_G90_tseed1 (attempt 1)
+2027-01-02T00:03:56 done     p3_fold4_G90_tseed1 in 0.2 min

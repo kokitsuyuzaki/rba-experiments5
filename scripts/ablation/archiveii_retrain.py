@@ -189,13 +189,18 @@ def write_partition(path: Path, ref: pd.DataFrame, ids) -> None:
 
 
 def run_arm(fold: int, arm: str, drop: list[str], tseed: int, rseed: int,
-            epochs: int, dry: bool) -> dict:
+            epochs: int, dry: bool, emb: str = "one-hot_ArchiveII") -> dict:
     ref = rnallm.load_sequences("ArchiveII")
     test_ids, train_ids = rnallm.split_ids("ArchiveII_kfold", fold)
     keep = [i for i in train_ids if i not in set(drop)]
     share = len(drop) / len(train_ids)
 
-    tag = f"fold{fold}_{arm}_rseed{rseed}_tseed{tseed}"
+    # The embedding is part of the run's identity: the same arm trained on
+    # RNA-FM features is a different run from the same arm on one-hot, and
+    # must not reuse its marker.  one-hot keeps the unsuffixed name so the
+    # round 4 runs stay valid.
+    suffix = "" if emb == "one-hot_ArchiveII" else "_" + emb.replace("_ArchiveII", "")
+    tag = f"fold{fold}_{arm}_rseed{rseed}_tseed{tseed}{suffix}"
     wd = WORK / tag
     wd.mkdir(parents=True, exist_ok=True)
     write_partition(wd / "train.csv", ref, keep)
@@ -207,6 +212,7 @@ def run_arm(fold: int, arm: str, drop: list[str], tseed: int, rseed: int,
         "removed_share": round(share, 6), "n_train_used": len(keep),
         "n_test": len(test_ids), "epochs": epochs,
         "identified": share < 0.50,
+        "embedding": emb,
         "identity_threshold": THRESHOLDS.get(arm, ""),
     }
     (wd / "run.json").write_text(json.dumps(meta, indent=2))
@@ -230,7 +236,7 @@ def run_arm(fold: int, arm: str, drop: list[str], tseed: int, rseed: int,
         )
         for script, extra in (("train_model.py", ["--max_epochs", str(epochs)]),
                               ("test_model.py", [])):
-            cmd = [TRAIN_PYTHON, f"src/{script}", "--emb", "one-hot_ArchiveII",
+            cmd = [TRAIN_PYTHON, f"src/{script}", "--emb", emb,
                    f"--{'train' if 'train' in script else 'test'}_partition_path",
                    str(wd / ("train.csv" if "train" in script else "test.csv")),
                    "--out_path", str(wd)] + extra
@@ -264,6 +270,11 @@ def main() -> int:
     ap.add_argument("--train-seeds", type=int, nargs="*", default=[1])
     ap.add_argument("--removal-seed", type=int, default=1)
     ap.add_argument("--epochs", type=int, default=15)
+    ap.add_argument("--emb", default="one-hot_ArchiveII",
+                    help="embedding name as rna-llm-folding knows it, e.g. "
+                         "rnafm_ArchiveII.  The foundation-model weights are "
+                         "frozen: these are precomputed features, and only "
+                         "the downstream model is retrained (§6).")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -281,7 +292,8 @@ def main() -> int:
             for tseed in args.train_seeds:
                 print(f"\n-- fold {fold} arm {arm} train seed {tseed}", flush=True)
                 rows.append(run_arm(fold, arm, drops[arm], tseed,
-                                    args.removal_seed, args.epochs, args.dry_run))
+                                    args.removal_seed, args.epochs, args.dry_run,
+                                    emb=args.emb))
                 if rows[-1].get("mean_f1") != "":
                     print(f"   mean F1 = {rows[-1].get('mean_f1')}")
 

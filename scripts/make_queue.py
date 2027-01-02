@@ -52,6 +52,40 @@ for _fold in (1, 2, 3, 4):
                       ("A", "B", "C", "E", "D90", "F90", "G90")}
 
 
+#: §6.  The foundation-model weights are frozen throughout: these are the
+#: embeddings Zablocki et al. published, and only the downstream model is
+#: retrained, on the same architecture and the same budget as the one-hot
+#: runs.  Exposure of the pretraining corpus to these RNAs is not removed by
+#: any of this and is not claimed to be.
+#:
+#: one-hot is not repeated here --- the P3 queue is the one-hot arm of this
+#: same experiment, trained from the same partitions with the same seeds, so
+#: its runs are the comparison rather than a duplicate of it.
+P4_EMBEDDINGS = ["rnafm", "ERNIE-RNA", "RiNALMo"]
+P4_ARMS = ["A", "B", "C", "D90", "F90"]
+
+
+def p4_jobs() -> list[dict]:
+    """One fold, five arms, one seed, per foundation model.
+
+    Fold 0 first and alone: 15 runs is already a day's GPU at the measured
+    rate, and the question asked in §6 --- whether the drop under duplicate
+    removal is peculiar to one-hot --- is answerable on one fold.  The other
+    folds are queued after these land, not before.
+    """
+    jobs = []
+    for emb in P4_EMBEDDINGS:
+        for arm in P4_ARMS:
+            jid = f"p4_{emb}_fold0_{arm}_tseed1"
+            cmd = (f"{ENV} {PY} scripts/ablation/archiveii_retrain.py "
+                   f"--folds 0 --arms {arm} --train-seeds 1 "
+                   f"--emb {emb}_ArchiveII")
+            jobs.append({"job_id": jid, "command": cmd, "fold": 0, "arm": arm,
+                         "train_seed": 1,
+                         "kind": f"archiveii_{emb}_retrain"})
+    return jobs
+
+
 def p3_jobs() -> list[dict]:
     jobs = []
     for fold in sorted(P3_PLAN):
@@ -68,10 +102,10 @@ def p3_jobs() -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--target", default="p3", choices=["p3"])
+    ap.add_argument("--target", default="p3", choices=["p3", "p4"])
     args = ap.parse_args()
 
-    jobs = {"p3": p3_jobs}[args.target]()
+    jobs = {"p3": p3_jobs, "p4": p4_jobs}[args.target]()
     QUEUE.mkdir(parents=True, exist_ok=True)
     path = QUEUE / f"{args.target}_archiveii.tsv"
     with path.open("w", newline="") as fh:

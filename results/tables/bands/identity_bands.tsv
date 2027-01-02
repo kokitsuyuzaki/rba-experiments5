@@ -1,0 +1,115 @@
+setting	band	band_desc	method	n	n_family	mean_f1	median_f1
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	B1	613	6	1.0	1.0
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	B1f	613	6	1.0	1.0
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	IPknot	613	6	0.622852071	0.674033149
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	LinearFold-C	613	6	0.630324102	0.715083799
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	LinearFold-V	613	6	0.630324102	0.715083799
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	LinearPartition-C	613	6	0.620607911	0.694444444
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	LinearPartition-V	613	6	0.60740589	0.657142857
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	MXfold2	604	6	0.776661446	0.872727273
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	ProbKnot	613	6	0.589490403	0.628571429
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	REDfold	613	6	0.913681315	1.0
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	RNAfold	613	6	0.58619463	0.603015075
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	RNAstructure	613	6	0.569909748	0.578431373
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	UFold	613	6	0.932564666	0.970588235
+sincfold_ArchiveII_seqwise	exact_same_structure	identical training sequence, same pairs	sincFold	613	6	0.997528827	1.0
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	B1	38	3	0.839360694	0.905802498
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	B1f	38	3	0.839360694	0.905802498
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	IPknot	38	3	0.523522931	0.559981168
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	LinearFold-C	38	3	0.530726134	0.639339827
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	LinearFold-V	38	3	0.530726134	0.639339827
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	LinearPartition-C	38	3	0.528689782	0.586748634
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	LinearPartition-V	38	3	0.566331065	0.601788042
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	MXfold2	38	3	0.692196891	0.7
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	ProbKnot	38	3	0.520092201	0.578350515
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	REDfold	38	3	0.849045318	0.926893939
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	RNAfold	38	3	0.567477223	0.608571429
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	RNAstructure	38	3	0.523441257	0.578350515
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	UFold	38	3	0.81967614	0.86038961
+sincfold_ArchiveII_seqwise	exact_diff_structure	identical training sequence, different pairs	sincFold	38	3	0.849915531	0.912404092
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	B1	1692	8	0.977272556	1.0
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	B1f	1692	8	0.980633959	1.0
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	IPknot	1692	8	0.627777333	0.666666667
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	LinearFold-C	1692	8	0.641569009	0.71600712
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	LinearFold-V	1692	8	0.641569009	0.71600712
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	LinearPartition-C	1692	8	0.640470778	0.707179487
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	LinearPartition-V	1692	8	0.592540172	0.619382964
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	MXfold2	1667	8	0.795903385	0.9
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	ProbKnot	1692	8	0.578107141	0.59047619
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	REDfold	1692	8	0.878166312	1.0
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	RNAfold	1692	8	0.586114581	0.608102092
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	RNAstructure	1692	8	0.568833495	0.568474486
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	UFold	1692	8	0.907981278	0.957746479
+sincfold_ArchiveII_seqwise	id_90_100	closest training relative 0.90 to <1.00	sincFold	1692	8	0.979698404	1.0
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	B1	555	9	0.931358017	0.961538462
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	B1f	555	9	0.943506926	0.974358974
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	IPknot	555	9	0.634269199	0.666666667
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	LinearFold-C	555	9	0.63735982	0.670658683
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	LinearFold-V	555	9	0.63735982	0.670658683
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	LinearPartition-C	555	9	0.641405688	0.680412371
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	LinearPartition-V	555	9	0.597300502	0.612903226
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	MXfold2	547	9	0.732055984	0.796116505
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	ProbKnot	555	9	0.599512641	0.625
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	REDfold	555	9	0.840305303	0.958333333
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	RNAfold	555	9	0.602513955	0.608695652
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	RNAstructure	555	9	0.594673904	0.596491228
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	UFold	555	9	0.850912686	0.914285714
+sincfold_ArchiveII_seqwise	id_80_90	closest training relative 0.80 to <0.90	sincFold	555	9	0.915561504	0.96
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	B1	467	9	0.874499303	0.901960784
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	B1f	467	9	0.898947458	0.932330827
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	IPknot	467	9	0.613924144	0.65
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	LinearFold-C	467	9	0.586241264	0.604651163
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	LinearFold-V	467	9	0.586241264	0.604651163
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	LinearPartition-C	467	9	0.61446331	0.666666667
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	LinearPartition-V	467	9	0.593936715	0.603351955
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	MXfold2	458	9	0.693550567	0.721771488
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	ProbKnot	467	9	0.583223591	0.613333333
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	REDfold	467	9	0.786201526	0.876847291
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	RNAfold	467	9	0.592127231	0.595555556
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	RNAstructure	467	9	0.571281809	0.565217391
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	UFold	467	9	0.802401574	0.853080569
+sincfold_ArchiveII_seqwise	id_70_80	closest training relative 0.70 to <0.80	sincFold	467	9	0.842137755	0.885106383
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	B1	305	9	0.702950322	0.69955157
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	B1f	305	9	0.746479319	0.755555556
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	IPknot	305	9	0.550621771	0.564356436
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	LinearFold-C	305	9	0.504631945	0.526315789
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	LinearFold-V	305	9	0.504631945	0.526315789
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	LinearPartition-C	305	9	0.553423304	0.570093458
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	LinearPartition-V	305	9	0.544240958	0.55399061
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	MXfold2	301	9	0.58848238	0.600985222
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	ProbKnot	305	9	0.549582942	0.558139535
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	REDfold	305	9	0.643959102	0.640692641
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	RNAfold	305	9	0.540999917	0.545454545
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	RNAstructure	305	9	0.537151428	0.53
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	UFold	305	9	0.711374842	0.724324324
+sincfold_ArchiveII_seqwise	id_60_70	closest training relative 0.60 to <0.70	sincFold	305	9	0.718405925	0.741573034
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	B1	194	7	0.402294248	0.400980392
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	B1f	194	7	0.452225363	0.46420729
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	IPknot	194	7	0.488480415	0.499784256
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	LinearFold-C	194	7	0.433293045	0.459849005
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	LinearFold-V	194	7	0.433293045	0.459849005
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	LinearPartition-C	194	7	0.481028167	0.486337166
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	LinearPartition-V	194	7	0.490346278	0.501655629
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	MXfold2	191	7	0.472195408	0.48
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	ProbKnot	194	7	0.490639122	0.503461988
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	REDfold	194	7	0.498038937	0.473930481
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	RNAfold	194	7	0.490139577	0.496384163
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	RNAstructure	194	7	0.469282295	0.457905434
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	UFold	194	7	0.520763446	0.503227133
+sincfold_ArchiveII_seqwise	id_below_60	closest training relative below 0.60	sincFold	194	7	0.512364204	0.508597071
+ArchiveII_famfold	id_below_60	closest training relative below 0.60	B1	3864	9	0.020441995	0.0
+ArchiveII_famfold	id_below_60	closest training relative below 0.60	B1f	3864	9	0.025361305	0.0
+RNAstralign_kfold	exact_same_structure	identical training sequence, same pairs	B1	6620	6	1.0	1.0
+RNAstralign_kfold	exact_same_structure	identical training sequence, same pairs	B1f	6620	6	0.998717853	1.0
+RNAstralign_kfold	exact_diff_structure	identical training sequence, different pairs	B1	34	3	0.840762975	0.924794746
+RNAstralign_kfold	exact_diff_structure	identical training sequence, different pairs	B1f	34	3	0.840762975	0.924794746
+RNAstralign_kfold	id_90_100	closest training relative 0.90 to <1.00	B1	12253	7	0.988205873	1.0
+RNAstralign_kfold	id_90_100	closest training relative 0.90 to <1.00	B1f	12253	7	0.989488718	1.0
+RNAstralign_kfold	id_80_90	closest training relative 0.80 to <0.90	B1	2597	7	0.958431852	0.977777778
+RNAstralign_kfold	id_80_90	closest training relative 0.80 to <0.90	B1f	2597	7	0.967315445	1.0
+RNAstralign_kfold	id_70_80	closest training relative 0.70 to <0.80	B1	737	7	0.890521881	0.923076923
+RNAstralign_kfold	id_70_80	closest training relative 0.70 to <0.80	B1f	737	7	0.912080506	0.948979592
+RNAstralign_kfold	id_60_70	closest training relative 0.60 to <0.70	B1	267	7	0.705067274	0.700729927
+RNAstralign_kfold	id_60_70	closest training relative 0.60 to <0.70	B1f	267	7	0.748609238	0.75
+RNAstralign_kfold	id_below_60	closest training relative below 0.60	B1	103	7	0.393415333	0.38974359
+RNAstralign_kfold	id_below_60	closest training relative below 0.60	B1f	103	7	0.447123862	0.45508982

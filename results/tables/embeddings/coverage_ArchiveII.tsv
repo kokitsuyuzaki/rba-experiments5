@@ -1,0 +1,3 @@
+embedding	dataset	dim	n_in_file	n_in_dataset	n_missing	n_length_mismatch	usable
+one-hot	ArchiveII	4	3864	3864	0	0	True
+rnafm	ArchiveII	640	3864	3864	0	0	True

@@ -1,0 +1,10 @@
+setting	method	n	n_family	identity_range_low	identity_range_high	crossing_identity	resamples_with_a_crossing	ci_low	ci_high	mean_delta_f1	verdict
+sincfold_ArchiveII_seqwise	sincFold	3864	9	0.5468	1.0	0.9971	0.9833	0.6187	0.9996	-0.010774	crossing estimated
+sincfold_ArchiveII_seqwise	UFold	3864	9	0.5468	1.0	0.6262	0.75	0.566	0.6831	-0.067003	crossing unstable across resamples
+sincfold_ArchiveII_seqwise	MXfold2	3806	9	0.5466	1.0		0.3833	0.5521	0.6176	-0.184338	no crossing in range
+sincfold_ArchiveII_seqwise	REDfold	3864	9	0.5468	1.0		0.65	0.5568	0.9957	-0.09271	no crossing in range
+sincfold_ArchiveII_seqwise	RNAfold	3864	9	0.5468	1.0		0.5133	0.5506	0.5997	-0.341453	no crossing in range
+RNAstralign_kfold	sincFold	22611	7	0.7222	1.0	0.9996	0.83	0.7996	1.0	0.004316	crossing unstable across resamples
+RNAstralign_kfold	UFold	22611	7	0.7222	1.0	0.8487	0.6467	0.8507	0.9999	-0.015993	crossing unstable across resamples
+RNAstralign_kfold	MXfold2	22611	7	0.7222	1.0		0.0			-0.073678	no crossing in range
+RNAstralign_kfold	RNAfold	22608	7	0.7222	1.0		0.0			-0.346728	no crossing in range

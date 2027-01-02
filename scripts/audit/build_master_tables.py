@@ -53,6 +53,48 @@ PRIMARY = "B1f"
 #: Every audited evaluation setting.  ``source_data`` is what the test RNAs
 #: were drawn from, so that two settings on the same collection are visible as
 #: such; ``duplicate_of`` names an earlier setting with the identical id list.
+#: The statistic each paper aggregates its own table with (§2-4).  Until this
+#: round every paper was summarised by the mean, which silently re-ran four
+#: of them with a rule they do not use.  Where a paper's own code is on disk,
+#: the value below is read off it rather than inferred:
+#:
+#: * Zablocki et al. rank by median --- ``notebooks/violinplots.ipynb`` does
+#:   ``medians = df.groupby(['LLM']).median()`` and then sorts by it.
+#: * sincFold reports means, and specifically the mean of per-fold means
+#:   (``groupby(["fold_number","method"]).F1.mean()``).  With near-equal fold
+#:   sizes that agrees with the pooled mean to six decimals here, so the
+#:   pooled mean stands in for it; where it would not, the fold-mean form is
+#:   the one to use.
+#: * BPfold, MXfold2 and UFold report means.
+#:
+#: The primary analysis uses each paper's own statistic.  The uniform mean is
+#: kept as a secondary analysis, in its own columns, so that the two are
+#: never mistaken for each other.
+PAPER_STATISTIC = {
+    "Zablocki2025": "median",
+    "sincFold2024": "mean",
+    "BPfold": "mean",
+    "MXfold2": "mean",
+    "UFold": "mean",
+    "TrioFold": "mean",
+    "TU-Fold": "mean",
+}
+
+#: Each paper's own method, as named in its table.  A baseline that beats the
+#: proposed method has not necessarily beaten every method the paper
+#: published, and §2-4 asks for the two to be reported apart: the first
+#: speaks to the paper's contribution, the second to the state of the field
+#: as that paper measured it.
+PROPOSED = {
+    "Zablocki2025": "",          # a benchmark study; it proposes no method
+    "sincFold2024": "sincFold",
+    "BPfold": "BPfold",
+    "MXfold2": "MXfold2",
+    "UFold": "UFold",
+    "TrioFold": "TrioFold",
+    "TU-Fold": "TU-Fold",
+}
+
 REGISTRY = [
     # --- Zablocki et al. 2025, rna-llm-folding (Tier C) -------------------
     dict(setting="ArchiveII_kfold", paper="Zablocki2025", tier="C",
@@ -170,7 +212,11 @@ def load_per_sequence() -> dict[str, pd.DataFrame]:
         p = TAB / "sincfold" / f"per_sequence_{s}.tsv"
         if p.exists():
             d = pd.read_csv(p, sep="\t")
-            b1f_src = {"sincfold_ArchiveII_seqwise": "ArchiveII_kfold",
+            # A-21: the sequence-wise setting takes its baseline from its own
+            # run, whose template pool is the train partition alone, as
+            # sincFold's is.  The family-wise split has no valid partition,
+            # so there the rna-llm-folding run is already correct.
+            b1f_src = {"sincfold_ArchiveII_seqwise": "sincfold_ArchiveII_seqwise",
                        "sincfold_ArchiveII_famwise": "ArchiveII_famfold",
                        "sincfold_RNAstralign": "RNAstralign_kfold"}[s]
             frames = [d[["rna_id", "method", "f1", "family"]]]
@@ -215,7 +261,8 @@ def main() -> int:
             continue
         d = per_seq[s].dropna(subset=["f1"])
         agg = d.groupby("method").f1.agg(["count", "mean", "median"])
-        agg = agg.sort_values("mean", ascending=False)
+        stat = PAPER_STATISTIC.get(r.paper, "mean")
+        agg = agg.sort_values(stat, ascending=False)
 
         # Rank among the published methods and B1f only.  The other baselines
         # are diagnostics, not entrants: B_exact in particular scores on just
@@ -230,7 +277,18 @@ def main() -> int:
         fams = {i: cluster_key(i, rfam) for i in d.rna_id.unique()}
         published = [m for m in agg.index if m not in BASELINES]
         leader = published[0] if published else ""
-        leader_score = agg.loc[leader, "mean"] if leader else float("nan")
+        leader_score = agg.loc[leader, stat] if leader else float("nan")
+        proposed = PROPOSED.get(r.paper, "")
+        if proposed not in agg.index:
+            proposed = ""
+        proposed_score = agg.loc[proposed, stat] if proposed else float("nan")
+        # Ranks under both rules, so a rank that depends on the choice is
+        # visible as such rather than settled silently by whichever came last.
+        rank_by = {}
+        for name in ("mean", "median"):
+            order = [m for m in agg.sort_values(name, ascending=False).index
+                     if m not in (BASELINES - {PRIMARY})]
+            rank_by[name] = {m: i + 1 for i, m in enumerate(order)}
 
         for method, a in agg.iterrows():
             row = {"setting": s, "paper": r.paper, "tier": r.tier,
@@ -241,8 +299,21 @@ def main() -> int:
                    "n": int(a["count"]), "mean_f1": round(a["mean"], 9),
                    "median_f1": round(a["median"], 9),
                    "rank": a["rank"],
+                   "paper_statistic": stat,
+                   "rank_by_paper_statistic": rank_by[stat].get(method, ""),
+                   "rank_by_mean": rank_by["mean"].get(method, ""),
+                   "rank_by_median": rank_by["median"].get(method, ""),
                    "published_leader": leader,
-                   "published_leader_f1": round(leader_score, 9) if leader else ""}
+                   "published_leader_f1": round(leader_score, 9) if leader else "",
+                   "proposed_method": proposed,
+                   "proposed_method_f1": (round(proposed_score, 9)
+                                          if proposed else ""),
+                   "beats_proposed_method": (
+                       bool(a[stat] > proposed_score) if proposed
+                       and method == PRIMARY else ""),
+                   "beats_every_published_method": (
+                       bool(a[stat] > leader_score) if leader
+                       and method == PRIMARY else "")}
             if method == PRIMARY and leader:
                 other = d[d.method == leader].set_index("rna_id").f1.to_dict()
                 common = sorted(set(b1f) & set(other))
