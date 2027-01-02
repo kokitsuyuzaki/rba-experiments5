@@ -308,6 +308,20 @@ def main() -> int:
     df.to_csv(path, sep="\t", index=False)
     print(f"\nwrote {path}")
     print(df.to_string(index=False))
+
+    # A run whose training failed must make the process fail.  It used to
+    # return 0 regardless, which let the round 5 queue record 48 jobs as done
+    # after the GPU stopped accepting work: every one of them had written a
+    # row whose mean_f1 was empty and whose error column held a CUDA
+    # traceback, and nothing noticed.  The queue retries on a non-zero exit,
+    # so this is what makes the retry happen.
+    failed = [r for r in rows if r.get("error")]
+    if failed:
+        print(f"\n{len(failed)} of {len(rows)} runs failed:")
+        for r in failed:
+            print(f"  fold {r['fold']} arm {r['arm']} "
+                  f"tseed {r['training_seed']}: {str(r['error'])[-200:]}")
+        return 1
     return 0
 
 

@@ -34,7 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "queue"
 
 PY = "/data/conda/envs/rba5-py/bin/python"
-ENV = "RBA5_DATA_ROOT=/data/rba5"
+ENV = ("RBA5_DATA_ROOT=/data/rba5 "
+       "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True")
 
 #: fold -> {arm: [training seeds]}
 P3_PLAN: dict[int, dict[str, list[int]]] = {

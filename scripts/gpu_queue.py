@@ -45,6 +45,55 @@ QUEUE = ROOT / "queue"
 LOGS = ROOT / "logs" / "gpu_queue"
 
 _print_lock = threading.Lock()
+_gpu_lock = threading.Lock()
+
+#: The probe runs in the torch environment, because this script's own
+#: environment has no torch.  ``nvidia-smi`` is not used: this host's kernel
+#: module and ``libnvidia-ml`` are a version apart, so NVML reports nothing
+#: while compute works fine, and torch's ``mem_get_info`` goes through the
+#: driver API instead.
+TORCH_PYTHON = os.environ.get("RBA5_TORCH_PYTHON",
+                              "/data/conda/envs/rba5-ufold/bin/python")
+PROBE = ("import torch;f,t=torch.cuda.mem_get_info();print(f)")
+
+
+def free_gpu_bytes() -> int | None:
+    """Free device memory, or None if it cannot be determined."""
+    try:
+        r = subprocess.run([TORCH_PYTHON, "-c", PROBE], capture_output=True,
+                           text=True, timeout=120)
+        return int(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else None
+    except Exception:
+        return None
+
+
+def wait_for_gpu(need_gib: float, jid: str, poll: int = 180,
+                 max_wait: int = 7200) -> bool:
+    """Block until the card has room, or give up after ``max_wait``.
+
+    Another project has had processes on this card for over a day and they
+    are not ours to stop, so "enough memory" is a moving target set by
+    someone else.  Waiting is the correct response to that; failing into a
+    busy card is what produced the round 4 and round 5 crashes, where the
+    real cause -- no memory -- surfaced as an assert inside the allocator's
+    own error reporting and looked like a driver fault.
+    """
+    if need_gib <= 0:
+        return True
+    waited = 0
+    while waited <= max_wait:
+        free = free_gpu_bytes()
+        if free is None:
+            say(f"gpu      {jid}: cannot read free memory, starting anyway")
+            return True
+        if free / 2 ** 30 >= need_gib:
+            return True
+        say(f"gpu      {jid}: {free / 2**30:.1f} GiB free, needs {need_gib:.1f}; "
+            f"waiting {poll}s (waited {waited // 60} min)")
+        time.sleep(poll)
+        waited += poll
+    say(f"gpu      {jid}: still short after {max_wait // 60} min, giving up")
+    return False
 
 
 def say(msg: str) -> None:
@@ -57,7 +106,8 @@ def load_jobs(path: Path) -> list[dict]:
         return [r for r in csv.DictReader(fh, delimiter="\t") if r.get("job_id")]
 
 
-def run_job(job: dict, markers: Path, retries: int, pause: int) -> str:
+def run_job(job: dict, markers: Path, retries: int, pause: int,
+            need_gib: float = 0.0) -> str:
     jid = job["job_id"]
     done = markers / f"{jid}.done"
     if done.exists():
@@ -67,6 +117,11 @@ def run_job(job: dict, markers: Path, retries: int, pause: int) -> str:
     LOGS.mkdir(parents=True, exist_ok=True)
     log = LOGS / f"{jid}.log"
     for attempt in range(1, retries + 2):
+        # One job at a time asks about memory, so two starting together do
+        # not both see the same free bytes and both decide to take them.
+        with _gpu_lock:
+            if not wait_for_gpu(need_gib, jid):
+                return "failed"
         say(f"start    {jid} (attempt {attempt})")
         t0 = time.time()
         with log.open("a") as fh:
@@ -95,6 +150,10 @@ def main() -> int:
                     help="seconds to wait before retrying a failed job")
     ap.add_argument("--markers", default=None)
     ap.add_argument("--status", action="store_true", help="report and exit")
+    ap.add_argument("--need-gib", type=float, default=0.0,
+                    help="wait until this much device memory is free before "
+                         "starting each job.  The one-hot ArchiveII model "
+                         "peaks near 20 GiB on the longest sequences.")
     args = ap.parse_args()
 
     jobs_path = Path(args.jobs)
@@ -120,7 +179,8 @@ def main() -> int:
 
     def worker(job):
         with sem:
-            results[job["job_id"]] = run_job(job, markers, args.retries, args.pause)
+            results[job["job_id"]] = run_job(job, markers, args.retries,
+                                             args.pause, args.need_gib)
 
     for job in jobs:
         t = threading.Thread(target=worker, args=(job,), daemon=False)

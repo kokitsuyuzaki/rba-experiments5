@@ -5,3 +5,10 @@
   arm D90: removes  1215 (39.3%)
 
 -- fold 0 arm D90 train seed 3
+
+=== attempt 1 at 2027-01-02T00:09:44
+
+=== fold 0: 3091 training RNAs ===
+  arm D90: removes  1215 (39.3%)
+
+-- fold 0 arm D90 train seed 3
