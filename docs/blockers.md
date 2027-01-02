@@ -279,3 +279,41 @@ MXfold2 側の学習が終わるまで待ってから、同じ grid を再実行
 本稿 (`manuscript/paper.qmd` §`sec-retrain`、`paper_ja.qmd` 同節、
 `docs/final_report_ja.md` §17.9) は、完了した A−B / A−C / C−B のみを報告し、
 E−B を未完として明示する。対照 E の代わりに C を使うことはしない。
+
+## BL-11 KnotFold は配布物から評価条件を復元できない (B-DATA, 2027-01-02)
+
+`github.com/gongtiansu/KnotFold` が配布するのは**識別子の一覧だけ**で、
+配列も構造も付属しない。
+
+```
+dataset/TRAIN_list.txt    23,819 行
+dataset/PKTest_list.txt    1,008 行
+dataset/RFAMNEW_list.txt     471 行
+```
+
+中身は `AAAB01008807.1/11607145-11607220` のような Rfam 座標表記である。
+件数は指示に記載された 23,819 / 1,009 / 472 とほぼ一致する
+（PKTest と RFAMNEW は 1 行ずつ少ない。ヘッダ行の有無と思われるが、
+原著と照合できないので差として記録するにとどめる）。
+
+配列と構造を得るには、この座標から別途 Rfam ないし bpRNA を引き直す
+必要がある。引き直した集合が原著の使ったものと同一である保証はなく、
+**訓練集合とテスト集合を正確に復元できたとは言えない**。
+§4 の「公開予測がないという理由だけで断念しない」には反しないが、
+「訓練集合とテスト集合が正確に復元できる場合」という条件を満たさない。
+
+重み (`weights/prior_*.pth`, `reference.pth`) は取得済みなので、
+座標から配列を復元する経路が確立できれば Tier B で再開できる。
+現時点では**取得不能**として扱う。
+
+## BL-12 structRFM は推論が GPU の空き待ち (B-COMPUTE, 2027-01-02)
+
+checkpoint (2.2 GB) と task data (3.7 GB) は取得済み。
+ssp タスクの TS0 は本監査の TS0 と**識別子の集合として完全に一致**し
+(1,305 本、`results/tables/structrfm/split_check.tsv`)、TR0 も 10,814 本で
+一致、交差 0。条件は復元済みである。
+
+欠けているのはモデル自身の予測だけで、GPU 1 枚が P3/P4 の再学習で
+塞がっている。`results/tables/paper_ledger.tsv` では
+`condition_rebuilt = True`, `b1f_inserted = False` とし、
+**定量監査の論文数には数えていない**。

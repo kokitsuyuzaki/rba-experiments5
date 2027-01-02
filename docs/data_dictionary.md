@@ -171,3 +171,60 @@ bpRNA の Rfam 由来構造の生成手順は原著 (PMC6009582) の記述によ
 同一性の定義は `docs/analysis_plan.md` §2 に固定した通り
 （Needleman–Wunsch、一致 +1 / 不一致 −1 / gap open 5 / extend 1、
 分母は末端ギャップを含むアラインメント全長、曖昧塩基は一致としない、T→U）。
+
+### 第 5 ラウンドで追加した外部データ
+
+取得日はいずれも 2027-01-01 から 2027-01-02。
+いずれも `$RBA5_DATA_ROOT` 以下に置き、repository には入れていない。
+
+| 出典 | 版 / 識別子 | 置き場所 | サイズ | md5 |
+|---|---|---|---|---|
+| ArchiveII 分割 (ct-splits) | `marcellszi/dl-rna` release `Data` | `vendor/rinalmo_data/ct-splits.tar.gz` | 33,015,660 | `bd11bffd8d82c6dbb42131dc65d8ac0c` |
+| structRFM checkpoints | Zenodo 16754363 | `raw/structrfm/checkpoints.tar.gz` | 2,244,264,123 | `e572a7781a8099ff45692fcd46f83043` |
+| structRFM task data | Zenodo 16754363 | `raw/structrfm/tasks_data.tar.gz` | 3,709,424,795 | `d13d0bfb56867b1ce597ce2fb896304b` |
+| RiNALMo 微調整重み ×9 | Zenodo 15043668 | `vendor/rinalmo_weights/*.pt` | 各 約 2.6 GB | 個別に下表 |
+| TU-Fold データ・重み | GitHub release v0.0.1 | `vendor/tu_fold/` | — | — |
+| Zablocki embeddings | Zenodo 13821093 | `vendor/rna-llm-folding/data/embeddings/` | — | — |
+| KnotFold | GitHub clone | `vendor/KnotFold/` | 960 MB | — |
+
+RiNALMo 重みの md5（取得済みの分）:
+
+| ファイル | md5 |
+|---|---|
+| `rinalmo_giga_ss_archiveII-5s_ft.pt` | `64dcc3b36f947a256cdca8bef8dc35a7` |
+| `rinalmo_giga_ss_archiveII-16s_ft.pt` | `aaf8097bd43bdb6966928f13f80e79ae` |
+| `rinalmo_giga_ss_archiveII-23s_ft.pt` | `33dee691d6d157b5cefe813ba5b2631a` |
+
+#### ct-splits の中身（実測）
+
+`ct/fam-fold/<family>/{train,valid,test}` と `ct/k-fold/{0..4}/{train,valid,test}`。
+
+| family | train | valid | test |
+|---|---|---|---|
+| 5s | 2,324 | 258 | 1,283 |
+| 16s | 3,419 | 379 | 67 |
+| 23s | 3,465 | 385 | 15 |
+| grp1 | 3,412 | 379 | 74 |
+| srp | 2,653 | 294 | 918 |
+| tRNA | 2,978 | 330 | 557 |
+| tmRNA | 3,063 | 340 | 462 |
+| telomerase | 3,447 | 383 | 35 |
+| RNaseP | 3,070 | 341 | 454 |
+| **合計 test** | | | **3,865** |
+
+k-fold は 5 つとも train 2,783 / valid 309 / test 773。
+
+この test 本数は Szikszai et al. 2022 の Table 3 と family ごとに一致する。
+RiNALMo のコード (`rinalmo/resources/remote_data.json`) が取得するのも
+同じアーカイブなので、**2 つの論文が同一の分割を使っている**ことが
+ファイルのレベルで確認できる。
+
+#### TU-Fold の RNA8F（実測）
+
+トークン配列で配布されアルファベットの定義がない。
+24 通りの対応づけのうち canonical 率で 2 通りが同率（0.9986）になり、
+テストの 5S rRNA を復号して ArchiveII の 5S 1,283 本に当てて決着させた:
+`1→A 2→U 3→C 4→G` で平均同一性 0.844（完全一致 2 本）、対立案で 0.488。
+
+fold 1 / 150nt 上限: train 4,274 / valid 533 / test 533。
+fold 1 / 500nt 上限: train 789 / valid 100 / test 94。

@@ -16,3 +16,13 @@
 2027-01-02T01:02:10 start    p3_fold0_G90_tseed3 (attempt 1)
 2027-01-02T01:11:17 done     p3_fold0_G90_tseed3 in 9.1 min
 2027-01-02T01:11:19 start    p3_fold0_D_tseed1 (attempt 1)
+2027-01-02T01:18:28 done     p3_fold0_D_tseed1 in 7.1 min
+2027-01-02T01:18:29 start    p3_fold0_D_tseed2 (attempt 1)
+2027-01-02T01:25:36 done     p3_fold0_D_tseed2 in 7.1 min
+2027-01-02T01:25:38 start    p3_fold0_D_tseed3 (attempt 1)
+2027-01-02T01:32:48 done     p3_fold0_D_tseed3 in 7.2 min
+2027-01-02T01:32:49 start    p3_fold0_F_tseed1 (attempt 1)
+2027-01-02T01:39:36 done     p3_fold0_F_tseed1 in 6.8 min
+2027-01-02T01:39:38 start    p3_fold0_F_tseed2 (attempt 1)
+2027-01-02T01:47:22 done     p3_fold0_F_tseed2 in 7.7 min
+2027-01-02T01:47:24 start    p3_fold0_F_tseed3 (attempt 1)
