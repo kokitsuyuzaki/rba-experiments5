@@ -246,6 +246,16 @@ def load_per_sequence() -> dict[str, pd.DataFrame]:
     return out
 
 
+def tsv_rows(path) -> list[dict]:
+    """Rows of a TSV, or nothing if it is not there yet."""
+    import csv as _csv
+    p = Path(path)
+    if not p.exists():
+        return []
+    with p.open() as fh:
+        return list(_csv.DictReader(fh, delimiter="\t"))
+
+
 def main() -> int:
     reg = pd.DataFrame(REGISTRY)
     per_seq = load_per_sequence()
@@ -364,7 +374,11 @@ def main() -> int:
     def tally(sub: pd.DataFrame, rv: pd.DataFrame) -> dict:
         b = sub[sub.method == PRIMARY]
         return {
-            "n_papers_audited": sub.paper.nunique(),
+            # Papers with per-sequence predictions in this table, which is
+            # not the project's paper count: TU-Fold, Szikszai et al. and
+            # RiNALMo are audited in their own tables and counted in
+            # results/tables/paper_ledger.tsv.
+            "n_papers_in_master_audit": sub.paper.nunique(),
             "n_settings": sub.setting.nunique(),
             "n_distinct_testsets": sub[sub.duplicate_of == ""].setting.nunique(),
             "n_distinct_source_collections": sub.source_data.nunique(),
@@ -402,6 +416,52 @@ def main() -> int:
     summary.append({"scope": "duplicate test sets excluded",
                     **tally(master[master.duplicate_of == ""],
                             rev[rev.duplicate_of == ""])})
+
+    # The four §9 scopes that were missing.  Each asks whether the picture
+    # survives without one source of support, so each is a subtraction, and
+    # a scope that leaves nothing behind is reported as empty rather than
+    # dropped -- an analysis with no settings left is an answer too.
+    both = (~master.ts0_derived) & (master.source_data != "ArchiveII")
+    both_r = (~rev.ts0_derived) & (rev.source_data != "ArchiveII")
+    summary.append({"scope": "TS0 and ArchiveII both excluded",
+                    **tally(master[both], rev[both_r])})
+
+    # Settings whose test RNAs include verbatim copies of training RNAs.
+    # Measured, not assumed: the overlap ladder counts them per setting.
+    leaky = set()
+    for r in tsv_rows(TAB / "exact_overlap_by_setting.tsv"):
+        if int(r.get("OV1", 0) or 0) > 0:
+            leaky.add(r["setting"])
+    # The sincFold and BPfold settings inherit their source's overlap under
+    # their own names, so map through duplicate_of as well.
+    leaky |= {r.setting for r in master.itertuples()
+              if r.duplicate_of in leaky}
+    summary.append({"scope": "settings with exact train-test matches excluded",
+                    **tally(master[~master.setting.isin(leaky)],
+                            rev[~rev.setting.isin(leaky)])})
+
+    strong = master.tier.isin(["A", "B", "C"])
+    strong_r = rev.tier.isin(["A", "B", "C"]) if "tier" in rev else None
+    summary.append({"scope": "Tier A, B and C only",
+                    **tally(master[strong],
+                            rev[strong_r] if strong_r is not None else rev)})
+
+    # A benchmark study proposes no method, so "the baseline beat the
+    # proposed method" is not a question one can ask of it.  Restricting to
+    # method papers asks whether the pattern holds where it can be asked.
+    method_papers = {p for p, m in PROPOSED.items() if m}
+    summary.append({"scope": "method-proposing papers only",
+                    **tally(master[master.paper.isin(method_papers)],
+                            rev[rev.paper.isin(method_papers)])})
+
+    # One setting per source collection, the largest, so that a collection
+    # represented by four settings does not carry four votes.
+    keep = (master[master.method == PRIMARY]
+            .sort_values("n", ascending=False)
+            .drop_duplicates("source_data").setting)
+    summary.append({"scope": "one setting per source collection",
+                    **tally(master[master.setting.isin(keep)],
+                            rev[rev.setting.isin(keep)])})
     psum = pd.DataFrame(summary)
     psum.to_csv(TAB / "paper_level_summary.tsv", sep="\t", index=False)
 
