@@ -1205,6 +1205,44 @@ testing by the plan --- and that is precisely the point: a 0.007 margin with no
 interval on either side is not evidence that one method is better than the
 other.
 
+## The same split, divided two ways {#sec-szikszai}
+
+Szikszai and colleagues' 2022 paper is the one study in our set whose whole
+argument is about how a benchmark is divided, and it is therefore the cleanest
+place to ask what the baseline measures. They trained one architecture on
+ArchiveII twice: once with the sequences divided at random into folds, once
+leaving an entire family out at a time. Their Table 3 reports both. We take
+their splits --- the same `ct-splits` archive RiNALMo later used, so the two
+papers are scored on identical files --- and put the copy baseline through both
+protocols unchanged (@fig-szikszai).
+
+Under sequence-wise k-fold the baseline reaches 0.875 against their 0.716,
+winning in eight of the nine families; the per-family paired difference is
++0.159 [+0.100, +0.212]. Under leave-one-family-out it reaches 0.019 against
+their 0.496 and loses in all nine, by a margin no interval is needed to read.
+Nothing changed between the two numbers except which RNAs were allowed to sit
+in the training set. A reader who wants one demonstration that the split and
+not the method decides what a benchmark measures can take this one.
+
+The second half of that is the part we want to state as plainly as the first.
+Their model scores 0.496 where retrieval scores 0.019. Whatever it has learnt
+is not a lookup table, and on the protocol its authors argued for, it is not
+in any danger from this baseline. Their own paper's conclusion --- that
+intra-family cross-validation does not demonstrate generalization --- survives
+our audit intact, and is strengthened by it.
+
+This table is Tier D: their anchor is RNAstructure 6.3 rather than RNAfold, and
+we did not retrain their architecture, so their published values are compared
+with our baseline rather than recomputed.
+
+![The copy baseline under both of Szikszai et al.'s 2022 protocols, on their
+own splits, by family. Marker area tracks the number of test RNAs. (a) With
+the sequences divided at random, the baseline is above the line of equality in
+eight of nine families. (b) With whole families held out, it is at the floor
+of the panel in all nine. The data, the baseline and the scoring are the same
+in both panels; only the division
+differs.](../results/figures/figure13_szikszai.pdf){#fig-szikszai width=100%}
+
 ## Where the crossover falls {#sec-crossover}
 
 Binning each test RNA by its maximum identity to its own training set puts

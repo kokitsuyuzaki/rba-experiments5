@@ -55,6 +55,21 @@ def checks() -> list[tuple[str, str, list[str]]]:
                 str(v["n_family_clusters"]),
                 ["results/tables/sincfold/verdict.tsv"]))
 
+    # --- Szikszai et al. 2022, both protocols -----------------------------
+    # The section's whole claim is that these four numbers come from one
+    # dataset and one baseline, so each is pinned to the audit table rather
+    # than typed into the prose.
+    sz = tsv("results/tables/szikszai/szikszai_table3_audit.tsv")
+    src = ["results/tables/szikszai/szikszai_table3_audit.tsv"]
+    for label, col in [
+        ("the baseline under their sequence-wise split", "b1f_kfold_f1"),
+        ("their own value on that split", "published_kfold_f1"),
+        ("the baseline once whole families are held out", "b1f_famfold_f1"),
+        ("their own value on that split", "published_famfold_f1"),
+    ]:
+        mean = sum(float(r[col]) for r in sz) / len(sz)
+        out.append((label, f"{mean:.3f}", src))
+
     # --- annotation provenance -------------------------------------------
     pr = {r["source_db"]: r for r in tsv("results/plot_data/figure6_annotation_provenance.tsv")}
     out.append(("the share of Rfam reference pairs the projection reproduces",
