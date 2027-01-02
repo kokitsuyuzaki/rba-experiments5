@@ -59,6 +59,9 @@ ACCEPTED: dict[tuple[str, str, str], str] = {
         "each series also has its own marker shape (o, s, *) and a legend",
     ("figure7_augmentation.py", "series.aqua", "series.blue"):
         "a diagram: every box carries its name as text inside it",
+    ("figure12_bands.py", "series.aqua", "series.blue"):
+        "panel A carries a legend, panel B names every method on its y axis "
+        "and prints its value, so no series is identified by colour alone",
     ("figure9_split_change.py", "role.fold", "role.model"):
         "each method is named directly beside its line, and again on the "
         "right panel's y axis",
