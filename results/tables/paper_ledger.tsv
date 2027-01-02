@@ -8,6 +8,7 @@ Zablocki2025	Zablocki et al. 2025	10.1093/bib/bbaf137	True	True	True	True	True	5
 sincFold2024	Bugnon et al. 2024	10.1093/bib/bbae271	True	True	True	True	True	3	True	C	False		master_audit.tsv	True
 Szikszai2022	Szikszai et al. 2022	10.1093/bioinformatics/btac415	True	True	True	True	True	18	True	D	False		szikszai/szikszai_table3_audit.tsv	True
 TrioFold	2025	10.1093/bib/bbaf311	True	True	True	True	True	1	False	D	False		tier_d_audit.tsv	True
+structRFM	2025	10.5281/zenodo.16754363	True	True	True	True	False	0	False	C	False		structrfm/split_check.tsv	False
 ERNIE-RNA	Yin et al. 2025	10.1038/s41467-025-60572-0	True	True	True	False	False	0	False	D	True	scoring rule does not match: their RNAfold on TS0 is 0.492 against our 0.508 on the same 1,305 RNAs, and bpRNA-new differs in size (5,388 against 5,401)		False
 RNAret	2025	10.5281/zenodo.18313475	True	True	True	False	False	0	False	D	True	no anchor: the published table carries no thermodynamic method whose value we can reproduce, so the evaluation condition is not certified		False
 CNNfold	2022	PMC8812003	True	True	False	False	False	0	False	E	True	anchor rejected: their RNAfold on ArchiveII is 0.592 against our 0.581, and its RNAstralign baseline row is transcribed from the E2Efold series		False

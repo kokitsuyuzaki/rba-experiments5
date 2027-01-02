@@ -16,11 +16,29 @@ cheapest thing a benchmark ought to contain.
 
 ## Where it stands
 
-Eight papers audited quantitatively, over thirteen evaluation settings on eleven
-distinct test sets drawn from six source collections. It is not the ten papers
-the round asked for, and the comparison conditions were not loosened to make it
-ten — every table that could not be entered is in `docs/blockers.md` with the
-reason and the measured anchor that rejected it.
+Nine papers audited quantitatively --- one by running its released weights,
+six by rescoring released per-sequence predictions, two against published
+aggregates. A tenth, structRFM, has its condition rebuilt (its TS0 is the
+audited TS0 by identifier, not merely by count) but no comparison yet, so it
+is not counted among the nine. It is still short of the ten the round asked
+for, and the conditions were not loosened to reach ten: every table that
+could not be entered is in `docs/blockers.md` with the reason and the
+measured anchor that rejected it.
+
+Round 5 added three papers and corrected three of our own errors. TU-Fold
+(Tier B, its own weights run here) beats the baseline on every setting of
+RNA8F, and RNA8F has no exact train-test duplicate at all. RiNALMo's nine
+held-out-family checkpoints sit on splits where the baseline scores 0.043
+and the verbatim lookup never answers once. Szikszai et al. 2022 turns out
+to own the splits this project has been using: on their k-fold the baseline
+scores 0.927 against their model's 0.72, and on their family-fold 0.025
+against 0.50 --- the same baseline, the same RNAs, landing on both sides of
+their own thesis and supporting it.
+
+The correction that cost us a result is recorded in both manuscripts: with
+the template pool fixed to sincFold's actual training partition, our
+reversal over sincFold on ArchiveII's sequence-wise split no longer excludes
+zero.
 
 The results point both ways, and both are reported.
 

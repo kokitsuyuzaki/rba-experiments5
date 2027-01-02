@@ -1,0 +1,4 @@
+split	n_theirs	n_ours	n_shared	only_theirs	only_ours	identical
+TS0	1305	1305	1305	0	0	True
+TR0	10814					
+TR0 n TS0	0					

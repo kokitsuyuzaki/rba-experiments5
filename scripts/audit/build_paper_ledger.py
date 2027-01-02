@@ -84,6 +84,12 @@ REGISTRY = [
     # so the scoring rule is not certified by a shared program.
     ("Szikszai2022", "Szikszai et al. 2022",
      "10.1093/bioinformatics/btac415", ""),
+    # structRFM's ssp split is TS0 and TR0 by identifier, not just by count,
+    # so its condition is already rebuilt and the baseline carries over.  Its
+    # own predictions are outstanding: the checkpoint is on disk and the GPU
+    # is committed to the retraining grid, so this row is condition_rebuilt
+    # without a paired comparison, and is not counted as one.
+    ("structRFM", "2025", "10.5281/zenodo.16754363", ""),
     # --- reached, not comparable ----------------------------------------
     ("ERNIE-RNA", "Yin et al. 2025", "10.1038/s41467-025-60572-0",
      "scoring rule does not match: their RNAfold on TS0 is 0.492 against our "
@@ -137,6 +143,8 @@ def tier_from_tables() -> dict[str, str]:
         note("RiNALMo", "C")
     if (TAB / "szikszai" / "szikszai_table3_audit.tsv").exists():
         note("Szikszai2022", "D")
+    if (TAB / "structrfm" / "split_check.tsv").exists():
+        note("structRFM", "C")
     return tier
 
 
@@ -181,6 +189,15 @@ def inserted_from_tables() -> dict[str, dict]:
         bump("RiNALMo", int(df[df.method == "B1f"].shape[0]), False,
              "rinalmo/baselines_famfold.tsv")
 
+    sr = TAB / "structrfm" / "split_check.tsv"
+    if sr.exists():
+        rows = list(pd.read_csv(sr, sep="\t").itertuples())
+        if any(getattr(r, "identical", False) is True for r in rows):
+            # The condition is rebuilt and the baseline applies, but no model
+            # prediction has been scored against it yet, so there is no
+            # comparison to count.
+            bump("structRFM", 0, False, "structrfm/split_check.tsv")
+
     sz = TAB / "szikszai" / "szikszai_table3_audit.tsv"
     if sz.exists():
         df = pd.read_csv(sz, sep="\t")
@@ -216,7 +233,14 @@ def main() -> int:
             "claims_extracted": True,
             "data_obtained": bool(ins) or paper in {"ERNIE-RNA", "RNAret"},
             "condition_rebuilt": bool(ins),
-            "b1f_inserted": bool(ins) and not not_comparable,
+            # Having the condition rebuilt is not the same as having the
+            # baseline in the paper's table.  structRFM's split is verified
+            # identical to TS0, so its condition is rebuilt, but nothing of
+            # its own has been scored against the baseline yet and it must
+            # not raise the headline count.  A row counts only once there is
+            # at least one comparison behind it.
+            "b1f_inserted": (bool(ins) and ins["n_comparisons"] > 0
+                             and not not_comparable),
             "n_comparisons": ins["n_comparisons"] if ins else 0,
             "paired_stats": bool(ins and ins["paired_stats"]) and not not_comparable,
             "tier": tiers.get(paper, "E"),
