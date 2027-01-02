@@ -2,3 +2,5 @@
 2027-01-02T00:09:39 skip     p3_fold0_D90_tseed1 (already done)
 2027-01-02T00:09:41 skip     p3_fold0_D90_tseed2 (already done)
 2027-01-02T00:09:44 start    p3_fold0_D90_tseed3 (attempt 1)
+2027-01-02T00:18:49 done     p3_fold0_D90_tseed3 in 9.1 min
+2027-01-02T00:18:50 start    p3_fold0_F90_tseed1 (attempt 1)

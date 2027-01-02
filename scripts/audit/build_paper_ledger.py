@@ -66,6 +66,24 @@ REGISTRY = [
     ("sincFold2024", "Bugnon et al. 2024", "10.1093/bib/bbae271", ""),
     ("BPfold", "Zhu et al. 2025", "10.1038/s41467-025-60048-1", ""),
     ("Zablocki2025", "Zablocki et al. 2025", "10.1093/bib/bbaf137", ""),
+    # --- audited quantitatively, round 5 --------------------------------
+    # TU-Fold is the first Tier B entry in this project: the released
+    # weights are run here rather than a published table read.
+    ("TU-Fold", "2025", "github.com/.../tu_fold release v0.0.1", ""),
+    # RiNALMo's nine ArchiveII family checkpoints are downloaded and its
+    # splits rebuilt from the archive its own code fetches; the baseline is
+    # inserted and scored under the paper's own metric.  Inference with the
+    # checkpoints is queued behind the retraining grid on the single GPU, so
+    # the model column of this row is not filled yet and the ledger says so
+    # rather than borrowing a number from the paper.
+    ("RiNALMo", "Penic et al. 2024", "arXiv:2403.00043", ""),
+    # Szikszai et al.'s own splits are the ones this audit holds, and its
+    # Table 3 reports both protocols per family, so the baseline goes into
+    # both.  Tier D: the comparison is against published aggregates, and the
+    # paper's thermodynamic column is RNAstructure 6.3 rather than RNAfold,
+    # so the scoring rule is not certified by a shared program.
+    ("Szikszai2022", "Szikszai et al. 2022",
+     "10.1093/bioinformatics/btac415", ""),
     # --- reached, not comparable ----------------------------------------
     ("ERNIE-RNA", "Yin et al. 2025", "10.1038/s41467-025-60572-0",
      "scoring rule does not match: their RNAfold on TS0 is 0.492 against our "
@@ -109,6 +127,16 @@ def tier_from_tables() -> dict[str, str]:
                         ("UFold", "claim_audit_A02_UFold.tsv")):
         if (TAB / path).exists():
             note(paper, "C")
+    # Round 5's two run-the-model audits.  TU-Fold is Tier B outright: its
+    # own weights produced the predictions being scored.  RiNALMo is held at
+    # C until its checkpoints have run -- what exists for it now is the
+    # baseline on its own splits under its own metric, not a re-inference.
+    if (TAB / "tufold" / "summary.tsv").exists():
+        note("TU-Fold", "B")
+    if (TAB / "rinalmo" / "baselines_famfold.tsv").exists():
+        note("RiNALMo", "C")
+    if (TAB / "szikszai" / "szikszai_table3_audit.tsv").exists():
+        note("Szikszai2022", "D")
     return tier
 
 
@@ -137,6 +165,29 @@ def inserted_from_tables() -> dict[str, dict]:
         b1f = df[df.method == "B1f"]
         for paper, g in b1f.groupby("paper"):
             bump(paper, len(g), "ci_low" in g.columns, "master_audit.tsv")
+
+    tu = TAB / "tufold" / "summary.tsv"
+    if tu.exists():
+        df = pd.read_csv(tu, sep="\t")
+        contrasts = df[df.method.str.startswith("B1f_minus")]
+        if len(contrasts):
+            bump("TU-Fold", len(contrasts), True, "tufold/summary.tsv")
+
+    ri = TAB / "rinalmo" / "baselines_famfold.tsv"
+    if ri.exists():
+        df = pd.read_csv(ri, sep="\t")
+        # One comparison per held-out family once the checkpoints have run;
+        # until then the baseline stands alone and nothing is paired.
+        bump("RiNALMo", int(df[df.method == "B1f"].shape[0]), False,
+             "rinalmo/baselines_famfold.tsv")
+
+    sz = TAB / "szikszai" / "szikszai_table3_audit.tsv"
+    if sz.exists():
+        df = pd.read_csv(sz, sep="\t")
+        # Two protocols per family, and the per-family contrast is clustered
+        # on the family, which is the paper's own unit of report.
+        bump("Szikszai2022", 2 * len(df), True,
+             "szikszai/szikszai_table3_audit.tsv")
 
     td = TAB / "tier_d_audit.tsv"
     if td.exists():
